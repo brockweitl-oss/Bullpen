@@ -568,7 +568,7 @@ function roadView() {
   const steps = [
     ["sie", "Pass the SIE", "Anyone 18 or older can take it, even before being hired. No firm sponsor needed, and a pass stays good for 4 years."],
     ["s7", "Pass the Series 7", "Edward Jones sponsors this during your paid study period. Studying for the SIE and Series 7 is the main focus for about the first 10 weeks."],
-    ["s66", "Pass the Series 66", "Taken after the Series 7. With both, you can register in Colorado as a securities agent and an investment adviser representative."],
+    ["s66", "Pass the Series 66", "Taken after the Series 7. In Colorado, the SIE and Series 7 cover registering as a sales representative; the Series 66 plus the Series 7 qualifies you as an investment adviser representative, so you can give advice for a fee."],
     ["lh", "Get your Colorado Life & Health licenses", "Colorado gives two separate exams, Life and Accident & Health, at Pearson VUE. Each has 80 scored questions in 2 hours: 50 general plus 30 on Colorado law."],
   ];
   const link = (t, u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`;
@@ -584,7 +584,7 @@ function roadView() {
     <div class="card" data-course="lh"><h3>Colorado insurance checklist</h3>
       <ul class="check">
         <li><b>50 hours of pre-licensing education per line</b> (Life, and Accident & Health), each including 3 hours of ethics. Completion is good for 1 year. This app is study practice and doesn't count toward those hours.</li>
-        <li><b>Pass each exam at Pearson VUE.</b> Scores are scaled; passing is commonly reported as 70.</li>
+        <li><b>Pass each exam at a Pearson VUE test center.</b> Online testing ended in December 2025. Scores are scaled and the Division sets the cut score; this app practices against 70.</li>
         <li><b>Apply for the license within 1 year of passing</b>, through NIPR or Sircon.</li>
         <li><b>Before selling long-term care</b>: 16 hours of LTC training. <b>Before selling annuities</b>: a 4-hour annuity training course.</li>
         <li><b>Renew every 2 years</b> at the end of your birth month: 24 hours of CE, including 3 of ethics. There's no grace period.</li>
@@ -600,6 +600,7 @@ function roadView() {
 const CO_SEC = `<div class="card" data-course="s66"><h3>Colorado securities checklist</h3>
       <ul class="check">
         <li><b>Your regulator is the Colorado Division of Securities</b>, which enforces the Colorado Securities Act. Colorado calls agents "sales representatives."</li>
+        <li><b>Sales representatives</b> of a FINRA firm like Edward Jones need only the FINRA exams (SIE and Series 7). Colorado requires no separate state-law exam for them.</li>
         <li><b>Investment adviser representatives</b> qualify with the Series 65, or the Series 66 plus the Series 7. Registration runs through FINRA's CRD system, filed by your firm.</li>
         <li><b>Keep your Form U4 current</b>: amendments within 30 days.</li>
         <li><b>IAR continuing education</b>: 12 credits every year (6 Products and Practice, 6 Ethics and Professional Responsibility). FINRA CE counts toward the Products and Practice credits. Credits don't carry forward.</li>
