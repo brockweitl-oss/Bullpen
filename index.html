@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Bite-size lessons, spaced review and timed exam practice for the SIE, Series 7, Series 66 and Colorado Life & Health licenses.">
+<meta name="theme-color" content="#0d8f82">
+<meta name="apple-mobile-web-app-title" content="Bullpen">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.5 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>Bullpen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Mono:wght@500&display=swap">
+<style>
+/* Layout: one 560px study column; a zig-zag lesson path per exam, bottom tab bar on phones, left rail on desktop. Chunky pressable buttons. */
+:root {
+  --bg: #f3f5ef;
+  --surface: #ffffff;
+  --sunk: #e7ebe2;
+  --line: #d6dccf;
+  --ink: #17233a;
+  --muted: #5d6879;
+  --gold: #e7a400;
+  --flame: #f26b1d;
+  --heart: #e5484d;
+  --good: #2c9d4b;
+  --good-bg: #dcf3df;
+  --bad: #d63b40;
+  --bad-bg: #fbe0df;
+  --sie: #0d8f82; --sie-dk: #08695f; --sie-lt: #d3efe9;
+  --s7: #4655d4; --s7-dk: #3240a8; --s7-lt: #dfe2fb;
+  --s66: #c97800; --s66-dk: #985a00; --s66-lt: #fbecd2;
+  --lh: #cc3f73; --lh-dk: #9d2c56; --lh-lt: #f9dde8;
+  --c: var(--sie); --c-dk: var(--sie-dk); --c-lt: var(--sie-lt);
+  --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --body: "DM Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r: 16px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111823; --surface: #1a2331; --sunk: #222d3d; --line: #2f3b4d; --ink: #e9edf3; --muted: #9aa6b8;
+  --good: #4cc46b; --good-bg: #173322; --bad: #ff6b6f; --bad-bg: #3a1c1f;
+  --sie: #23b3a3; --sie-dk: #13796e; --sie-lt: #15302e;
+  --s7: #7583f0; --s7-dk: #4351b8; --s7-lt: #1f2547;
+  --s66: #eb9a1f; --s66-dk: #a76a0b; --s66-lt: #3a2a12;
+  --lh: #ec6697; --lh-dk: #a83a63; --lh-lt: #3a1a28;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #111823; --surface: #1a2331; --sunk: #222d3d; --line: #2f3b4d; --ink: #e9edf3; --muted: #9aa6b8;
+  --good: #4cc46b; --good-bg: #173322; --bad: #ff6b6f; --bad-bg: #3a1c1f;
+  --sie: #23b3a3; --sie-dk: #13796e; --sie-lt: #15302e;
+  --s7: #7583f0; --s7-dk: #4351b8; --s7-lt: #1f2547;
+  --s66: #eb9a1f; --s66-dk: #a76a0b; --s66-lt: #3a2a12;
+  --lh: #ec6697; --lh-dk: #a83a63; --lh-lt: #3a1a28;
+  color-scheme: dark; }
+[data-course="sie"] { --c: var(--sie); --c-dk: var(--sie-dk); --c-lt: var(--sie-lt); }
+[data-course="s7"] { --c: var(--s7); --c-dk: var(--s7-dk); --c-lt: var(--s7-lt); }
+[data-course="s66"] { --c: var(--s66); --c-dk: var(--s66-dk); --c-lt: var(--s66-lt); }
+[data-course="lh"] { --c: var(--lh); --c-dk: var(--lh-dk); --c-lt: var(--lh-lt); }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--c); outline-offset: 2px; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+.app { min-height: 100vh; }
+.col { max-width: 600px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.main { padding-block: 0 110px; }
+
+/* chunky button */
+.btn { --b: var(--c); --bd: var(--c-dk); --t: #fff; appearance: none; border: 0; border-radius: 14px; background: var(--b); color: var(--t);
+  box-shadow: 0 4px 0 var(--bd); padding: 13px 20px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 14px;
+  cursor: pointer; transition: transform .06s, box-shadow .06s, filter .15s; }
+.btn:hover { filter: brightness(1.06); }
+.btn:active { transform: translateY(4px); box-shadow: 0 0 0 var(--bd); }
+.btn[disabled] { --b: var(--sunk); --bd: var(--line); --t: var(--muted); cursor: default; filter: none; }
+.btn.wide { width: 100%; }
+.btn.ghost { --b: var(--surface); --bd: var(--line); --t: var(--c); border: 2px solid var(--line); }
+.btn.good { --b: var(--good); --bd: #1f7437; }
+.btn.bad { --b: var(--bad); --bd: #9f2428; }
+
+/* top bar */
+.topbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 2px solid var(--line); }
+.topbar .col { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-block: 10px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; padding: 6px 10px; border-radius: 12px; border: 0; background: transparent; cursor: pointer; font-variant-numeric: tabular-nums; }
+.chip:hover { background: var(--sunk); }
+.chip svg { width: 22px; height: 22px; flex: none; }
+.coursechip { border: 2px solid var(--line); background: var(--surface); }
+.coursechip .dot { width: 12px; height: 12px; border-radius: 4px; background: var(--c); }
+.stats { display: flex; gap: 2px; }
+.c-flame { color: var(--flame); } .c-gold { color: var(--gold); } .c-heart { color: var(--heart); }
+.dim { color: var(--muted); }
+
+/* course picker */
+.picker { position: absolute; left: 0; right: 0; top: 100%; background: var(--surface); border-bottom: 2px solid var(--line); box-shadow: 0 16px 30px rgb(0 0 0 / .12); }
+.picker .col { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; padding-block: 14px; }
+.pick { text-align: left; border: 2px solid var(--line); border-radius: var(--r); padding: 12px; background: var(--surface); cursor: pointer; display: grid; gap: 6px; }
+.pick[aria-current="true"] { border-color: var(--c); background: var(--c-lt); }
+.pick b { font-family: var(--display); font-size: 18px; }
+.pick small { color: var(--muted); font-size: 12px; line-height: 1.3; }
+.bar { height: 8px; background: var(--sunk); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--c); border-radius: 99px; transition: width .4s; }
+
+/* unit banner + path */
+.unit { margin-top: 26px; }
+.banner { background: var(--c); color: #fff; border-radius: var(--r); padding: 16px 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 4px 0 var(--c-dk); }
+.banner .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; opacity: .85; font-weight: 700; }
+.banner h2 { font-size: 22px; }
+.banner p { margin: 2px 0 0; opacity: .92; font-size: 14px; }
+.notesbtn { flex: none; border: 2px solid rgb(255 255 255 / .45); background: rgb(255 255 255 / .12); color: #fff; border-radius: 12px; padding: 8px 10px; font-weight: 700; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.notesbtn svg { width: 18px; height: 18px; }
+.path { display: flex; flex-direction: column; align-items: center; gap: 40px; padding: 52px 0 10px; }
+.node { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.nodebtn { width: 72px; height: 66px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center; background: var(--c); color: #fff; box-shadow: 0 6px 0 var(--c-dk); transition: transform .06s, box-shadow .06s; }
+.nodebtn:active { transform: translateY(6px); box-shadow: 0 0 0 var(--c-dk); }
+.nodebtn svg { width: 32px; height: 32px; }
+.node.locked .nodebtn { background: var(--sunk); color: var(--muted); box-shadow: 0 6px 0 var(--line); cursor: not-allowed; }
+.node.done .nodebtn { background: var(--gold); box-shadow: 0 6px 0 #a87800; }
+.node.review .nodebtn { border-radius: 18px; }
+.node .lbl { margin-top: 4px; font-size: 13px; font-weight: 700; color: var(--muted); max-width: 170px; text-align: center; line-height: 1.25; }
+.node.current .lbl { color: var(--ink); }
+.node.current .nodebtn { animation: bob 1.8s ease-in-out infinite; }
+.node.current::before { content: ""; position: absolute; top: -7px; width: 86px; height: 78px; border-radius: 50%; border: 4px solid var(--c-lt); pointer-events: none; }
+.startflag { position: absolute; top: -40px; background: var(--surface); color: var(--c); border: 2px solid var(--line); font-weight: 800; letter-spacing: .08em; font-size: 12px; padding: 5px 10px; border-radius: 10px; white-space: nowrap; animation: bob 1.8s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+.hero { display: grid; gap: 14px; margin-top: 18px; padding: 16px; background: var(--surface); border: 2px solid var(--line); border-radius: var(--r); }
+.hero-top { display: flex; gap: 14px; align-items: center; }
+.hero .mascot { width: 64px; flex: none; }
+.hero h1 { font-size: 22px; }
+.hero p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+.goal { display: flex; align-items: center; gap: 10px; }
+.goal svg { width: 22px; height: 22px; display: block; }
+.goal .bar { flex: 1; height: 12px; }
+.bar.gold > i { background: var(--gold); }
+
+/* nav */
+.nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--surface); border-top: 2px solid var(--line);
+  padding: 6px max(16px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  display: flex; justify-content: center; gap: 4px; }
+.nav button { flex: 1; max-width: 140px; border: 2px solid transparent; background: none; border-radius: 12px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); cursor: pointer; }
+.nav button svg { width: 26px; height: 26px; }
+.nav button[aria-current="page"] { color: var(--c); border-color: var(--c); background: var(--c-lt); }
+@media (min-width: 960px) {
+  .nav { top: 0; right: auto; bottom: 0; width: 200px; flex-direction: column; justify-content: flex-start; border-top: 0; border-right: 2px solid var(--line); padding: calc(20px + env(safe-area-inset-top, 0px)) 14px 20px max(14px, env(safe-area-inset-left, 0px)); gap: 6px; }
+  .nav button { max-width: none; flex: none; flex-direction: row; gap: 12px; padding: 10px 12px; font-size: 13px; }
+  .nav .brand { display: flex; }
+  .app { padding-left: 200px; }
+  .main { padding-bottom: 40px; }
+}
+.nav .brand { display: none; align-items: center; gap: 8px; font-family: var(--display); font-weight: 800; font-size: 24px; color: var(--c); padding: 0 8px 14px; }
+.nav .brand svg { width: 34px; height: 34px; }
+
+/* cards & sections */
+.section { margin-top: 22px; display: grid; gap: 12px; }
+.section > h2 { font-size: 22px; }
+.card { background: var(--surface); border: 2px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; gap: 10px; min-width: 0; }
+.card h3 { font-size: 18px; }
+.card p { margin: 0; }
+.row { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.stat { background: var(--surface); border: 2px solid var(--line); border-radius: var(--r); padding: 14px; display: flex; gap: 10px; align-items: center; }
+.stat svg { width: 28px; height: 28px; flex: none; }
+.stat b { display: block; font-size: 22px; font-family: var(--display); font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+.small { font-size: 13px; color: var(--muted); }
+.step { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: start; }
+.step .num { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: #fff; font-family: var(--display); font-weight: 800; font-size: 18px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 8px; margin: 0; }
+.facts div { background: var(--sunk); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.facts dt { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+.facts dd { margin: 0; font-weight: 700; font-size: 14px; }
+.toggle { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 0; }
+.toggle input { width: 22px; height: 22px; accent-color: var(--c); }
+.goalpick { display: flex; gap: 8px; flex-wrap: wrap; }
+.goalpick button { border: 2px solid var(--line); background: var(--surface); border-radius: 12px; padding: 8px 12px; font-weight: 700; cursor: pointer; }
+.goalpick button[aria-pressed="true"] { border-color: var(--c); background: var(--c-lt); color: var(--c); }
+.ring { --p: 0; width: 64px; height: 64px; border-radius: 50%; background: conic-gradient(var(--gold) calc(var(--p) * 1%), var(--sunk) 0); display: grid; place-items: center; flex: none; }
+.ring::after { content: attr(data-label); width: 48px; height: 48px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; font-weight: 800; font-size: 12px; font-family: var(--mono); }
+
+/* lesson screen */
+.lesson { position: fixed; inset: 0; z-index: 40; background: var(--bg); display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); }
+.lesson .head { width: 100%; display: flex; align-items: center; gap: 12px; padding-block: 14px; }
+.xbtn { border: 0; background: none; color: var(--muted); cursor: pointer; padding: 4px; border-radius: 8px; display: grid; }
+.xbtn svg { width: 26px; height: 26px; }
+.lesson .bar { flex: 1; height: 16px; }
+.lesson .bar > i { background: var(--good); box-shadow: inset 0 -4px 0 rgb(0 0 0 / .12); }
+.lesson .body { flex: 1; min-height: 0; overflow-y: auto; }
+.lesson .body .col { padding-block: 8px 30px; display: grid; gap: 18px; }
+.kicker { font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--c); display: flex; align-items: center; gap: 8px; }
+.kicker svg { width: 20px; height: 20px; }
+.prompt { font-family: var(--display); font-size: clamp(20px, 4.4vw, 25px); font-weight: 600; line-height: 1.3; white-space: pre-line; }
+.review-list b { white-space: pre-line; }
+.teach { background: var(--surface); border: 2px solid var(--line); border-radius: var(--r); padding: 18px 20px; display: grid; gap: 10px; max-width: 65ch; }
+.teach h2 { font-size: 24px; }
+.teach p { margin: 0; }
+.teach ul { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 6px; }
+.teach li { padding-left: 22px; position: relative; }
+.teach li::before { content: ""; position: absolute; left: 4px; top: .6em; width: 8px; height: 8px; border-radius: 3px; background: var(--c); }
+.teach strong, .feedback strong { color: var(--c); }
+.dots { display: flex; gap: 6px; justify-content: center; }
+.dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
+.dots i.on { background: var(--c); width: 22px; border-radius: 99px; }
+
+.opts { display: grid; gap: 10px; }
+.opt { display: flex; gap: 12px; align-items: center; text-align: left; width: 100%; border: 2px solid var(--line); border-bottom-width: 4px; background: var(--surface); border-radius: 14px; padding: 13px 14px; cursor: pointer; font-size: 16px; line-height: 1.35; }
+.opt .k { flex: none; width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--line); display: grid; place-items: center; font-size: 13px; font-weight: 700; color: var(--muted); font-family: var(--mono); }
+.opt:hover { background: var(--sunk); }
+.opt[aria-pressed="true"] { border-color: var(--c); background: var(--c-lt); color: var(--ink); }
+.opt[aria-pressed="true"] .k { border-color: var(--c); color: var(--c); }
+.opt.right { border-color: var(--good); background: var(--good-bg); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt:disabled { cursor: default; }
+.tf { grid-template-columns: 1fr 1fr; }
+.tf .opt { justify-content: center; font-weight: 700; font-size: 18px; padding: 20px 10px; }
+
+.match { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.match .colm { display: grid; gap: 10px; align-content: start; min-width: 0; }
+.match .opt { font-size: 14px; padding: 12px 10px; min-height: 58px; justify-content: center; text-align: center; }
+.match .opt.paired { opacity: .35; border-color: var(--good); background: var(--good-bg); }
+.match .opt.shake { animation: shake .35s; border-color: var(--bad); background: var(--bad-bg); }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+.sentence { font-family: var(--display); font-size: clamp(20px, 4.4vw, 25px); font-weight: 600; line-height: 1.7; }
+.blank { display: inline-flex; min-width: 110px; justify-content: center; border: 0; border-bottom: 3px solid var(--line); margin: 0 4px; padding: 0 6px; background: none; font: inherit; color: var(--c); cursor: pointer; vertical-align: baseline; }
+.blank.filled { border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 12px; background: var(--surface); line-height: 1.4; padding: 2px 12px; }
+.bank { display: flex; flex-wrap: wrap; gap: 10px; }
+.word { border: 2px solid var(--line); border-bottom-width: 4px; background: var(--surface); border-radius: 12px; padding: 9px 14px; font-weight: 700; cursor: pointer; font-size: 16px; }
+.word.used { visibility: hidden; }
+
+.foot { border-top: 2px solid var(--line); background: var(--bg); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.foot .col { padding-block: 16px; display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.foot .col > .btn { min-width: 150px; }
+.foot.good { background: var(--good-bg); border-color: transparent; }
+.foot.bad { background: var(--bad-bg); border-color: transparent; }
+.feedback { flex: 1 1 280px; min-width: 0; display: grid; gap: 4px; }
+.feedback h3 { font-size: 22px; display: flex; gap: 8px; align-items: center; }
+.foot.good h3 { color: var(--good); } .foot.bad h3 { color: var(--bad); }
+.feedback h3 svg { width: 26px; height: 26px; }
+.feedback p { margin: 0; font-size: 15px; }
+.foot.good .btn { --b: var(--good); --bd: #1f7437; }
+.foot.bad .btn { --b: var(--bad); --bd: #9f2428; }
+.skip { border: 0; background: none; color: var(--muted); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; cursor: pointer; padding: 10px; }
+
+.done { text-align: center; display: grid; gap: 18px; justify-items: center; padding-top: 20px; }
+.done .mascot { width: 130px; }
+.done h1 { font-size: 30px; color: var(--gold); }
+.done .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 420px; }
+.tile { border: 2px solid var(--t); border-radius: 14px; overflow: hidden; background: var(--t); }
+.tile span { display: block; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 4px; }
+.tile b { display: block; background: var(--surface); border-radius: 12px 12px 0 0; padding: 12px 4px; font-size: 20px; font-family: var(--mono); color: var(--t); }
+.review-list { text-align: left; width: 100%; display: grid; gap: 10px; }
+.review-list .card { gap: 6px; }
+.timer { font-family: var(--mono); font-weight: 700; color: var(--muted); }
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+.confetti i { position: absolute; top: -12px; width: 10px; height: 14px; border-radius: 2px; animation: fall 1.6s ease-in forwards; }
+@keyframes fall { to { transform: translateY(105vh) rotate(540deg); opacity: .6; } }
+
+.sheet { position: fixed; inset: 0; z-index: 50; background: rgb(10 15 25 / .5); display: flex; align-items: flex-end; justify-content: center; }
+.sheet .panel { background: var(--bg); width: 100%; max-width: 680px; max-height: 88vh; overflow-y: auto; border-radius: 22px 22px 0 0; padding: 20px max(16px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); display: grid; gap: 14px; }
+@media (min-width: 700px) { .sheet { align-items: center; } .sheet .panel { border-radius: 22px; } }
+.center { text-align: center; }
+.loading { display: grid; place-items: center; min-height: 60vh; color: var(--muted); gap: 10px; }
+.copill { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 6px; background: rgb(255 255 255 / .22); letter-spacing: .08em; }
+.duecard { margin-top: 14px; border-color: var(--gold); }
+.ready { display: flex; gap: 16px; align-items: center; }
+.gauge { --p: 0; --need: 70; flex: none; width: 96px; height: 96px; border-radius: 50%; display: grid; place-content: center; text-align: center; position: relative;
+  background: radial-gradient(closest-side, var(--surface) 76%, transparent 77%), conic-gradient(var(--c) calc(var(--p) * 1%), var(--sunk) 0); }
+.gauge::after { content: ""; position: absolute; left: 50%; top: 0; width: 3px; height: 12px; margin-left: -1.5px; background: var(--ink); transform-origin: 50% 48px; transform: rotate(calc(var(--need) * 3.6deg)); border-radius: 2px; }
+.gauge b { font-size: 22px; line-height: 1; }
+.gauge span { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+.secs { display: grid; gap: 12px; }
+.sec { display: grid; gap: 4px; }
+.secname { font-weight: 700; font-size: 14px; min-width: 0; }
+.secbar { position: relative; height: 10px; background: var(--sunk); border-radius: 99px; }
+.secbar > i { display: block; height: 100%; border-radius: 99px; }
+.secbar::after { content: ""; position: absolute; left: var(--need); top: -3px; bottom: -3px; width: 2px; background: var(--ink); opacity: .55; }
+.links { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
+.links a { color: var(--c); font-weight: 600; overflow-wrap: anywhere; }
+textarea { width: 100%; font: 13px/1.4 var(--mono); padding: 10px; border: 2px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); resize: vertical; }
+.check { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; }
+.check li { padding-left: 26px; position: relative; }
+.check li::before { content: ""; position: absolute; left: 2px; top: .3em; width: 14px; height: 14px; border-radius: 4px; border: 2px solid var(--c); }
+.toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-weight: 700; z-index: 70; max-width: calc(100% - 32px); }
+</style>
+
+<div class="app" id="app" data-course="sie">
+  <div class="loading"><svg width="80" viewBox="0 0 120 110" aria-hidden="true"><use href="#bull"/></svg>Loading your lessons…</div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="bull" viewBox="0 0 120 110">
+      <path d="M22 34 C6 30 2 14 8 4 C12 18 22 22 34 24 Z" fill="#efe2c6" stroke="#6b4b2a" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M98 34 C114 30 118 14 112 4 C108 18 98 22 86 24 Z" fill="#efe2c6" stroke="#6b4b2a" stroke-width="3" stroke-linejoin="round"/>
+      <ellipse cx="16" cy="44" rx="13" ry="8" fill="#8a5a33" transform="rotate(-18 16 44)"/>
+      <ellipse cx="104" cy="44" rx="13" ry="8" fill="#8a5a33" transform="rotate(18 104 44)"/>
+      <path d="M60 16 C88 16 98 34 96 56 C94 74 84 84 60 84 C36 84 26 74 24 56 C22 34 32 16 60 16 Z" fill="#a56a3c"/>
+      <path d="M52 18 C56 26 64 26 68 18" fill="none" stroke="#7d4c27" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="60" cy="80" rx="27" ry="20" fill="#f1c7a6"/>
+      <ellipse cx="50" cy="80" rx="4" ry="5.5" fill="#6b3d22"/>
+      <ellipse cx="70" cy="80" rx="4" ry="5.5" fill="#6b3d22"/>
+      <path d="M53 94 C55 104 65 104 67 94" fill="none" stroke="#e7a400" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="45" cy="50" r="8" fill="#fff"/><circle cx="75" cy="50" r="8" fill="#fff"/>
+      <circle cx="47" cy="51" r="4.2" fill="#17233a"/><circle cx="77" cy="51" r="4.2" fill="#17233a"/>
+      <circle cx="48.5" cy="49.5" r="1.4" fill="#fff"/><circle cx="78.5" cy="49.5" r="1.4" fill="#fff"/>
+    </symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c1 3.5-1.6 5.3-2.8 7.6C8 12 8.6 14 10 15c-.3-1.6.4-3 1.7-4 .2 2.2 2.6 3 2.6 5.4A3.4 3.4 0 0 1 12 20c3.9 0 6.5-2.6 6.5-6.2C18.5 8.6 14.6 6.4 12 2Zm-6 10.8C6 17.9 9 22 12.2 22 8.6 21.4 6.8 18.6 7.6 15c-.7-.4-1.3-1.2-1.6-2.2Z"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13.4 2 4.6 13.3c-.4.5 0 1.2.6 1.2H11l-1.4 7.5 8.8-11.3c.4-.5 0-1.2-.6-1.2H12l1.4-7.5Z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-8.5-5.2-8.5-11.2A4.8 4.8 0 0 1 12 6.6a4.8 4.8 0 0 1 8.5 3.2C20.5 15.8 12 21 12 21Z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.5 2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 16.8 6.2 20l1.4-6.4L2.7 9.2l6.5-.7Z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><path fill="currentColor" d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h1Zm2 0h6V8a3 3 0 0 0-6 0v2Z"/></symbol>
+    <symbol id="i-chest" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v1H4V9Zm0 3h7v2h2v-2h7v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-7Z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4.5C4 3.7 4.7 3 5.5 3H11v16H5.5c-.8 0-1.5.7-1.5 1.5V4.5Zm9-1.5h5.5c.8 0 1.5.7 1.5 1.5v16c0-.8-.7-1.5-1.5-1.5H13V3Z"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path fill="currentColor" d="M3 11.2 12 3.5l9 7.7V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-8.8Z"/></symbol>
+    <symbol id="i-dumbbell" viewBox="0 0 24 24"><path fill="currentColor" d="M2 10h2V7.5a1.5 1.5 0 0 1 3 0V10h10V7.5a1.5 1.5 0 0 1 3 0V10h2v4h-2v2.5a1.5 1.5 0 0 1-3 0V14H7v2.5a1.5 1.5 0 0 1-3 0V14H2v-4Z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path fill="currentColor" d="M9 3.5 15 6l5.6-2.3c.6-.2 1.4.2 1.4.9v13.7c0 .4-.3.8-.6.9L15 21.5 9 19l-5.6 2.3c-.6.2-1.4-.2-1.4-.9V6.7c0-.4.3-.8.6-.9L9 3.5Zm1 2.3v11.6l4 1.7V7.5l-4-1.7Z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm-8.5 9c0-4.4 3.8-7 8.5-7s8.5 2.6 8.5 7c0 .6-.4 1-1 1h-15c-.6 0-1-.4-1-1Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm1 5h-2v6l5 3 1-1.7-4-2.3V7Z"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2Zm-3 18h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-1Z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm0 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm0 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0 2.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></symbol>
+  </defs>
+</svg>
+
+<script>
+(() => {
+"use strict";
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ico = (id, cls = "") => `<svg class="${cls}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+const today = () => ymd(new Date());
+const addDays = (d, n) => { const x = new Date(d + "T12:00"); x.setDate(x.getDate() + n); return ymd(x); };
+const dayDiff = (a, b) => Math.round((new Date(b + "T12:00") - new Date(a + "T12:00")) / 864e5);
+
+// Tiny formatter for lesson text: **bold**, bullet lines, paragraphs.
+function md(src) {
+  return src.split(/\n\n+/).map((para) => {
+    const lines = para.split("\n");
+    const fmt = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>");
+    if (lines.every((l) => l.startsWith("• "))) return "<ul>" + lines.map((l) => `<li>${fmt(l.slice(2))}</li>`).join("") + "</ul>";
+    return "<p>" + lines.map(fmt).join("<br>") + "</p>";
+  }).join("");
+}
+
+/* ---------- state ---------- */
+const KEY = "bullpen.v1";
+const fresh = () => ({ course: "sie", xp: 0, goal: 30, streak: { n: 0, last: null }, day: { d: today(), xp: 0 }, done: {}, mistakes: {}, seen: {}, srs: {}, cv: null,
+  hearts: { n: 5, d: today() }, settings: { hearts: true, sound: true, unlockAll: false }, exams: {}, updated: 0 });
+let S = fresh();
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(fresh(), JSON.parse(raw)); } catch (e) {}
+let remote = null, saveTimer = null;
+function save() {
+  S.updated = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  if (remote) { clearTimeout(saveTimer); saveTimer = setTimeout(() => remote.set({ json: JSON.stringify(S), updated: S.updated }).catch(() => {}), 1200); }
+}
+function rollDay() {
+  const t = today();
+  if (S.day.d !== t) S.day = { d: t, xp: 0 };
+  if (S.hearts.d !== t) S.hearts = { n: 5, d: t };
+  if (S.streak.last && dayDiff(S.streak.last, t) > 1) S.streak.n = 0;
+}
+function addXP(n) {
+  rollDay();
+  S.xp += n; S.day.xp += n;
+  const t = today();
+  if (S.streak.last !== t) { S.streak.n = (S.streak.last && dayDiff(S.streak.last, t) === 1) ? S.streak.n + 1 : 1; S.streak.last = t; }
+}
+rollDay();
+
+// Sync progress to the signed-in viewer's private store when available.
+(async () => {
+  try {
+    if (!window.claude?.use) return;
+    const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+    if (!db || !user) return;
+    const id = await user.id(); if (!id) return;
+    const ref = db.doc(`data/users/${id}/progress`);
+    const snap = await ref.get();
+    const d = snap.data();
+    if (d && d.updated > (S.updated || 0)) {
+      try { S = Object.assign(fresh(), JSON.parse(d.json)); rollDay(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} if (!lessonOpen) render(); } catch (e) {}
+    }
+    remote = ref;
+    if (!d || d.updated < (S.updated || 0)) ref.set({ json: JSON.stringify(S), updated: S.updated || Date.now() }).catch(() => {});
+  } catch (e) {}
+})();
+
+/* ---------- sound ---------- */
+let ac = null;
+function beep(kind) {
+  if (!S.settings.sound) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = kind === "good" ? [660, 990] : kind === "win" ? [523, 659, 784, 1047] : [220, 175];
+    notes.forEach((f, i) => {
+      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * 0.09;
+      o.type = kind === "bad" ? "square" : "triangle"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(kind === "bad" ? 0.05 : 0.12, t + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+      o.connect(g).connect(ac.destination); o.start(t); o.stop(t + 0.22);
+    });
+  } catch (e) {}
+}
+
+/* ---------- content ---------- */
+let C = null; // {version, courses}
+const QM = {}; // question id -> {c, sec, co}
+function indexContent() {
+  C.courses.forEach((c) => c.units.forEach((u) => u.lessons.forEach((l) => l.q.forEach((q) => { QM[q.id] = { c: c.id, sec: u.sec, co: !!u.co }; }))));
+  if (S.cv !== C.version) { // new course content: question ids changed, keep XP and streak
+    S.done = {}; S.mistakes = {}; S.seen = {}; S.srs = {}; S.exams = {}; S.cv = C.version; save();
+  }
+}
+const course = () => C.courses.find((c) => c.id === S.course) || C.courses[0];
+const lkey = (c, u, l) => `${c}.${u}.${l}`;
+const rkey = (c, u) => `${c}.${u}.review`;
+function seq(c) { // ordered nodes for unlock logic
+  const out = [];
+  c.units.forEach((u, ui) => { u.lessons.forEach((l, li) => out.push(lkey(c.id, ui, li))); out.push(rkey(c.id, ui)); });
+  return out;
+}
+function courseProgress(c) { const s = seq(c); return s.filter((k) => S.done[k]).length / s.length; }
+function allQ(c, filter) { const out = []; c.units.forEach((u, ui) => u.lessons.forEach((l, li) => { if (!filter || filter(ui, li)) l.q.forEach((q) => out.push(q)); })); return out; }
+function findQ(id) { const [cid, ui, li, qi] = id.split("."); const c = C.courses.find((x) => x.id === cid); return c?.units[+ui]?.lessons[+li]?.q[+qi]; }
+
+/* ---------- learning model ---------- */
+// Spaced repetition: Leitner boxes. Right answers move a card up a box and push its next review out.
+const BOX_DAYS = [0, 1, 3, 7, 14, 30];
+function hist(r) { return r.h != null ? r.h : "1".repeat(Math.min(r.c, 3)) + "0".repeat(Math.min(r.w, 3)); }
+// Readiness: per official outline section, blend recent accuracy with how much of the section you've seen.
+// Unseen material is scored at 25%, the odds of guessing a 4-option question.
+function sectionStats(c) {
+  return (c.outline || []).map((s) => {
+    const qs = [];
+    c.units.forEach((u) => { if (u.sec === s.id) u.lessons.forEach((l) => l.q.forEach((q) => qs.push(q))); });
+    let n = 0, ok = 0, seen = 0;
+    qs.forEach((q) => { const r = S.seen[q.id]; if (!r) return; seen++; for (const ch of hist(r).slice(-3)) { n++; if (ch === "1") ok++; } });
+    const acc = (ok + 1) / (n + 2), cov = qs.length ? seen / qs.length : 0;
+    return Object.assign({}, s, { qs, total: qs.length, seen, acc, cov, m: cov * acc + (1 - cov) * 0.25 });
+  });
+}
+function readiness(c) {
+  const st = sectionStats(c), w = st.reduce((a, s) => a + s.weight, 0) || 1;
+  return { st, score: Math.round((st.reduce((a, s) => a + s.weight * s.m, 0) / w) * 100) };
+}
+function dueIds(c) { const t = today(); return Object.keys(S.srs).filter((id) => QM[id]?.c === c.id && S.srs[id].due <= t && findQ(id)); }
+function weakSet(c) {
+  const st = sectionStats(c).filter((s) => s.total).sort((a, b) => (a.m - b.m) || (b.weight - a.weight));
+  const pick = st.slice(0, 2);
+  const pool = pick.flatMap((s) => s.qs);
+  const score = (q) => { const r = S.seen[q.id]; if (!r) return 1; const h = hist(r); return h.endsWith("0") ? 0 : 2 + (h.match(/1/g) || []).length; };
+  return { secs: pick, qs: shuffle(pool).sort((a, b) => score(a) - score(b)).slice(0, 10) };
+}
+function buildExam(c, n) {
+  const st = sectionStats(c), used = new Set(), out = [];
+  st.forEach((s) => shuffle(s.qs.filter((q) => q.k !== "match")).slice(0, Math.round((n * s.weight) / 100)).forEach((q) => { out.push(q); used.add(q.id); }));
+  if (out.length < n) shuffle(allQ(c).filter((q) => q.k !== "match" && !used.has(q.id))).slice(0, n - out.length).forEach((q) => out.push(q));
+  return shuffle(out).slice(0, n);
+}
+function examSizes(c) {
+  const bank = allQ(c).filter((q) => q.k !== "match").length, full = Math.min(c.exam.scored || 75, bank);
+  return [["Quick", Math.min(25, bank)], ["Half", Math.round(full / 2)], ["Full length", full]];
+}
+function readyBlock(c, compact) {
+  const r = readiness(c), need = c.exam.passNum || 70;
+  const rows = r.st.slice().sort((a, b) => a.m - b.m);
+  return `<div class="ready"><div class="gauge" style="--p:${r.score};--need:${need}"><b class="mono">${r.score}%</b><span>predicted</span></div>
+    <div style="min-width:0;display:grid;gap:4px"><h3>${r.score >= need ? "On track to pass" : r.score >= need - 15 ? "Getting close" : "Building the base"}</h3>
+    <p class="small">Based on your recent answers in each official exam section, weighted the way the real exam is. You need ${need}%.</p></div></div>
+    ${compact ? "" : `<div class="secs">${rows.map((s) => `<div class="sec"><div class="row"><span class="secname">${esc(s.name)}</span><span class="small mono">${s.weight}% of exam</span></div>
+      <div class="secbar" style="--need:${need}%"><i style="width:${Math.round(s.m * 100)}%;background:${s.m * 100 >= need ? "var(--good)" : s.m * 100 >= need - 15 ? "var(--gold)" : "var(--bad)"}"></i></div>
+      <div class="small">${Math.round(s.m * 100)}% · seen ${s.seen} of ${s.total} questions</div></div>`).join("")}</div>`}`;
+}
+
+/* ---------- shell ---------- */
+let tab = "learn", pickerOpen = false, lessonOpen = false;
+const app = $("#app");
+function topbar() {
+  const c = course();
+  return `<header class="topbar"><div class="col">
+    <button class="chip coursechip" id="coursechip" aria-expanded="${pickerOpen}"><span class="dot"></span>${esc(c.name)}<span class="dim" aria-hidden="true">▾</span></button>
+    <div class="stats">
+      <button class="chip c-flame" data-go="profile" title="Day streak">${ico("flame")}<span>${S.streak.n}</span></button>
+      <button class="chip c-gold" data-go="profile" title="Total XP">${ico("bolt")}<span>${S.xp}</span></button>
+      <button class="chip c-heart" data-go="practice" title="Hearts">${ico("heart")}<span>${S.settings.hearts ? S.hearts.n : "∞"}</span></button>
+    </div></div>
+    ${pickerOpen ? `<div class="picker"><div class="col">${C.courses.map((x) => `<button class="pick" data-course="${x.id}" data-pick="${x.id}" aria-current="${x.id === S.course}"><b>${esc(x.name)}</b><small>${esc(x.long)}</small><div class="bar"><i style="width:${Math.round(courseProgress(x) * 100)}%"></i></div></button>`).join("")}</div></div>` : ""}
+  </header>`;
+}
+function nav() {
+  const b = (id, icon, label) => `<button data-go="${id}" aria-current="${tab === id ? "page" : "false"}">${ico(icon)}<span>${label}</span></button>`;
+  return `<nav class="nav"><div class="brand"><svg viewBox="0 0 120 110" aria-hidden="true"><use href="#bull"/></svg>bullpen</div>${b("learn", "home", "Learn")}${b("practice", "dumbbell", "Practice")}${b("road", "map", "Roadmap")}${b("profile", "user", "Profile")}</nav>`;
+}
+function render() {
+  rollDay();
+  app.dataset.course = S.course;
+  const body = tab === "learn" ? learnView() : tab === "practice" ? practiceView() : tab === "road" ? roadView() : profileView();
+  app.innerHTML = topbar() + `<main class="main"><div class="col">${body}</div></main>` + nav();
+}
+
+function learnView() {
+  const c = course(), order = seq(c);
+  const firstOpen = order.find((k) => !S.done[k]);
+  const offs = [0, 56, 84, 56, 0, -56, -84, -56];
+  let n = 0;
+  const pct = Math.round(courseProgress(c) * 100);
+  const goalP = Math.min(100, Math.round((S.day.xp / S.goal) * 100));
+  let html = `<div class="hero"><div class="hero-top"><svg class="mascot" viewBox="0 0 120 110" aria-hidden="true"><use href="#bull"/></svg><div style="min-width:0;flex:1">
+    <h1>${esc(c.long)}</h1><p>${esc(c.exam.note)}</p></div></div>
+    <dl class="facts"><div><dt>Lessons done</dt><dd class="mono">${pct}%</dd></div><div><dt>Readiness</dt><dd class="mono">${readiness(c).score}%</dd></div><div><dt>Pass mark</dt><dd>${esc(c.exam.pass)}</dd></div><div><dt>Exam time</dt><dd>${esc(c.exam.time)}</dd></div></dl>
+    <div class="goal"><span class="c-gold">${ico("bolt")}</span><div class="bar gold"><i style="width:${goalP}%"></i></div><span class="mono small"><b style="color:var(--ink)">${S.day.xp}</b>/${S.goal} XP today</span></div></div>`;
+  const due = dueIds(c).length;
+  if (due) html += `<div class="card duecard"><div class="row"><div style="min-width:0"><h3>${due} card${due === 1 ? "" : "s"} due for review</h3><p class="small">Spaced review brings back what you're about to forget. A few minutes now saves hours later.</p></div><button class="btn" data-practice="due">Review now</button></div></div>`;
+  c.units.forEach((u, ui) => {
+    html += `<section class="unit"><div class="banner"><div style="min-width:0"><div class="eyebrow">Unit ${ui + 1}${u.co ? ` <span class="copill">Colorado</span>` : ""}</div><h2>${esc(u.t)}</h2><p>${esc(u.d)}</p></div>
+      <button class="notesbtn" data-notes="${ui}">${ico("book")}Notes</button></div><div class="path">`;
+    const nodes = u.lessons.map((l, li) => ({ key: lkey(c.id, ui, li), label: l.t, review: false, ui, li })).concat([{ key: rkey(c.id, ui), label: "Unit review", review: true, ui }]);
+    nodes.forEach((nd) => {
+      const idx = order.indexOf(nd.key);
+      const unlocked = S.settings.unlockAll || idx === 0 || S.done[order[idx - 1]] || S.done[nd.key];
+      const done = !!S.done[nd.key], current = nd.key === firstOpen;
+      const cls = ["node", done ? "done" : "", !unlocked ? "locked" : "", current ? "current" : "", nd.review ? "review" : ""].join(" ");
+      const icon = !unlocked ? "lock" : nd.review ? "chest" : done ? "check" : "star";
+      html += `<div class="${cls}" style="transform:translateX(${offs[n++ % offs.length]}px)">${current ? `<span class="startflag">${done ? "PRACTICE" : "START"}</span>` : ""}
+        <button class="nodebtn" ${unlocked ? `data-open="${nd.key}"` : "disabled"} aria-label="${esc(nd.label)}${done ? ", completed" : !unlocked ? ", locked" : ""}">${ico(icon)}</button>
+        <span class="lbl">${esc(nd.label)}</span></div>`;
+    });
+    html += `</div></section>`;
+  });
+  html += `<section class="section"><div class="card"><div class="row"><div style="min-width:0"><h3>Ready for a full run?</h3><p class="small">The exam simulator mixes questions in the same proportions as the real exam, timed at real pace.</p></div><button class="btn" data-go="practice">Go to exam sim</button></div></div></section>`;
+  return html;
+}
+
+function practiceView() {
+  const c = course();
+  const mine = Object.keys(S.mistakes).filter((id) => id.startsWith(c.id + ".") && findQ(id));
+  const learned = allQ(c, (ui, li) => S.done[lkey(c.id, ui, li)]);
+  const due = dueIds(c).length;
+  const weak = weakSet(c);
+  const ex = S.exams[c.id];
+  return `<div class="section"><h2>Practice · ${esc(c.name)}</h2>
+  <div class="card">${readyBlock(c)}
+    <div class="row"><p class="small" style="flex:1 1 200px">Weakest right now: <b>${weak.secs.map((s) => esc(s.name)).join("</b> and <b>") || "nothing yet"}</b>.</p><button class="btn" data-practice="weak" ${weak.qs.length ? "" : "disabled"}>Train weak spots</button></div></div>
+  <div class="card"><div class="row"><div style="min-width:0"><h3>Spaced review</h3><p class="small">${due ? `${due} card${due === 1 ? "" : "s"} due today. Each right answer pushes a card further out: 1, 3, 7, 14, then 30 days.` : "Nothing due. Cards come back on a schedule as you learn them."}</p></div>
+    <button class="btn" data-practice="due" ${due ? "" : "disabled"}>Review</button></div></div>
+  <div class="card"><div class="row"><div style="min-width:0"><h3>Fix your mistakes</h3><p class="small">${mine.length ? `${mine.length} question${mine.length === 1 ? "" : "s"} you missed are waiting. Get them right to clear them.` : "No missed questions in this course."}</p></div>
+    <button class="btn" data-practice="mistakes" ${mine.length ? "" : "disabled"}>Practice</button></div></div>
+  <div class="card"><div class="row"><div style="min-width:0"><h3>Quick review</h3><p class="small">${learned.length ? `10 random questions from lessons you've finished. Refills your hearts.` : "Finish a lesson first to unlock this."}</p></div>
+    <button class="btn" data-practice="review" ${learned.length ? "" : "disabled"}>Review</button></div></div>
+  <div class="card"><h3>Exam simulator</h3><p class="small">Questions drawn in the official section weights, timed at the real exam's pace (${esc(c.exam.time)} for ${esc(c.exam.questions)}). No feedback until the end, then a score by section. Pass mark ${esc(c.exam.pass)}.${ex ? ` Best so far: <b class="mono">${ex.best}%</b>.` : ""}</p>
+    <div class="goalpick">${examSizes(c).map(([l, n]) => `<button data-exam="${c.id}" data-n="${n}">${l} · ${n} questions</button>`).join("")}</div></div>
+  <div class="card"><h3>Study notes</h3><p class="small">Every teaching card in this course, by unit.</p>
+    <div class="goalpick">${c.units.map((u, ui) => `<button data-notes="${ui}">${ui + 1}. ${esc(u.t)}${u.co ? " (CO)" : ""}</button>`).join("")}</div></div>
+  ${practiceTestsCard(c)}
+  ${c.sources?.length ? `<div class="card"><h3>Official resources</h3><p class="small">Where this course's outline and facts come from. Use these to check anything before exam day.</p><ul class="links">${c.sources.map((s) => /^https:\/\//.test(s.url) ? `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>` : "").join("")}</ul></div>` : ""}
+  </div>`;
+}
+
+function roadView() {
+  const steps = [
+    ["sie", "Pass the SIE", "Anyone 18 or older can take it, even before being hired. No firm sponsor needed, and a pass stays good for 4 years."],
+    ["s7", "Pass the Series 7", "Edward Jones sponsors this during your paid study period. Studying for the SIE and Series 7 is the main focus for about the first 10 weeks."],
+    ["s66", "Pass the Series 66", "Taken after the Series 7. With both, you can register in Colorado as a securities agent and an investment adviser representative."],
+    ["lh", "Get your Colorado Life & Health licenses", "Colorado gives two separate exams, Life and Accident & Health, at Pearson VUE. Each has 80 scored questions in 2 hours: 50 general plus 30 on Colorado law."],
+  ];
+  const link = (t, u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`;
+  return `<div class="section"><h2>Your path to Edward Jones financial advisor</h2>
+    <p class="small">Edward Jones says its advisors need the SIE, Series 7, Series 66 and state insurance licenses, earned during a paid study period. Confirm your own dates with your recruiter or training leader.</p>
+    ${steps.map(([id, h, p], i) => { const c = C.courses.find((x) => x.id === id); const pct = Math.round(courseProgress(c) * 100); const ex = S.exams[id]; const rd = readiness(c).score;
+      return `<div class="card" data-course="${id}"><div class="step"><div class="num" style="background:var(--c)">${i + 1}</div><div style="min-width:0;display:grid;gap:8px">
+        <div class="row"><h3>${esc(h)}</h3><span class="small mono">${pct}% done</span></div><p class="small">${esc(p)}</p>
+        <dl class="facts"><div><dt>Questions</dt><dd>${esc(c.exam.questions)}</dd></div><div><dt>Time</dt><dd>${esc(c.exam.time)}</dd></div><div><dt>Pass</dt><dd>${esc(c.exam.pass)}</dd></div><div><dt>Readiness</dt><dd class="mono">${rd}%</dd></div></dl>
+        <div class="bar"><i style="width:${pct}%"></i></div>
+        <div class="row"><span class="small">${ex ? `Best exam sim: <b class="mono">${ex.best}%</b>` : "No exam sim yet"}</span><button class="btn ghost" data-switch="${id}">Study ${esc(c.name)}</button></div>
+      </div></div></div>`; }).join("")}
+    <div class="card" data-course="lh"><h3>Colorado insurance checklist</h3>
+      <ul class="check">
+        <li><b>50 hours of pre-licensing education per line</b> (Life, and Accident & Health), each including 3 hours of ethics. Completion is good for 1 year. This app is study practice and doesn't count toward those hours.</li>
+        <li><b>Pass each exam at Pearson VUE.</b> Scores are scaled; passing is commonly reported as 70.</li>
+        <li><b>Apply for the license within 1 year of passing</b>, through NIPR or Sircon.</li>
+        <li><b>Before selling long-term care</b>: 16 hours of LTC training. <b>Before selling annuities</b>: a 4-hour annuity training course.</li>
+        <li><b>Renew every 2 years</b> at the end of your birth month: 24 hours of CE, including 3 of ethics. There's no grace period.</li>
+        <li><b>Report an address change or any administrative action</b> to the Division of Insurance within 30 days.</li>
+      </ul>
+      <ul class="links">${link("Colorado Division of Insurance: producers", "https://doi.colorado.gov/insurance-industry/for-producers/agents")}${link("Pearson VUE: Colorado insurance exams and candidate handbook", "https://www.pearsonvue.com/us/en/co/insurance.html")}</ul></div>
+    ${CO_SEC}
+    <div class="card"><h3>From Edward Jones</h3><ul class="links">${link("What licenses does a financial advisor need?", "https://careers.edwardjones.com/blog/what-licenses-does-a-financial-advisor-need/")}${link("Financial advisor training", "https://careers.edwardjones.com/blog/financial_advisor_training_that_lays_foundation/")}</ul></div>
+    <div class="card"><h3>About Bullpen</h3><p class="small">Courses follow the official FINRA, NASAA and Pearson VUE content outlines, with questions in the same proportions as each exam. It's study practice alongside your firm's official prep program, not a replacement for it. Rules and dollar limits change, so check anything important against the official links in Practice.</p></div>
+  </div>`;
+}
+
+const CO_SEC = `<div class="card" data-course="s66"><h3>Colorado securities checklist</h3>
+      <ul class="check">
+        <li><b>Your regulator is the Colorado Division of Securities</b>, which enforces the Colorado Securities Act. Colorado calls agents "sales representatives."</li>
+        <li><b>Investment adviser representatives</b> qualify with the Series 65, or the Series 66 plus the Series 7. Registration runs through FINRA's CRD system, filed by your firm.</li>
+        <li><b>Keep your Form U4 current</b>: amendments within 30 days.</li>
+        <li><b>IAR continuing education</b>: 12 credits every year (6 Products and Practice, 6 Ethics and Professional Responsibility). FINRA CE counts toward the Products and Practice credits. Credits don't carry forward.</li>
+        <li><b>Senior investors</b>: Colorado law covers clients 70 and older and lets firms delay a suspicious disbursement.</li>
+      </ul>
+      <ul class="links"><li><a href="https://securities.colorado.gov/information-on-new-iar-continuing-education-requirements-faqs" target="_blank" rel="noopener">Colorado Division of Securities: IAR continuing education FAQ</a></li><li><a href="https://securities.colorado.gov/sites/g/files/lrnvjt3071/files/documents/Colorado-Securities-Act.pdf" target="_blank" rel="noopener">Colorado Securities Act (PDF)</a></li></ul></div>`;
+const PRACTICE = {
+  sie: [["FINRA's free official SIE practice test", "75 questions written by FINRA, similar to the real exam. Untimed. Take it near the end of your studying.", "https://www.finra.org/registration-exams-ce/qualification-exams/securities-industry-essentials-exam/practice-test"]],
+  s7: [["FINRA Series 7 exam page and content outline", "The official outline is the topic list the exam is written from.", "https://www.finra.org/series7"],
+       ["FINRA's 2014 Series 7 outline, with official sample questions", "Older format and some rules have changed since, but the sample questions show exactly how FINRA writes stems.", "https://www.finra.org/sites/default/files/S7%20Outline%20(9-30-2014).pdf"]],
+  s66: [["NASAA Series 66 study guide", "NASAA's own guide to the exam, including how questions are written.", "https://www.nasaa.org/wp-content/uploads/2023/09/NASAA-Series-66-Exam-Study-Guide.pdf"],
+        ["NASAA Series 66 content outline (June 2023)", "The current official topic list and weights.", "https://www.nasaa.org/wp-content/uploads/2023/02/Series-66-Outline-June-2023.pdf"]],
+  lh: [["Pearson VUE Colorado insurance exams", "Scheduling, the candidate handbook and the official Colorado exam outlines.", "https://www.pearsonvue.com/us/en/co/insurance.html"],
+       ["Pearson VUE insurance practice tests", "Paid practice tests from the company that writes the exam. General insurance plus generic state-law questions.", "https://www.pearsonvue.com/practicetests/insurance"]],
+};
+function practiceTestsCard(c) {
+  const list = PRACTICE[c.id] || [];
+  return `<div class="card"><h3>Official practice tests</h3><p class="small">Real past exams are never released. FINRA, NASAA and Pearson VUE keep every exam question confidential, so anything sold as a "real past exam" isn't. These are the closest official materials.</p>
+    <ul class="links">${list.map(([t, d, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a><br><span class="small">${esc(d)}</span></li>`).join("")}</ul></div>`;
+}
+
+function profileView() {
+  const lessons = Object.keys(S.done).length;
+  const tried = Object.values(S.seen).reduce((a, s) => a + s.c + s.w, 0), right = Object.values(S.seen).reduce((a, s) => a + s.c, 0);
+  const goals = [10, 20, 30, 50];
+  return `<div class="section"><h2>Profile</h2>
+  <div class="grid2">
+    <div class="stat c-flame">${ico("flame")}<div><b>${S.streak.n}</b><span>Day streak</span></div></div>
+    <div class="stat c-gold">${ico("bolt")}<div><b>${S.xp}</b><span>Total XP</span></div></div>
+    <div class="stat" style="color:var(--c)">${ico("star")}<div><b>${lessons}</b><span>Lessons done</span></div></div>
+    <div class="stat" style="color:var(--good)">${ico("target")}<div><b>${tried ? Math.round((right / tried) * 100) + "%" : "–"}</b><span>Accuracy</span></div></div>
+  </div>
+  <div class="card"><h3>Daily goal</h3><p class="small">How much XP you want to earn each day. A lesson is about 10–15 XP.</p>
+    <div class="goalpick">${goals.map((g) => `<button data-goal="${g}" aria-pressed="${S.goal === g}">${g} XP · ${g === 10 ? "Casual" : g === 20 ? "Regular" : g === 30 ? "Serious" : "Intense"}</button>`).join("")}</div></div>
+  <div class="card"><h3>Settings</h3>
+    <label class="toggle" for="set-hearts"><span>Hearts<br><span class="small">Lose one per mistake. Five per day, refilled by review.</span></span><input type="checkbox" id="set-hearts" ${S.settings.hearts ? "checked" : ""}></label>
+    <label class="toggle" for="set-sound"><span>Sound effects</span><input type="checkbox" id="set-sound" ${S.settings.sound ? "checked" : ""}></label>
+    <label class="toggle" for="set-unlock"><span>Unlock every lesson<br><span class="small">Jump around instead of going in order.</span></span><input type="checkbox" id="set-unlock" ${S.settings.unlockAll ? "checked" : ""}></label>
+  </div>
+  <div class="card"><h3>Back up your progress</h3><p class="small">Progress lives on this device. Copy a backup code before switching phones or clearing your browser, then paste it on the new device.</p>
+    <div class="row" style="justify-content:flex-start"><button class="btn ghost" id="backup">Copy backup code</button></div>
+    <label class="small" for="restore-code">Restore from a backup code</label>
+    <textarea id="restore-code" rows="3" placeholder="Paste a backup code here"></textarea>
+    <div><button class="btn" id="restore">Restore</button></div></div>
+  <div class="card"><h3>Reset progress</h3><p class="small">Clears XP, streak, lessons and mistakes on this device.</p><div><button class="btn bad" id="reset">Reset everything</button></div></div>
+  </div>`;
+}
+
+/* ---------- notes sheet ---------- */
+function openNotes(ui) {
+  const c = course(), u = c.units[ui];
+  const el = document.createElement("div");
+  el.className = "sheet"; el.dataset.course = c.id;
+  el.innerHTML = `<div class="panel" role="dialog" aria-label="Unit notes"><div class="row"><div><div class="kicker">${esc(c.name)} · Unit ${ui + 1}</div><h2 style="font-size:26px">${esc(u.t)}</h2></div><button class="xbtn" data-close aria-label="Close">${ico("x")}</button></div>
+    ${u.lessons.map((l) => l.teach.map((t) => `<div class="teach"><h2 style="font-size:19px">${esc(t.h)}</h2>${md(t.b)}</div>`).join("")).join("")}</div>`;
+  el.addEventListener("click", (e) => { if (e.target === el || e.target.closest("[data-close]")) el.remove(); });
+  document.body.appendChild(el);
+  $("[data-close]", el).focus();
+}
+
+/* ---------- lesson engine ---------- */
+// mode: lesson | review | mistakes | exam
+function startSession(opts) {
+  const { mode, key, title } = opts;
+  let items = [];
+  if (mode === "lesson" && !opts.qs) {
+    const [cid, ui, li] = key.split("."); const l = C.courses.find((c) => c.id === cid).units[+ui].lessons[+li];
+    l.teach.forEach((t, i) => items.push({ teach: t, i, n: l.teach.length }));
+    shuffle(l.q.filter((q) => q.k !== "match")).forEach((q) => items.push({ q }));
+    l.q.filter((q) => q.k === "match").forEach((q) => items.push({ q }));
+  } else items = opts.qs.map((q) => ({ q }));
+  const sess = { mode, key, title, items, pos: 0, total: items.filter((x) => x.q).length, correct: 0, wrongIds: new Set(), xp: 0, start: Date.now(), answered: 0,
+    examLog: [], deadline: opts.minutes ? Date.now() + opts.minutes * 60000 : null, courseId: opts.courseId || S.course };
+  lessonOpen = true;
+  const el = document.createElement("div"); el.className = "lesson"; el.dataset.course = sess.courseId; el.setAttribute("role", "dialog");
+  document.body.appendChild(el);
+  sess.el = el;
+  if (sess.deadline) sess.tick = setInterval(() => { const t = $(".timer", el); if (!t) return; const left = Math.max(0, sess.deadline - Date.now()); t.textContent = fmtTime(left); if (!left) finish(sess, true); }, 1000);
+  showItem(sess);
+}
+const fmtTime = (ms) => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+
+function closeSession(sess) { clearInterval(sess.tick); sess.el.remove(); lessonOpen = false; document.onkeydown = null; render(); }
+
+function header(sess) {
+  const pct = Math.min(100, Math.round(((sess.mode === "exam" ? sess.answered : sess.correctOnce || 0) / sess.total) * 100));
+  return `<div class="col head"><button class="xbtn" data-quit aria-label="Quit">${ico("x")}</button><div class="bar"><i style="width:${pct}%"></i></div>
+    ${sess.deadline ? `<span class="timer">${fmtTime(sess.deadline - Date.now())}</span>` : S.settings.hearts && sess.mode !== "exam" ? `<span class="chip c-heart" style="padding:0">${ico("heart")}<span>${S.hearts.n}</span></span>` : ""}</div>`;
+}
+
+function showItem(sess) {
+  const it = sess.items[sess.pos];
+  if (!it) return finish(sess);
+  const el = sess.el;
+  if (it.teach) {
+    el.innerHTML = header(sess) + `<div class="body"><div class="col"><div class="kicker">${ico("bulb")}New concept</div><div class="teach"><h2>${esc(it.teach.h)}</h2>${md(it.teach.b)}</div>
+      <div class="dots">${Array.from({ length: it.n }, (_, i) => `<i class="${i === it.i ? "on" : ""}"></i>`).join("")}</div></div></div>
+      <div class="foot"><div class="col"><span class="small">Read it, then try the questions.</span><button class="btn" data-next>Continue</button></div></div>`;
+    bindCommon(sess);
+    $("[data-next]", el).focus();
+    document.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); sess.pos++; showItem(sess); } };
+    $("[data-next]", el).onclick = () => { sess.pos++; showItem(sess); };
+    return;
+  }
+  const q = it.q;
+  let answer = null; // user's pick
+  const kickerTxt = it.retry ? "Previous mistake" : q.k === "tf" ? "True or false" : q.k === "fill" ? "Fill in the blank" : q.k === "match" ? "Match the pairs" : "Choose the answer";
+  let inner = "";
+  let opts = null;
+  if (q.k === "mc") {
+    opts = it.order || (it.order = shuffle(q.o.map((t, i) => ({ t, i }))));
+    inner = `<div class="prompt">${esc(q.p)}</div><div class="opts" role="group">${opts.map((o, n) => `<button class="opt" data-o="${n}" aria-pressed="false"><span class="k">${n + 1}</span><span>${esc(o.t)}</span></button>`).join("")}</div>`;
+  } else if (q.k === "tf") {
+    inner = `<div class="prompt">${esc(q.p)}</div><div class="opts tf" role="group"><button class="opt" data-o="0" aria-pressed="false">True</button><button class="opt" data-o="1" aria-pressed="false">False</button></div>`;
+  } else if (q.k === "fill") {
+    opts = it.order || (it.order = shuffle(q.o.map((t, i) => ({ t, i }))));
+    const [a, b] = q.p.split("___");
+    inner = `<div class="sentence">${esc(a)}<button class="blank" data-blank aria-label="Blank">&nbsp;</button>${esc(b || "")}</div><div class="bank">${opts.map((o, n) => `<button class="word" data-w="${n}">${esc(o.t)}</button>`).join("")}</div>`;
+  } else if (q.k === "match") {
+    const L = q.pairs.map((p, i) => ({ t: p[0], i })), R = shuffle(q.pairs.map((p, i) => ({ t: p[1], i })));
+    it.mR = R;
+    inner = `<div class="prompt">${esc(q.p)}</div><div class="match"><div class="colm">${L.map((x) => `<button class="opt" data-l="${x.i}" aria-pressed="false">${esc(x.t)}</button>`).join("")}</div><div class="colm">${R.map((x, n) => `<button class="opt" data-r="${n}" aria-pressed="false">${esc(x.t)}</button>`).join("")}</div></div>`;
+  }
+  const examMode = sess.mode === "exam";
+  el.innerHTML = header(sess) + `<div class="body"><div class="col"><div class="kicker">${ico(it.retry ? "target" : "star")}${kickerTxt}</div>${inner}</div></div>
+    <div class="foot" id="foot"><div class="col">${q.k === "match" ? `<span class="small">Tap a term, then its match.</span>` : examMode ? `<button class="skip" data-skip>Skip</button>` : `<span></span>`}${q.k === "match" ? "" : `<button class="btn" data-check disabled>${examMode ? "Next" : "Check"}</button>`}</div></div>`;
+  bindCommon(sess);
+  const check = $("[data-check]", el);
+  const setPick = (v) => { answer = v; if (check) check.disabled = v === null; };
+
+  if (q.k === "mc" || q.k === "tf") {
+    const btns = [...el.querySelectorAll("[data-o]")];
+    btns.forEach((b) => b.onclick = () => { btns.forEach((x) => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); setPick(+b.dataset.o); });
+    document.onkeydown = (e) => {
+      const n = parseInt(e.key, 10);
+      if (n >= 1 && n <= btns.length && !sess.locked) { btns[n - 1].click(); }
+      if (e.key === "Enter" && check && !check.disabled) { e.preventDefault(); check.click(); }
+    };
+  }
+  if (q.k === "fill") {
+    const blank = $("[data-blank]", el), words = [...el.querySelectorAll("[data-w]")];
+    const put = (n) => { words.forEach((w) => w.classList.remove("used")); if (n === null) { blank.innerHTML = "&nbsp;"; blank.classList.remove("filled"); } else { blank.textContent = opts[n].t; blank.classList.add("filled"); words[n].classList.add("used"); } setPick(n); };
+    words.forEach((w) => w.onclick = () => put(+w.dataset.w));
+    blank.onclick = () => { if (!sess.locked) put(null); };
+    document.onkeydown = (e) => { const n = parseInt(e.key, 10); if (n >= 1 && n <= words.length && !sess.locked) put(n - 1); if (e.key === "Enter" && !check.disabled) { e.preventDefault(); check.click(); } };
+  }
+  sess.locked = false;
+  if (check) check.onclick = () => {
+    let ok, correctText;
+    if (q.k === "mc") { ok = opts[answer].i === q.a; correctText = q.o[q.a]; }
+    else if (q.k === "tf") { ok = (answer === 0) === q.a; correctText = q.a ? "True" : "False"; }
+    else { ok = opts[answer].i === q.a; correctText = q.o[q.a]; }
+    if (examMode) { sess.examLog.push({ q, ok, pick: q.k === "tf" ? (answer === 0 ? "True" : "False") : opts[answer].t }); record(q, ok); sess.answered++; sess.pos++; return showItem(sess); }
+    sess.locked = true;
+    // mark options
+    if (q.k === "mc" || q.k === "tf") {
+      el.querySelectorAll("[data-o]").forEach((b) => { const n = +b.dataset.o; const isRight = q.k === "mc" ? opts[n].i === q.a : (n === 0) === q.a; if (isRight) b.classList.add("right"); else if (n === answer) b.classList.add("wrong"); b.disabled = true; });
+    }
+    if (q.k === "fill") { $("[data-blank]", el).style.borderColor = ok ? "var(--good)" : "var(--bad)"; el.querySelectorAll("[data-w]").forEach((w) => w.disabled = true); }
+    feedback(sess, it, ok, ok ? "" : `Correct answer: <strong>${esc(correctText)}</strong>`);
+  };
+  const skip = $("[data-skip]", el);
+  if (skip) skip.onclick = () => { sess.examLog.push({ q, ok: false, pick: "(skipped)" }); record(q, false); sess.answered++; sess.pos++; showItem(sess); };
+
+  if (q.k === "match") {
+    let selL = null, selR = null, misses = 0, paired = 0;
+    const Ls = [...el.querySelectorAll("[data-l]")], Rs = [...el.querySelectorAll("[data-r]")];
+    const tryPair = () => {
+      if (selL === null || selR === null) return;
+      const lb = Ls.find((b) => +b.dataset.l === selL), rb = Rs.find((b) => +b.dataset.r === selR);
+      if (q.pairs[selL][1] === it.mR[selR].t) {
+        [lb, rb].forEach((b) => { b.classList.add("paired"); b.disabled = true; b.setAttribute("aria-pressed", "false"); });
+        paired++; beep("good");
+        if (paired === q.pairs.length) { const ok = misses === 0; feedback(sess, it, ok, ok ? "" : `You had ${misses} mismatch${misses === 1 ? "" : "es"}. This one will come back.`); }
+      } else {
+        misses++; beep("bad");
+        [lb, rb].forEach((b) => { b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); b.setAttribute("aria-pressed", "false"); setTimeout(() => b.classList.remove("shake"), 450); });
+      }
+      selL = selR = null;
+    };
+    Ls.forEach((b) => b.onclick = () => { Ls.forEach((x) => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); selL = +b.dataset.l; tryPair(); });
+    Rs.forEach((b) => b.onclick = () => { Rs.forEach((x) => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); selR = +b.dataset.r; tryPair(); });
+    document.onkeydown = null;
+  }
+}
+
+function record(q, ok) {
+  const s = S.seen[q.id] || (S.seen[q.id] = { c: 0, w: 0 });
+  s.h = (hist(s) + (ok ? "1" : "0")).slice(-5);
+  if (ok) { s.c++; if (S.mistakes[q.id]) { delete S.mistakes[q.id]; } }
+  else { s.w++; S.mistakes[q.id] = (S.mistakes[q.id] || 0) + 1; }
+  const b = S.srs[q.id]?.b || 0, nb = ok ? Math.min(5, b + 1) : 1;
+  S.srs[q.id] = { b: nb, due: addDays(today(), ok ? BOX_DAYS[nb] : 1) };
+}
+
+function feedback(sess, it, ok, extra) {
+  const q = it.q;
+  const firstTry = !it.retry;
+  record(q, ok);
+  if (ok) { if (firstTry) sess.correct++; sess.correctOnce = (sess.correctOnce || 0) + 1; beep("good"); }
+  else {
+    beep("bad");
+    sess.wrongIds.add(q.id);
+    if (S.settings.hearts && sess.mode !== "review") S.hearts.n = Math.max(0, S.hearts.n - 1);
+    // re-queue at the end, Duolingo style
+    sess.items.push({ q, retry: true });
+  }
+  save();
+  const foot = $("#foot", sess.el);
+  const praise = ["Nice!", "Correct!", "Great job!", "You got it!", "Exactly!"];
+  foot.className = "foot " + (ok ? "good" : "bad");
+  foot.innerHTML = `<div class="col"><div class="feedback" role="status"><h3>${ico(ok ? "check" : "x")}${ok ? praise[Math.floor(Math.random() * praise.length)] : "Not quite"}</h3>
+    ${extra ? `<p>${extra}</p>` : ""}${q.x ? `<p>${esc(q.x)}</p>` : ""}</div><button class="btn" data-cont>Continue</button></div>`;
+  const bar = $(".head .bar > i", sess.el); if (bar) bar.style.width = Math.min(100, Math.round(((sess.correctOnce || 0) / sess.total) * 100)) + "%";
+  const hc = $(".head .c-heart span", sess.el); if (hc) hc.textContent = S.hearts.n;
+  const go = () => {
+    if (S.settings.hearts && S.hearts.n <= 0 && sess.mode !== "review") return outOfHearts(sess);
+    sess.pos++; showItem(sess);
+  };
+  $("[data-cont]", sess.el).onclick = go;
+  $("[data-cont]", sess.el).focus();
+  document.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); go(); } };
+}
+
+function outOfHearts(sess) {
+  sess.el.innerHTML = `<div class="body"><div class="col done"><svg class="mascot" viewBox="0 0 120 110" aria-hidden="true"><use href="#bull"/></svg><h1 style="color:var(--heart)">Out of hearts</h1>
+    <p>Do a quick review to refill them, or switch hearts off in Profile if you'd rather study without limits.</p>
+    <div style="display:grid;gap:12px;width:100%;max-width:340px"><button class="btn" data-refill>Review to refill</button><button class="btn ghost" data-quit>Back to path</button></div></div></div>`;
+  bindCommon(sess);
+  $("[data-refill]", sess.el).onclick = () => { closeSession(sess); startReview(); };
+}
+
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const box = document.createElement("div"); box.className = "confetti";
+  const cols = ["var(--sie)", "var(--s7)", "var(--s66)", "var(--lh)", "var(--gold)"];
+  for (let i = 0; i < 60; i++) { const p = document.createElement("i"); p.style.left = Math.random() * 100 + "%"; p.style.background = cols[i % cols.length]; p.style.animationDelay = Math.random() * 0.5 + "s"; p.style.animationDuration = 1.2 + Math.random() * 1 + "s"; box.appendChild(p); }
+  document.body.appendChild(box); setTimeout(() => box.remove(), 3000);
+}
+
+function finish(sess, timeUp) {
+  clearInterval(sess.tick);
+  const el = sess.el, secs = Math.round((Date.now() - sess.start) / 1000);
+  if (sess.mode === "exam") {
+    const c = C.courses.find((x) => x.id === sess.courseId);
+    sess.items.slice(sess.answered).forEach((x) => sess.examLog.push({ q: x.q, ok: false, pick: "(not answered)" }));
+    const right = sess.examLog.filter((x) => x.ok).length, pct = Math.round((right / sess.examLog.length) * 100);
+    const need = c.exam.passNum || parseInt(c.exam.pass, 10) || 70, pass = pct >= need;
+    const prev = S.exams[c.id]; S.exams[c.id] = { best: Math.max(prev?.best || 0, pct), last: pct, n: (prev?.n || 0) + 1 };
+    addXP(right * 2); save();
+    if (pass) { beep("win"); confetti(); }
+    const missed = sess.examLog.filter((x) => !x.ok);
+    el.innerHTML = `<div class="body"><div class="col done"><svg class="mascot" viewBox="0 0 120 110" aria-hidden="true"><use href="#bull"/></svg>
+      <h1 style="color:${pass ? "var(--good)" : "var(--bad)"}">${timeUp ? "Time's up. " : ""}${pass ? "You'd pass!" : "Not yet"}</h1>
+      <p>${right} of ${sess.examLog.length} correct. The real ${esc(c.name)} needs about ${need}%.</p>
+      <div class="tiles"><div class="tile" style="--t:${pass ? "var(--good)" : "var(--bad)"}"><span>Score</span><b>${pct}%</b></div><div class="tile" style="--t:var(--c)"><span>Time</span><b>${fmtTime(secs * 1000)}</b></div><div class="tile" style="--t:var(--gold)"><span>XP</span><b>+${right * 2}</b></div></div>
+      <div class="card secs" style="width:100%;text-align:left"><h3>By exam section</h3>${(c.outline || []).map((o) => { const l = sess.examLog.filter((x) => QM[x.q.id]?.sec === o.id); if (!l.length) return ""; const r = l.filter((x) => x.ok).length, sp = Math.round((r / l.length) * 100);
+        return `<div class="sec"><div class="row"><span class="secname">${esc(o.name)}</span><span class="small mono">${r}/${l.length}</span></div><div class="secbar" style="--need:${need}%"><i style="width:${sp}%;background:${sp >= need ? "var(--good)" : "var(--bad)"}"></i></div></div>`; }).join("")}</div>
+      ${missed.length ? `<div class="review-list"><h2 style="font-size:20px">Review what you missed</h2>${missed.map((m) => `<div class="card"><b>${esc(m.q.p)}</b><span class="small">Your answer: ${esc(m.pick)}</span><span>Correct: <strong style="color:var(--good)">${esc(m.q.k === "tf" ? (m.q.a ? "True" : "False") : m.q.o[m.q.a])}</strong></span>${m.q.x ? `<span class="small">${esc(m.q.x)}</span>` : ""}</div>`).join("")}</div>` : ""}
+      <div style="width:100%;max-width:340px"><button class="btn wide" data-quit>Done</button></div></div></div>`;
+    bindCommon(sess);
+    return;
+  }
+  const xp = (sess.mode === "lesson" ? 10 : sess.mode === "review" ? 8 : 6) + (sess.wrongIds.size === 0 ? 5 : 0);
+  const acc = sess.total ? Math.round((sess.correct / sess.total) * 100) : 100;
+  addXP(xp);
+  if (sess.key) S.done[sess.key] = { best: Math.max(S.done[sess.key]?.best || 0, acc), at: today() };
+  if (sess.mode === "review") S.hearts.n = 5;
+  save(); beep("win"); confetti();
+  const msgs = acc === 100 ? "Perfect lesson! Not one miss." : acc >= 80 ? "Strong work. That's exam-ready territory." : "Done! The ones you missed are saved in Practice.";
+  el.innerHTML = `<div class="body"><div class="col done"><svg class="mascot" viewBox="0 0 120 110" aria-hidden="true"><use href="#bull"/></svg>
+    <h1>${sess.key && sess.key.endsWith(".review") ? "Unit review complete!" : sess.mode === "lesson" ? "Lesson complete!" : sess.mode === "review" ? `${esc(sess.title || "Review")} complete!` : "Mistakes practiced!"}</h1><p>${msgs}${sess.mode === "review" ? " Hearts refilled." : ""}</p>
+    <div class="tiles"><div class="tile" style="--t:var(--gold)"><span>XP earned</span><b>+${xp}</b></div><div class="tile" style="--t:var(--good)"><span>Accuracy</span><b>${acc}%</b></div><div class="tile" style="--t:var(--c)"><span>Time</span><b>${fmtTime(secs * 1000)}</b></div></div>
+    <p class="small">Today: <b class="mono">${S.day.xp}/${S.goal} XP</b> · Streak <b class="mono">${S.streak.n}</b> day${S.streak.n === 1 ? "" : "s"}</p>
+    <div style="width:100%;max-width:340px"><button class="btn wide" data-quit>Continue</button></div></div></div>`;
+  bindCommon(sess);
+  $("[data-quit]", el).focus();
+  document.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); closeSession(sess); } };
+}
+
+function bindCommon(sess) {
+  sess.el.querySelectorAll("[data-quit]").forEach((b) => b.onclick = () => closeSession(sess));
+}
+
+function startReview() {
+  const c = course();
+  let pool = allQ(c, (ui, li) => S.done[lkey(c.id, ui, li)]);
+  if (!pool.length) pool = allQ(c);
+  startSession({ mode: "review", qs: shuffle(pool).slice(0, 10) });
+}
+function startExam(cid, n) {
+  const c = C.courses.find((x) => x.id === cid);
+  const pool = buildExam(c, n || 25);
+  const items = c.exam.items || c.exam.scored || 75;
+  const pace = c.exam.minutes / items;
+  startSession({ mode: "exam", qs: pool, minutes: Math.max(5, Math.round(pool.length * pace)), courseId: cid });
+}
+
+function toast(msg) { const t = document.createElement("div"); t.className = "toast"; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); }
+
+/* ---------- events ---------- */
+app.addEventListener("click", (e) => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.id === "coursechip") { pickerOpen = !pickerOpen; return render(); }
+  if (t.dataset.pick) { S.course = t.dataset.pick; pickerOpen = false; save(); window.scrollTo(0, 0); return render(); }
+  if (t.dataset.go) { tab = t.dataset.go; pickerOpen = false; window.scrollTo(0, 0); return render(); }
+  if (t.dataset.switch) { S.course = t.dataset.switch; tab = "learn"; save(); window.scrollTo(0, 0); return render(); }
+  if (t.dataset.notes !== undefined) return openNotes(+t.dataset.notes);
+  if (t.dataset.exam) return startExam(t.dataset.exam, +t.dataset.n || 25);
+  if (t.dataset.goal) { S.goal = +t.dataset.goal; save(); return render(); }
+  if (t.dataset.practice === "review") return startReview();
+  if (t.dataset.practice === "due") { const ids = dueIds(course()); return startSession({ mode: "review", title: "Spaced review", qs: shuffle(ids.map(findQ)).slice(0, 15) }); }
+  if (t.dataset.practice === "weak") return startSession({ mode: "review", title: "Weak spots", qs: weakSet(course()).qs });
+  if (t.dataset.practice === "mistakes") {
+    const c = course(); const ids = Object.keys(S.mistakes).filter((id) => id.startsWith(c.id + "."));
+    return startSession({ mode: "mistakes", qs: shuffle(ids.map(findQ).filter(Boolean)).slice(0, 12) });
+  }
+  if (t.dataset.open) {
+    const key = t.dataset.open;
+    if (S.settings.hearts && S.hearts.n <= 0) { toast("Out of hearts. Do a Practice review to refill."); tab = "practice"; return render(); }
+    if (key.endsWith(".review")) {
+      const [cid, ui] = key.split("."); const c = C.courses.find((x) => x.id === cid);
+      return startSession({ mode: "lesson", key, qs: shuffle(allQ(c, (u) => u === +ui).filter((q) => q.k !== "match")).slice(0, 10) });
+    }
+    return startSession({ mode: "lesson", key });
+  }
+  if (t.id === "backup") {
+    const code = btoa(unescape(encodeURIComponent(JSON.stringify(S))));
+    const ta = $("#restore-code");
+    const done = () => toast("Backup code copied");
+    try { navigator.clipboard.writeText(code).then(done, () => { ta.value = code; ta.select(); toast("Select and copy the code below"); }); } catch (e) { ta.value = code; ta.select(); toast("Select and copy the code below"); }
+    return;
+  }
+  if (t.id === "restore") {
+    const raw = $("#restore-code").value.trim();
+    try { const d = JSON.parse(decodeURIComponent(escape(atob(raw)))); if (!d || typeof d !== "object" || !("xp" in d)) throw 0; S = Object.assign(fresh(), d); rollDay(); save(); toast("Progress restored"); return render(); }
+    catch (e) { return toast("That code didn't work. Copy the whole code and try again."); }
+  }
+  if (t.id === "reset") {
+    if (t.dataset.armed) { const keep = S.settings; S = fresh(); S.settings = keep; save(); toast("Progress reset"); return render(); }
+    t.dataset.armed = "1"; t.textContent = "Tap again to confirm"; setTimeout(() => { if (t.isConnected) { delete t.dataset.armed; t.textContent = "Reset everything"; } }, 4000);
+  }
+});
+app.addEventListener("change", (e) => {
+  const id = e.target.id;
+  if (id === "set-hearts") S.settings.hearts = e.target.checked;
+  if (id === "set-sound") S.settings.sound = e.target.checked;
+  if (id === "set-unlock") S.settings.unlockAll = e.target.checked;
+  save(); render();
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { const s = $(".sheet"); if (s) s.remove(); } });
+
+fetch("content.json").then((r) => r.json()).then((data) => { C = data; indexContent(); render(); })
+  .catch(() => { app.innerHTML = `<div class="loading">Couldn't load the lessons. Reload the page to try again.</div>`; });
+})();
+</script>
+
+</body>
+</html>
