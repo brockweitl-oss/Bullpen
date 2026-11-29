@@ -1,6 +1,7 @@
 // Life & Health (CO) — Colorado Life and Accident & Health producer license
 // Built from the Pearson VUE Colorado Insurance Content Outlines (effective 1/1/2024, #120606)
-// and the Colorado Insurance Licensing Candidate Handbook (#120600).
+// and the Colorado Insurance Licensing Candidate Handbook (#120600, July 2026 edition, rev. 09/2026).
+// Currency audit: November 29, 2026.
 // Question shapes:
 //  ["mc", prompt, [options], correctIndex, why]
 //  ["tf", statement, true|false, why]
@@ -14,12 +15,12 @@ export default {
   exam: {
     questions: "Two exams: Life (01) 80 scored + 10 pretest; Accident & Health (02) 80 scored + 11 pretest",
     time: "2 hours per exam",
-    pass: "70 scaled (per exam)",
+    pass: "Scaled score on a 0–100 scale, cut set by the Division (practice target 70)",
     passNum: 70,
     scored: 80,
     minutes: 120,
-    vendor: "Pearson VUE, for the Colorado Division of Insurance",
-    note: "Colorado gives Life and Accident & Health as two separate exams (no combined exam), each 50 general-knowledge plus 30 Colorado-law scored questions. You must finish 50 hours of approved pre-licensing training per line first, then apply on Sircon or NIPR within a year of passing.",
+    vendor: "Pearson VUE test centers (online testing ended 12/15/2025), for the Colorado Division of Insurance",
+    note: "Colorado gives Life and Accident & Health as two separate exams (no combined exam), each 50 general-knowledge plus 30 Colorado-law scored questions. You must finish 50 hours of approved pre-licensing training per line first, then apply on Sircon or NIPR within a year of passing. The fee is $41 for up to two exams in one session, and you must wait 24 hours before booking a retake.",
   },
   // Item counts from the official outlines: Life 50 general + 30 Colorado; A&H 50 general + 30 Colorado.
   // Weight = items / 160 total scored items. The "common" Colorado section appears on both exams
