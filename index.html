@@ -418,16 +418,24 @@ function beep(kind) {
 
 /* ---------- content ---------- */
 let C = null; // {version, courses}
-const QM = {}; // question id -> {c, sec, co}
+const QM = {}, QIDX = {}, LK = {}; // question id -> meta / question; lesson key -> position
 function indexContent() {
-  C.courses.forEach((c) => c.units.forEach((u) => u.lessons.forEach((l) => l.q.forEach((q) => { QM[q.id] = { c: c.id, sec: u.sec, co: !!u.co }; }))));
-  if (S.cv !== C.version) { // new course content: question ids changed, keep XP and streak
-    S.done = {}; S.mistakes = {}; S.seen = {}; S.srs = {}; S.exams = {}; S.cv = C.version; save();
-  }
+  C.courses.forEach((c) => c.units.forEach((u, ui) => {
+    LK[u.rkey] = { c: c.id, ui };
+    u.lessons.forEach((l, li) => { LK[l.key] = { c: c.id, ui, li }; l.q.forEach((q) => { QM[q.id] = { c: c.id, sec: u.sec, co: !!u.co }; QIDX[q.id] = q; }); });
+  }));
+  // Ids come from the question and lesson text, so updated content keeps your progress.
+  // Only answers to questions that were rewritten or removed are dropped.
+  let pruned = false;
+  for (const bag of [S.seen, S.srs, S.mistakes]) for (const id of Object.keys(bag)) if (!QIDX[id]) { delete bag[id]; pruned = true; }
+  for (const k of Object.keys(S.done)) if (!LK[k]) { delete S.done[k]; pruned = true; }
+  if (S.cv !== C.version) { S.cv = C.version; pruned = true; }
+  if (pruned) save();
 }
 const course = () => C.courses.find((c) => c.id === S.course) || C.courses[0];
-const lkey = (c, u, l) => `${c}.${u}.${l}`;
-const rkey = (c, u) => `${c}.${u}.review`;
+const byId = (cid) => C.courses.find((x) => x.id === cid);
+const lkey = (cid, ui, li) => byId(cid).units[ui].lessons[li].key;
+const rkey = (cid, ui) => byId(cid).units[ui].rkey;
 function seq(c) { // ordered nodes for unlock logic
   const out = [];
   c.units.forEach((u, ui) => { u.lessons.forEach((l, li) => out.push(lkey(c.id, ui, li))); out.push(rkey(c.id, ui)); });
@@ -435,7 +443,7 @@ function seq(c) { // ordered nodes for unlock logic
 }
 function courseProgress(c) { const s = seq(c); return s.filter((k) => S.done[k]).length / s.length; }
 function allQ(c, filter) { const out = []; c.units.forEach((u, ui) => u.lessons.forEach((l, li) => { if (!filter || filter(ui, li)) l.q.forEach((q) => out.push(q)); })); return out; }
-function findQ(id) { const [cid, ui, li, qi] = id.split("."); const c = C.courses.find((x) => x.id === cid); return c?.units[+ui]?.lessons[+li]?.q[+qi]; }
+function findQ(id) { return QIDX[id]; }
 
 /* ---------- learning model ---------- */
 // Spaced repetition: Leitner boxes. Right answers move a card up a box and push its next review out.
@@ -574,7 +582,7 @@ function roadView() {
   const steps = [
     ["sie", "Pass the SIE", "Anyone 18 or older can take it, even before being hired. No firm sponsor needed, and a pass stays good for 4 years."],
     ["s7", "Pass the Series 7", "Edward Jones sponsors this during your paid study period. Studying for the SIE and Series 7 is the main focus for about the first 10 weeks."],
-    ["s66", "Pass the Series 66", "Taken after the Series 7. With both, you can register in Colorado as a securities agent and an investment adviser representative."],
+    ["s66", "Pass the Series 66", "Taken after the Series 7. In Colorado, the SIE and Series 7 cover registering as a sales representative; the Series 66 plus the Series 7 qualifies you as an investment adviser representative, so you can give advice for a fee."],
     ["lh", "Get your Colorado Life & Health licenses", "Colorado gives two separate exams, Life and Accident & Health, at Pearson VUE. Each has 80 scored questions in 2 hours: 50 general plus 30 on Colorado law."],
   ];
   const link = (t, u) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`;
@@ -590,7 +598,7 @@ function roadView() {
     <div class="card" data-course="lh"><h3>Colorado insurance checklist</h3>
       <ul class="check">
         <li><b>50 hours of pre-licensing education per line</b> (Life, and Accident & Health), each including 3 hours of ethics. Completion is good for 1 year. This app is study practice and doesn't count toward those hours.</li>
-        <li><b>Pass each exam at Pearson VUE.</b> Scores are scaled; passing is commonly reported as 70.</li>
+        <li><b>Pass each exam at a Pearson VUE test center.</b> Online testing ended in December 2025. Scores are scaled and the Division sets the cut score; this app practices against 70.</li>
         <li><b>Apply for the license within 1 year of passing</b>, through NIPR or Sircon.</li>
         <li><b>Before selling long-term care</b>: 16 hours of LTC training. <b>Before selling annuities</b>: a 4-hour annuity training course.</li>
         <li><b>Renew every 2 years</b> at the end of your birth month: 24 hours of CE, including 3 of ethics. There's no grace period.</li>
@@ -599,13 +607,14 @@ function roadView() {
       <ul class="links">${link("Colorado Division of Insurance: producers", "https://doi.colorado.gov/insurance-industry/for-producers/agents")}${link("Pearson VUE: Colorado insurance exams and candidate handbook", "https://www.pearsonvue.com/us/en/co/insurance.html")}</ul></div>
     ${CO_SEC}
     <div class="card"><h3>From Edward Jones</h3><ul class="links">${link("What licenses does a financial advisor need?", "https://careers.edwardjones.com/blog/what-licenses-does-a-financial-advisor-need/")}${link("Financial advisor training", "https://careers.edwardjones.com/blog/financial_advisor_training_that_lays_foundation/")}</ul></div>
-    <div class="card"><h3>About Bullpen</h3><p class="small">Courses follow the official FINRA, NASAA and Pearson VUE content outlines, with questions in the same proportions as each exam. It's study practice alongside your firm's official prep program, not a replacement for it. Rules and dollar limits change, so check anything important against the official links in Practice.</p></div>
+    <div class="card"><h3>About Bullpen</h3><p class="small">Courses follow the official FINRA, NASAA and Pearson VUE content outlines, with questions in the same proportions as each exam. It's study practice alongside your firm's official prep program, not a replacement for it. Facts last checked against official sources: <b>${esc(new Date(C.checked + "T12:00").toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" }))}</b>. Rules and dollar limits change, so check anything important against the official links in Practice.</p></div>
   </div>`;
 }
 
 const CO_SEC = `<div class="card" data-course="s66"><h3>Colorado securities checklist</h3>
       <ul class="check">
         <li><b>Your regulator is the Colorado Division of Securities</b>, which enforces the Colorado Securities Act. Colorado calls agents "sales representatives."</li>
+        <li><b>Sales representatives</b> of a FINRA firm like Edward Jones need only the FINRA exams (SIE and Series 7). Colorado requires no separate state-law exam for them.</li>
         <li><b>Investment adviser representatives</b> qualify with the Series 65, or the Series 66 plus the Series 7. Registration runs through FINRA's CRD system, filed by your firm.</li>
         <li><b>Keep your Form U4 current</b>: amendments within 30 days.</li>
         <li><b>IAR continuing education</b>: 12 credits every year (6 Products and Practice, 6 Ethics and Professional Responsibility). FINRA CE counts toward the Products and Practice credits. Credits don't carry forward.</li>
@@ -672,7 +681,7 @@ function startSession(opts) {
   const { mode, key, title } = opts;
   let items = [];
   if (mode === "lesson" && !opts.qs) {
-    const [cid, ui, li] = key.split("."); const l = C.courses.find((c) => c.id === cid).units[+ui].lessons[+li];
+    const at = LK[key]; const l = byId(at.c).units[at.ui].lessons[at.li];
     l.teach.forEach((t, i) => items.push({ teach: t, i, n: l.teach.length }));
     shuffle(l.q.filter((q) => q.k !== "match")).forEach((q) => items.push({ q }));
     l.q.filter((q) => q.k === "match").forEach((q) => items.push({ q }));
@@ -927,7 +936,7 @@ app.addEventListener("click", (e) => {
     const key = t.dataset.open;
     if (S.settings.hearts && S.hearts.n <= 0) { toast("Out of hearts. Do a Practice review to refill."); tab = "practice"; return render(); }
     if (key.endsWith(".review")) {
-      const [cid, ui] = key.split("."); const c = C.courses.find((x) => x.id === cid);
+      const at = LK[key], cid = at.c, ui = at.ui; const c = byId(cid);
       return startSession({ mode: "lesson", key, qs: shuffle(allQ(c, (u) => u === +ui).filter((q) => q.k !== "match")).slice(0, 10) });
     }
     return startSession({ mode: "lesson", key });
