@@ -24,3 +24,10 @@ for (const id of ids) {
 const version = "v3-" + n;
 fs.writeFileSync("content.json", JSON.stringify({ version, checked: process.env.CHECKED || new Date().toISOString().slice(0, 10), courses }));
 console.log(version, fs.statSync("content.json").size, "bytes");
+
+// Assemble the page: inline feature modules into the main script at the marker.
+const mods = ["game", "plan", "listen", "drills", "lab"].map((m) => fs.readFileSync(`js/${m}.js`, "utf8"));
+const page = fs.readFileSync("bullpen.html", "utf8");
+if (!page.includes("/*@MODULES@*/")) throw new Error("module marker missing");
+fs.writeFileSync("app.html", page.replace("/*@MODULES@*/", () => mods.join("\n\n")));
+console.log("app.html", fs.statSync("app.html").size, "bytes");

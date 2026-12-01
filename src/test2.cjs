@@ -8,7 +8,7 @@ const srv = http.createServer((q, r) => {
   const f = q.url === '/' ? '/index.html' : q.url;
   if (f === '/index.html') {
     r.setHeader('content-type', 'text/html');
-    return r.end('<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>' + fs.readFileSync(path.join(dir, 'bullpen.html')) + '</body></html>');
+    return r.end('<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>' + fs.readFileSync(path.join(dir, 'app.html')) + '</body></html>');
   }
   try { r.end(fs.readFileSync(path.join(dir, f.slice(1)))); } catch (e) { r.statusCode = 404; r.end(); }
 }).listen(8766);

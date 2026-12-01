@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path');
 const { chromium } = require('playwright');
 const out = process.argv[2];
 const dir = __dirname;
-const page = fs.readFileSync(path.join(dir, 'bullpen.html'), 'utf8');
+const page = fs.readFileSync(path.join(dir, 'app.html'), 'utf8');
 
 const head = `<!doctype html>
 <html lang="en">

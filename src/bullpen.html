@@ -134,7 +134,7 @@ button { font: inherit; color: inherit; }
 .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--surface); border-top: 2px solid var(--line);
   padding: 6px max(16px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
   display: flex; justify-content: center; gap: 4px; }
-.nav button { flex: 1; max-width: 140px; border: 2px solid transparent; background: none; border-radius: 12px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); cursor: pointer; }
+.nav button { flex: 1; min-width: 0; max-width: 120px; border: 2px solid transparent; background: none; border-radius: 12px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); cursor: pointer; }
 .nav button svg { width: 26px; height: 26px; }
 .nav button[aria-current="page"] { color: var(--c); border-color: var(--c); background: var(--c-lt); }
 @media (min-width: 960px) {
@@ -233,7 +233,7 @@ button { font: inherit; color: inherit; }
 .feedback h3 { font-size: 22px; display: flex; gap: 8px; align-items: center; }
 .foot.good h3 { color: var(--good); } .foot.bad h3 { color: var(--bad); }
 .feedback h3 svg { width: 26px; height: 26px; }
-.feedback p { margin: 0; font-size: 15px; }
+.feedback p { margin: 0; font-size: 15px; white-space: pre-line; }
 .foot.good .btn { --b: var(--good); --bd: #1f7437; }
 .foot.bad .btn { --b: var(--bad); --bd: #9f2428; }
 .skip { border: 0; background: none; color: var(--muted); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; cursor: pointer; padding: 10px; }
@@ -277,6 +277,20 @@ textarea { width: 100%; font: 13px/1.4 var(--mono); padding: 10px; border: 2px s
 .check { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; }
 .check li { padding-left: 26px; position: relative; }
 .check li::before { content: ""; position: absolute; left: 2px; top: .3em; width: 14px; height: 14px; border-radius: 4px; border: 2px solid var(--c); }
+.lvlstrip { margin-top: 14px; width: 100%; display: flex; gap: 12px; align-items: center; border: 2px solid var(--line); background: var(--surface); border-radius: var(--r); padding: 10px 14px; cursor: pointer; color: var(--ink); }
+.lvlstrip .lvlnum { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--gold); color: var(--surface); display: grid; place-items: center; font: 800 20px var(--display); }
+.lvlstrip b { display: block; font-family: var(--display); font-size: 16px; margin-bottom: 4px; }
+.lvlstrip .bar { display: block; height: 8px; }
+.labgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.labcard { display: flex; gap: 12px; align-items: center; border: 2px solid var(--line); border-bottom-width: 4px; background: var(--surface); border-radius: var(--r); padding: 14px; cursor: pointer; color: var(--ink); min-width: 0; }
+.labcard:hover { background: var(--sunk); }
+.labcard b { font-family: var(--display); font-size: 17px; }
+.labicon { flex: none; width: 44px; height: 44px; border-radius: 14px; background: var(--c-lt); color: var(--c); display: grid; place-items: center; }
+.labicon svg { width: 24px; height: 24px; }
+.labsheet .panel { max-width: 860px; }
+.labbody { min-width: 0; }
+.gym { border-color: var(--c); }
+select { font: 600 15px var(--body); padding: 8px 10px; border: 2px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); }
 .toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-weight: 700; z-index: 70; max-width: calc(100% - 32px); }
 </style>
 
@@ -316,6 +330,9 @@ textarea { width: 100%; font: 13px/1.4 var(--mono); padding: 10px; border: 2px s
     <symbol id="i-user" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm-8.5 9c0-4.4 3.8-7 8.5-7s8.5 2.6 8.5 7c0 .6-.4 1-1 1h-15c-.6 0-1-.4-1-1Z"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm1 5h-2v6l5 3 1-1.7-4-2.3V7Z"/></symbol>
     <symbol id="i-bulb" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2Zm-3 18h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-1Z"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4V9Zm12.5-1.5a6 6 0 0 1 0 9l-1.4-1.4a4 4 0 0 0 0-6.2l1.4-1.4Zm2.8-2.8a10 10 0 0 1 0 14.6l-1.4-1.4a8 8 0 0 0 0-11.8l1.4-1.4Z"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path fill="currentColor" d="M9 2h6v2h-1v5.2l5.6 9.4A2 2 0 0 1 17.9 22H6.1a2 2 0 0 1-1.7-3.4L10 9.2V4H9V2Zm-.9 13h7.8l-2.4-4H10.5l-2.4 4Z"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path fill="currentColor" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3Zm0 4H6v1a2 2 0 0 0 1 1.7V7Zm10 0v2.7A2 2 0 0 0 18 8V7h-1Z"/></symbol>
     <symbol id="i-target" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm0 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm0 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0 2.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></symbol>
   </defs>
 </svg>
@@ -358,14 +375,22 @@ function rollDay() {
   const t = today();
   if (S.day.d !== t) S.day = { d: t, xp: 0 };
   if (S.hearts.d !== t) S.hearts = { n: 5, d: t };
+  gameStreakGuard(t);
   if (S.streak.last && dayDiff(S.streak.last, t) > 1) S.streak.n = 0;
 }
 function addXP(n) {
   rollDay();
+  const before = S.xp;
   S.xp += n; S.day.xp += n;
+  gameOnXP(before, n);
   const t = today();
   if (S.streak.last !== t) { S.streak.n = (S.streak.last && dayDiff(S.streak.last, t) === 1) ? S.streak.n + 1 : 1; S.streak.last = t; }
 }
+function injectCss(id, css) { if (document.getElementById(id)) return; const st = document.createElement("style"); st.id = id; st.textContent = css; document.head.appendChild(st); }
+
+/* ---------- feature modules (src/js/*.js, inlined by the build) ---------- */
+/*@MODULES@*/
+
 rollDay();
 
 // Sync progress to the signed-in viewer's private store when available.
@@ -488,8 +513,8 @@ function topbar() {
   return `<header class="topbar"><div class="col">
     <button class="chip coursechip" id="coursechip" aria-expanded="${pickerOpen}"><span class="dot"></span>${esc(c.name)}<span class="dim" aria-hidden="true">▾</span></button>
     <div class="stats">
-      <button class="chip c-flame" data-go="profile" title="Day streak">${ico("flame")}<span>${S.streak.n}</span></button>
-      <button class="chip c-gold" data-go="profile" title="Total XP">${ico("bolt")}<span>${S.xp}</span></button>
+      <button class="chip c-flame" data-go="quests" title="Day streak">${ico("flame")}<span>${S.streak.n}</span></button>
+      <button class="chip c-gold" data-go="quests" title="Total XP">${ico("bolt")}<span>${S.xp}</span></button>
       <button class="chip c-heart" data-go="practice" title="Hearts">${ico("heart")}<span>${S.settings.hearts ? S.hearts.n : "∞"}</span></button>
     </div></div>
     ${pickerOpen ? `<div class="picker"><div class="col">${C.courses.map((x) => `<button class="pick" data-course="${x.id}" data-pick="${x.id}" aria-current="${x.id === S.course}"><b>${esc(x.name)}</b><small>${esc(x.long)}</small><div class="bar"><i style="width:${Math.round(courseProgress(x) * 100)}%"></i></div></button>`).join("")}</div></div>` : ""}
@@ -497,13 +522,14 @@ function topbar() {
 }
 function nav() {
   const b = (id, icon, label) => `<button data-go="${id}" aria-current="${tab === id ? "page" : "false"}">${ico(icon)}<span>${label}</span></button>`;
-  return `<nav class="nav"><div class="brand"><svg viewBox="0 0 120 110" aria-hidden="true"><use href="#bull"/></svg>bullpen</div>${b("learn", "home", "Learn")}${b("practice", "dumbbell", "Practice")}${b("road", "map", "Roadmap")}${b("profile", "user", "Profile")}</nav>`;
+  return `<nav class="nav"><div class="brand"><svg viewBox="0 0 120 110" aria-hidden="true"><use href="#bull"/></svg>bullpen</div>${b("learn", "home", "Learn")}${b("practice", "dumbbell", "Practice")}${b("lab", "flask", "Lab")}${b("quests", "trophy", "Quests")}${b("plan", "map", "Plan")}</nav>`;
 }
 function render() {
   rollDay();
   app.dataset.course = S.course;
-  const body = tab === "learn" ? learnView() : tab === "practice" ? practiceView() : tab === "road" ? roadView() : profileView();
+  const body = tab === "learn" ? learnView() : tab === "practice" ? practiceView() : tab === "lab" ? labView() : tab === "quests" ? questsView() : planView();
   app.innerHTML = topbar() + `<main class="main"><div class="col">${body}</div></main>` + nav();
+  setTimeout(gameCelebrate, 300);
 }
 
 function learnView() {
@@ -517,6 +543,8 @@ function learnView() {
     <h1>${esc(c.long)}</h1><p>${esc(c.exam.note)}</p></div></div>
     <dl class="facts"><div><dt>Lessons done</dt><dd class="mono">${pct}%</dd></div><div><dt>Readiness</dt><dd class="mono">${readiness(c).score}%</dd></div><div><dt>Pass mark</dt><dd>${esc(c.exam.pass)}</dd></div><div><dt>Exam time</dt><dd>${esc(c.exam.time)}</dd></div></dl>
     <div class="goal"><span class="c-gold">${ico("bolt")}</span><div class="bar gold"><i style="width:${goalP}%"></i></div><span class="mono small"><b style="color:var(--ink)">${S.day.xp}</b>/${S.goal} XP today</span></div></div>`;
+  { const L = levelOf(S.xp); html += `<button class="lvlstrip" data-go="quests"><span class="lvlnum">${L.n}</span><span style="min-width:0;flex:1;text-align:left"><b>${esc(L.title)}</b><span class="bar gold"><i style="width:${Math.round(((S.xp - L.from) / (L.to - L.from)) * 100)}%"></i></span></span><span class="small">${(S.g?.quests?.d === today() ? S.g.quests.done.length : 0)}/3 quests</span></button>`; }
+  html += todayCard();
   const due = dueIds(c).length;
   if (due) html += `<div class="card duecard"><div class="row"><div style="min-width:0"><h3>${due} card${due === 1 ? "" : "s"} due for review</h3><p class="small">Spaced review brings back what you're about to forget. A few minutes now saves hours later.</p></div><button class="btn" data-practice="due">Review now</button></div></div>`;
   c.units.forEach((u, ui) => {
@@ -549,6 +577,7 @@ function practiceView() {
   return `<div class="section"><h2>Practice · ${esc(c.name)}</h2>
   <div class="card">${readyBlock(c)}
     <div class="row"><p class="small" style="flex:1 1 200px">Weakest right now: <b>${weak.secs.map((s) => esc(s.name)).join("</b> and <b>") || "nothing yet"}</b>.</p><button class="btn" data-practice="weak" ${weak.qs.length ? "" : "disabled"}>Train weak spots</button></div></div>
+  ${gymCard(c)}
   <div class="card"><div class="row"><div style="min-width:0"><h3>Spaced review</h3><p class="small">${due ? `${due} card${due === 1 ? "" : "s"} due today. Each right answer pushes a card further out: 1, 3, 7, 14, then 30 days.` : "Nothing due. Cards come back on a schedule as you learn them."}</p></div>
     <button class="btn" data-practice="due" ${due ? "" : "disabled"}>Review</button></div></div>
   <div class="card"><div class="row"><div style="min-width:0"><h3>Fix your mistakes</h3><p class="small">${mine.length ? `${mine.length} question${mine.length === 1 ? "" : "s"} you missed are waiting. Get them right to clear them.` : "No missed questions in this course."}</p></div>
@@ -622,23 +651,17 @@ function practiceTestsCard(c) {
     <ul class="links">${list.map(([t, d, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a><br><span class="small">${esc(d)}</span></li>`).join("")}</ul></div>`;
 }
 
-function profileView() {
-  const lessons = Object.keys(S.done).length;
-  const tried = Object.values(S.seen).reduce((a, s) => a + s.c + s.w, 0), right = Object.values(S.seen).reduce((a, s) => a + s.c, 0);
+function settingsView() {
   const goals = [10, 20, 30, 50];
-  return `<div class="section"><h2>Profile</h2>
-  <div class="grid2">
-    <div class="stat c-flame">${ico("flame")}<div><b>${S.streak.n}</b><span>Day streak</span></div></div>
-    <div class="stat c-gold">${ico("bolt")}<div><b>${S.xp}</b><span>Total XP</span></div></div>
-    <div class="stat" style="color:var(--c)">${ico("star")}<div><b>${lessons}</b><span>Lessons done</span></div></div>
-    <div class="stat" style="color:var(--good)">${ico("target")}<div><b>${tried ? Math.round((right / tried) * 100) + "%" : "–"}</b><span>Accuracy</span></div></div>
-  </div>
+  return `<div class="section"><h2>Settings</h2>
   <div class="card"><h3>Daily goal</h3><p class="small">How much XP you want to earn each day. A lesson is about 10–15 XP.</p>
     <div class="goalpick">${goals.map((g) => `<button data-goal="${g}" aria-pressed="${S.goal === g}">${g} XP · ${g === 10 ? "Casual" : g === 20 ? "Regular" : g === 30 ? "Serious" : "Intense"}</button>`).join("")}</div></div>
   <div class="card"><h3>Settings</h3>
     <label class="toggle" for="set-hearts"><span>Hearts<br><span class="small">Lose one per mistake. Five per day, refilled by review.</span></span><input type="checkbox" id="set-hearts" ${S.settings.hearts ? "checked" : ""}></label>
     <label class="toggle" for="set-sound"><span>Sound effects</span><input type="checkbox" id="set-sound" ${S.settings.sound ? "checked" : ""}></label>
     <label class="toggle" for="set-unlock"><span>Unlock every lesson<br><span class="small">Jump around instead of going in order.</span></span><input type="checkbox" id="set-unlock" ${S.settings.unlockAll ? "checked" : ""}></label>
+    <label class="toggle" for="set-rate"><span>Listening speed<br><span class="small">How fast lessons are read aloud.</span></span>
+      <select id="set-rate">${[[0.85, "Slower"], [1, "Normal"], [1.15, "Faster"], [1.3, "Fast"]].map(([v, l]) => `<option value="${v}" ${Number(S.settings.rate || 1) === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
   </div>
   <div class="card"><h3>Back up your progress</h3><p class="small">Progress lives on this device. Copy a backup code before switching phones or clearing your browser, then paste it on the new device.</p>
     <div class="row" style="justify-content:flex-start"><button class="btn ghost" id="backup">Copy backup code</button></div>
@@ -649,14 +672,55 @@ function profileView() {
   </div>`;
 }
 
+/* ---------- math gym ---------- */
+function gymCard(c) {
+  const gens = drillsFor(c.id);
+  if (!gens.length) return "";
+  const topics = [...new Set(gens.map((g) => g.topic))];
+  return `<div class="card gym"><div class="row"><div style="min-width:0"><h3>Math gym</h3><p class="small">Endless fresh calculation problems with the steps worked out. Every set is new, so you learn the method, not the answer.</p></div><button class="btn" data-gym="">10 mixed drills</button></div>
+    <div class="goalpick">${topics.map((t) => `<button data-gym="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>`;
+}
+function startGym(topic) {
+  const gens = drillsFor(course().id).filter((g) => !topic || g.topic === topic);
+  const qs = Array.from({ length: 10 }, (_, i) => makeDrill(gens[(Math.floor(Math.random() * gens.length) + i) % gens.length]));
+  startSession({ mode: "drill", title: topic ? "Math gym: " + topic : "Math gym", qs });
+}
+
+/* ---------- lab ---------- */
+function labView() {
+  const c = course(), g = gameState();
+  const mine = LAB.filter((l) => l.courses.includes(c.id)), other = LAB.filter((l) => !l.courses.includes(c.id));
+  const card = (l) => `<button class="labcard" data-lab="${l.id}"><span class="labicon">${ico(g.labs[l.id] ? "check" : "flask")}</span><span style="min-width:0;text-align:left;display:grid;gap:2px"><b>${esc(l.title)}</b><span class="small">${esc(l.blurb)}</span></span></button>`;
+  return `<div class="section"><h2>Lab</h2><p class="small">Interactive diagrams for the topics that are easier to see than to read. Drag the sliders and watch what changes.</p>
+    ${mine.length ? `<div class="labgrid">${mine.map(card).join("")}</div>` : `<p class="small">No diagrams for ${esc(c.name)} yet.</p>`}
+    ${other.length ? `<h3 style="margin-top:8px">From other courses</h3><div class="labgrid">${other.map(card).join("")}</div>` : ""}</div>`;
+}
+function openLab(id) {
+  const l = LAB.find((x) => x.id === id); if (!l) return;
+  const el = document.createElement("div");
+  el.className = "sheet labsheet"; el.dataset.course = S.course;
+  el.innerHTML = `<div class="panel" role="dialog" aria-label="${esc(l.title)}"><div class="row"><div style="min-width:0"><div class="kicker">${ico("flask")}Lab</div><h2 style="font-size:24px">${esc(l.title)}</h2></div><button class="xbtn" data-close aria-label="Close">${ico("x")}</button></div><div class="labbody"></div></div>`;
+  document.body.appendChild(el);
+  let cleanup = null;
+  try { cleanup = l.render($(".labbody", el)); } catch (e) { $(".labbody", el).innerHTML = `<p class="small">This diagram couldn't load.</p>`; }
+  el._cleanup = () => { try { typeof cleanup === "function" && cleanup(); } catch (e) {} };
+  el.addEventListener("click", (e) => { if (e.target === el || e.target.closest("[data-close]")) { el._cleanup(); el.remove(); render(); } });
+  const g = gameState(); if (!g.labs[id]) { g.labs[id] = today(); } gameCount("labs"); gameCheck(); save();
+  $("[data-close]", el).focus();
+  setTimeout(gameCelebrate, 400);
+}
+
 /* ---------- notes sheet ---------- */
 function openNotes(ui) {
   const c = course(), u = c.units[ui];
   const el = document.createElement("div");
   el.className = "sheet"; el.dataset.course = c.id;
   el.innerHTML = `<div class="panel" role="dialog" aria-label="Unit notes"><div class="row"><div><div class="kicker">${esc(c.name)} · Unit ${ui + 1}</div><h2 style="font-size:26px">${esc(u.t)}</h2></div><button class="xbtn" data-close aria-label="Close">${ico("x")}</button></div>
+    ${canListen() ? `<div><button class="listenbtn" id="listen-unit" data-label="Listen to this unit" aria-pressed="false">${ico("speaker")}<span>Listen to this unit</span></button></div>` : ""}
     ${u.lessons.map((l) => l.teach.map((t) => `<div class="teach"><h2 style="font-size:19px">${esc(t.h)}</h2>${md(t.b)}</div>`).join("")).join("")}</div>`;
-  el.addEventListener("click", (e) => { if (e.target === el || e.target.closest("[data-close]")) el.remove(); });
+  el.addEventListener("click", (e) => { if (e.target === el || e.target.closest("[data-close]")) { listenStop(); el.remove(); } });
+  const lb = $("#listen-unit", el);
+  if (lb) lb.onclick = () => listenToggle(lb, u.lessons.flatMap((l) => l.teach.flatMap((t) => [t.h + ".", t.b])), true);
   document.body.appendChild(el);
   $("[data-close]", el).focus();
 }
@@ -683,7 +747,7 @@ function startSession(opts) {
 }
 const fmtTime = (ms) => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 
-function closeSession(sess) { clearInterval(sess.tick); sess.el.remove(); lessonOpen = false; document.onkeydown = null; render(); }
+function closeSession(sess) { listenStop(); clearInterval(sess.tick); sess.el.remove(); lessonOpen = false; document.onkeydown = null; render(); }
 
 function header(sess) {
   const pct = Math.min(100, Math.round(((sess.mode === "exam" ? sess.answered : sess.correctOnce || 0) / sess.total) * 100));
@@ -698,16 +762,17 @@ function showItem(sess) {
   if (it.teach) {
     el.innerHTML = header(sess) + `<div class="body"><div class="col"><div class="kicker">${ico("bulb")}New concept</div><div class="teach"><h2>${esc(it.teach.h)}</h2>${md(it.teach.b)}</div>
       <div class="dots">${Array.from({ length: it.n }, (_, i) => `<i class="${i === it.i ? "on" : ""}"></i>`).join("")}</div></div></div>
-      <div class="foot"><div class="col"><span class="small">Read it, then try the questions.</span><button class="btn" data-next>Continue</button></div></div>`;
+      <div class="foot"><div class="col">${canListen() ? `<button class="listenbtn" id="listen-card" aria-pressed="false">${ico("speaker")}<span>Listen</span></button>` : `<span class="small">Read it, then try the questions.</span>`}<button class="btn" data-next>Continue</button></div></div>`;
     bindCommon(sess);
+    const lc = $("#listen-card", el); if (lc) lc.onclick = () => listenToggle(lc, [it.teach.h + ".", it.teach.b], false);
     $("[data-next]", el).focus();
-    document.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); sess.pos++; showItem(sess); } };
-    $("[data-next]", el).onclick = () => { sess.pos++; showItem(sess); };
+    document.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); listenStop(); sess.pos++; showItem(sess); } };
+    $("[data-next]", el).onclick = () => { listenStop(); sess.pos++; showItem(sess); };
     return;
   }
   const q = it.q;
   let answer = null; // user's pick
-  const kickerTxt = it.retry ? "Previous mistake" : q.k === "tf" ? "True or false" : q.k === "fill" ? "Fill in the blank" : q.k === "match" ? "Match the pairs" : "Choose the answer";
+  const kickerTxt = q.drill ? "Math gym" : it.retry ? "Previous mistake" : q.k === "tf" ? "True or false" : q.k === "fill" ? "Fill in the blank" : q.k === "match" ? "Match the pairs" : "Choose the answer";
   let inner = "";
   let opts = null;
   if (q.k === "mc") {
@@ -788,6 +853,7 @@ function showItem(sess) {
 }
 
 function record(q, ok) {
+  if (q.drill) { if (ok) gameCount("drills"); return; }
   const s = S.seen[q.id] || (S.seen[q.id] = { c: 0, w: 0 });
   s.h = (hist(s) + (ok ? "1" : "0")).slice(-5);
   if (ok) { s.c++; if (S.mistakes[q.id]) { delete S.mistakes[q.id]; } }
@@ -799,25 +865,34 @@ function record(q, ok) {
 function feedback(sess, it, ok, extra) {
   const q = it.q;
   const firstTry = !it.retry;
+  const wasMistake = !!S.mistakes[q.id];
   record(q, ok);
-  if (ok) { if (firstTry) sess.correct++; sess.correctOnce = (sess.correctOnce || 0) + 1; beep("good"); }
-  else {
+  let comboNote = "";
+  if (ok) {
+    if (firstTry) sess.correct++; sess.correctOnce = (sess.correctOnce || 0) + 1; beep("good");
+    sess.combo = (sess.combo || 0) + 1; gameMax("combo", sess.combo); gameCount("right");
+    if (sess.title === "Spaced review") gameCount("reviews");
+    if (wasMistake) gameCount("fixes");
+    if (sess.combo >= 3) comboNote = `<span class="combo">${ico("flame")}${sess.combo} in a row${sess.combo % 5 === 0 ? " · +3 XP" : ""}</span>`;
+    if (sess.combo % 5 === 0) addXP(3);
+  } else {
+    sess.combo = 0;
     beep("bad");
     sess.wrongIds.add(q.id);
-    if (S.settings.hearts && sess.mode !== "review") S.hearts.n = Math.max(0, S.hearts.n - 1);
+    if (S.settings.hearts && sess.mode !== "review" && sess.mode !== "drill") S.hearts.n = Math.max(0, S.hearts.n - 1);
     // re-queue at the end, Duolingo style
-    sess.items.push({ q, retry: true });
+    if (sess.mode !== "drill") sess.items.push({ q, retry: true });
   }
   save();
   const foot = $("#foot", sess.el);
   const praise = ["Nice!", "Correct!", "Great job!", "You got it!", "Exactly!"];
   foot.className = "foot " + (ok ? "good" : "bad");
-  foot.innerHTML = `<div class="col"><div class="feedback" role="status"><h3>${ico(ok ? "check" : "x")}${ok ? praise[Math.floor(Math.random() * praise.length)] : "Not quite"}</h3>
+  foot.innerHTML = `<div class="col"><div class="feedback" role="status"><h3>${ico(ok ? "check" : "x")}${ok ? praise[Math.floor(Math.random() * praise.length)] : "Not quite"}</h3>${comboNote}
     ${extra ? `<p>${extra}</p>` : ""}${q.x ? `<p>${esc(q.x)}</p>` : ""}</div><button class="btn" data-cont>Continue</button></div>`;
-  const bar = $(".head .bar > i", sess.el); if (bar) bar.style.width = Math.min(100, Math.round(((sess.correctOnce || 0) / sess.total) * 100)) + "%";
+  const bar = $(".head .bar > i", sess.el); if (bar) bar.style.width = Math.min(100, Math.round(((sess.mode === "drill" ? sess.pos + 1 : sess.correctOnce || 0) / sess.total) * 100)) + "%";
   const hc = $(".head .c-heart span", sess.el); if (hc) hc.textContent = S.hearts.n;
   const go = () => {
-    if (S.settings.hearts && S.hearts.n <= 0 && sess.mode !== "review") return outOfHearts(sess);
+    if (S.settings.hearts && S.hearts.n <= 0 && sess.mode !== "review" && sess.mode !== "drill") return outOfHearts(sess);
     sess.pos++; showItem(sess);
   };
   $("[data-cont]", sess.el).onclick = go;
@@ -827,7 +902,7 @@ function feedback(sess, it, ok, extra) {
 
 function outOfHearts(sess) {
   sess.el.innerHTML = `<div class="body"><div class="col done"><svg class="mascot" viewBox="0 0 120 110" aria-hidden="true"><use href="#bull"/></svg><h1 style="color:var(--heart)">Out of hearts</h1>
-    <p>Do a quick review to refill them, or switch hearts off in Profile if you'd rather study without limits.</p>
+    <p>Do a quick review to refill them, or switch hearts off in Plan → Settings if you'd rather study without limits.</p>
     <div style="display:grid;gap:12px;width:100%;max-width:340px"><button class="btn" data-refill>Review to refill</button><button class="btn ghost" data-quit>Back to path</button></div></div></div>`;
   bindCommon(sess);
   $("[data-refill]", sess.el).onclick = () => { closeSession(sess); startReview(); };
@@ -850,7 +925,12 @@ function finish(sess, timeUp) {
     const right = sess.examLog.filter((x) => x.ok).length, pct = Math.round((right / sess.examLog.length) * 100);
     const need = c.exam.passNum || parseInt(c.exam.pass, 10) || 70, pass = pct >= need;
     const prev = S.exams[c.id]; S.exams[c.id] = { best: Math.max(prev?.best || 0, pct), last: pct, n: (prev?.n || 0) + 1 };
-    addXP(right * 2); save();
+    addXP(right * 2);
+    const full = sess.examLog.length >= examSizes(c)[2][1];
+    if (pct >= 80) gameCount("exam80");
+    if (pass) { gameCount("simpass"); if (full) gameState()["full_" + c.id] = 1; }
+    if (full) gameCount("sims");
+    gameCheck(); save();
     if (pass) { beep("win"); confetti(); }
     const missed = sess.examLog.filter((x) => !x.ok);
     el.innerHTML = `<div class="body"><div class="col done"><svg class="mascot" viewBox="0 0 120 110" aria-hidden="true"><use href="#bull"/></svg>
@@ -862,21 +942,26 @@ function finish(sess, timeUp) {
       ${missed.length ? `<div class="review-list"><h2 style="font-size:20px">Review what you missed</h2>${missed.map((m) => `<div class="card"><b>${esc(m.q.p)}</b><span class="small">Your answer: ${esc(m.pick)}</span><span>Correct: <strong style="color:var(--good)">${esc(m.q.k === "tf" ? (m.q.a ? "True" : "False") : m.q.o[m.q.a])}</strong></span>${m.q.x ? `<span class="small">${esc(m.q.x)}</span>` : ""}</div>`).join("")}</div>` : ""}
       <div style="width:100%;max-width:340px"><button class="btn wide" data-quit>Done</button></div></div></div>`;
     bindCommon(sess);
+    setTimeout(gameCelebrate, 600);
     return;
   }
-  const xp = (sess.mode === "lesson" ? 10 : sess.mode === "review" ? 8 : 6) + (sess.wrongIds.size === 0 ? 5 : 0);
+  const xp = (sess.mode === "lesson" ? 10 : sess.mode === "review" || sess.mode === "drill" ? 8 : 6) + (sess.wrongIds.size === 0 ? 5 : 0);
   const acc = sess.total ? Math.round((sess.correct / sess.total) * 100) : 100;
   addXP(xp);
   if (sess.key) S.done[sess.key] = { best: Math.max(S.done[sess.key]?.best || 0, acc), at: today() };
   if (sess.mode === "review") S.hearts.n = 5;
+  if (sess.mode === "lesson" && !(sess.key || "").endsWith(".review")) { gameCount("lessons"); if (!sess.wrongIds.size) gameCount("perfect"); }
+  if (sess.title === "Weak spots") gameCount("weak");
+  gameCheck();
   save(); beep("win"); confetti();
   const msgs = acc === 100 ? "Perfect lesson! Not one miss." : acc >= 80 ? "Strong work. That's exam-ready territory." : "Done! The ones you missed are saved in Practice.";
   el.innerHTML = `<div class="body"><div class="col done"><svg class="mascot" viewBox="0 0 120 110" aria-hidden="true"><use href="#bull"/></svg>
-    <h1>${sess.key && sess.key.endsWith(".review") ? "Unit review complete!" : sess.mode === "lesson" ? "Lesson complete!" : sess.mode === "review" ? `${esc(sess.title || "Review")} complete!` : "Mistakes practiced!"}</h1><p>${msgs}${sess.mode === "review" ? " Hearts refilled." : ""}</p>
+    <h1>${sess.key && sess.key.endsWith(".review") ? "Unit review complete!" : sess.mode === "lesson" ? "Lesson complete!" : sess.mode === "review" || sess.mode === "drill" ? `${esc(sess.title || "Review")} complete!` : "Mistakes practiced!"}</h1><p>${msgs}${sess.mode === "review" ? " Hearts refilled." : ""}</p>
     <div class="tiles"><div class="tile" style="--t:var(--gold)"><span>XP earned</span><b>+${xp}</b></div><div class="tile" style="--t:var(--good)"><span>Accuracy</span><b>${acc}%</b></div><div class="tile" style="--t:var(--c)"><span>Time</span><b>${fmtTime(secs * 1000)}</b></div></div>
     <p class="small">Today: <b class="mono">${S.day.xp}/${S.goal} XP</b> · Streak <b class="mono">${S.streak.n}</b> day${S.streak.n === 1 ? "" : "s"}</p>
     <div style="width:100%;max-width:340px"><button class="btn wide" data-quit>Continue</button></div></div></div>`;
   bindCommon(sess);
+  setTimeout(gameCelebrate, 600);
   $("[data-quit]", el).focus();
   document.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); closeSession(sess); } };
 }
@@ -909,6 +994,10 @@ app.addEventListener("click", (e) => {
   if (t.dataset.go) { tab = t.dataset.go; pickerOpen = false; window.scrollTo(0, 0); return render(); }
   if (t.dataset.switch) { S.course = t.dataset.switch; tab = "learn"; save(); window.scrollTo(0, 0); return render(); }
   if (t.dataset.notes !== undefined) return openNotes(+t.dataset.notes);
+  if (t.dataset.gym !== undefined) return startGym(t.dataset.gym);
+  if (t.dataset.lab) return openLab(t.dataset.lab);
+  if (t.id === "plan10") return planFill();
+  if (t.id === "planclear") { planState().dates = {}; save(); return render(); }
   if (t.dataset.exam) return startExam(t.dataset.exam, +t.dataset.n || 25);
   if (t.dataset.goal) { S.goal = +t.dataset.goal; save(); return render(); }
   if (t.dataset.practice === "review") return startReview();
@@ -949,11 +1038,14 @@ app.addEventListener("change", (e) => {
   if (id === "set-hearts") S.settings.hearts = e.target.checked;
   if (id === "set-sound") S.settings.sound = e.target.checked;
   if (id === "set-unlock") S.settings.unlockAll = e.target.checked;
+  if (id === "set-rate") S.settings.rate = Number(e.target.value) || 1;
+  if (e.target.dataset.plandate) { const v = e.target.value; if (v) planState().dates[e.target.dataset.plandate] = v; else delete planState().dates[e.target.dataset.plandate]; gameCheck(); }
   save(); render();
 });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") { const s = $(".sheet"); if (s) s.remove(); } });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { const s = $(".sheet"); if (s) { listenStop(); if (s._cleanup) s._cleanup(); s.remove(); } } });
 
-fetch("content.json").then((r) => r.json()).then((data) => { C = data; indexContent(); render(); })
+[["css-game", GAME_CSS], ["css-plan", PLAN_CSS], ["css-listen", LISTEN_CSS]].forEach(([i, c]) => injectCss(i, c));
+fetch("content.json").then((r) => r.json()).then((data) => { C = data; indexContent(); gameState(); gameCheck(); render(); })
   .catch(() => { app.innerHTML = `<div class="loading">Couldn't load the lessons. Reload the page to try again.</div>`; });
 })();
 </script>
