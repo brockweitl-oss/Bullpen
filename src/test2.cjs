@@ -71,9 +71,9 @@ async function playLesson(p, name, wrongFirst) {
     await p.click('.node.current [data-open]'); await playLesson(p, name + '2', false); await p.click('[data-quit]');
     await p.screenshot({ path: `s-${name}-home2.png` });
     console.log(name, 'scrollWidth', await p.evaluate(() => document.documentElement.scrollWidth));
-    await p.click('[data-go="road"]'); await p.screenshot({ path: `s-${name}-road.png`, fullPage: true });
+    await p.click('[data-go="plan"]'); await p.screenshot({ path: `s-${name}-road.png`, fullPage: true });
     await p.click('[data-go="practice"]'); await p.screenshot({ path: `s-${name}-practice.png` });
-    await p.click('[data-go="profile"]'); await p.screenshot({ path: `s-${name}-profile.png`, fullPage: true });
+    await p.click('[data-go="quests"]'); await p.screenshot({ path: `s-${name}-profile.png`, fullPage: true });
     await p.click('[data-go="practice"]');
     await p.click('[data-exam]'); await p.screenshot({ path: `s-${name}-exam.png` });
     // answer 3 then quit via X

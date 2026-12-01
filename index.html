@@ -148,7 +148,7 @@ button { font: inherit; color: inherit; }
 .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; background: var(--surface); border-top: 2px solid var(--line);
   padding: 6px max(16px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
   display: flex; justify-content: center; gap: 4px; }
-.nav button { flex: 1; max-width: 140px; border: 2px solid transparent; background: none; border-radius: 12px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); cursor: pointer; }
+.nav button { flex: 1; min-width: 0; max-width: 120px; border: 2px solid transparent; background: none; border-radius: 12px; padding: 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); cursor: pointer; }
 .nav button svg { width: 26px; height: 26px; }
 .nav button[aria-current="page"] { color: var(--c); border-color: var(--c); background: var(--c-lt); }
 @media (min-width: 960px) {
@@ -247,7 +247,7 @@ button { font: inherit; color: inherit; }
 .feedback h3 { font-size: 22px; display: flex; gap: 8px; align-items: center; }
 .foot.good h3 { color: var(--good); } .foot.bad h3 { color: var(--bad); }
 .feedback h3 svg { width: 26px; height: 26px; }
-.feedback p { margin: 0; font-size: 15px; }
+.feedback p { margin: 0; font-size: 15px; white-space: pre-line; }
 .foot.good .btn { --b: var(--good); --bd: #1f7437; }
 .foot.bad .btn { --b: var(--bad); --bd: #9f2428; }
 .skip { border: 0; background: none; color: var(--muted); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; cursor: pointer; padding: 10px; }
@@ -291,6 +291,20 @@ textarea { width: 100%; font: 13px/1.4 var(--mono); padding: 10px; border: 2px s
 .check { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; }
 .check li { padding-left: 26px; position: relative; }
 .check li::before { content: ""; position: absolute; left: 2px; top: .3em; width: 14px; height: 14px; border-radius: 4px; border: 2px solid var(--c); }
+.lvlstrip { margin-top: 14px; width: 100%; display: flex; gap: 12px; align-items: center; border: 2px solid var(--line); background: var(--surface); border-radius: var(--r); padding: 10px 14px; cursor: pointer; color: var(--ink); }
+.lvlstrip .lvlnum { flex: none; width: 40px; height: 40px; border-radius: 12px; background: var(--gold); color: var(--surface); display: grid; place-items: center; font: 800 20px var(--display); }
+.lvlstrip b { display: block; font-family: var(--display); font-size: 16px; margin-bottom: 4px; }
+.lvlstrip .bar { display: block; height: 8px; }
+.labgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.labcard { display: flex; gap: 12px; align-items: center; border: 2px solid var(--line); border-bottom-width: 4px; background: var(--surface); border-radius: var(--r); padding: 14px; cursor: pointer; color: var(--ink); min-width: 0; }
+.labcard:hover { background: var(--sunk); }
+.labcard b { font-family: var(--display); font-size: 17px; }
+.labicon { flex: none; width: 44px; height: 44px; border-radius: 14px; background: var(--c-lt); color: var(--c); display: grid; place-items: center; }
+.labicon svg { width: 24px; height: 24px; }
+.labsheet .panel { max-width: 860px; }
+.labbody { min-width: 0; }
+.gym { border-color: var(--c); }
+select { font: 600 15px var(--body); padding: 8px 10px; border: 2px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); }
 .toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-weight: 700; z-index: 70; max-width: calc(100% - 32px); }
 </style>
 
@@ -330,6 +344,9 @@ textarea { width: 100%; font: 13px/1.4 var(--mono); padding: 10px; border: 2px s
     <symbol id="i-user" viewBox="0 0 24 24"><path fill="currentColor" d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm-8.5 9c0-4.4 3.8-7 8.5-7s8.5 2.6 8.5 7c0 .6-.4 1-1 1h-15c-.6 0-1-.4-1-1Z"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm1 5h-2v6l5 3 1-1.7-4-2.3V7Z"/></symbol>
     <symbol id="i-bulb" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2Zm-3 18h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1v-1Z"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path fill="currentColor" d="M4 9h4l5-4v14l-5-4H4V9Zm12.5-1.5a6 6 0 0 1 0 9l-1.4-1.4a4 4 0 0 0 0-6.2l1.4-1.4Zm2.8-2.8a10 10 0 0 1 0 14.6l-1.4-1.4a8 8 0 0 0 0-11.8l1.4-1.4Z"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path fill="currentColor" d="M9 2h6v2h-1v5.2l5.6 9.4A2 2 0 0 1 17.9 22H6.1a2 2 0 0 1-1.7-3.4L10 9.2V4H9V2Zm-.9 13h7.8l-2.4-4H10.5l-2.4 4Z"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path fill="currentColor" d="M7 3h10v2h3v3a4 4 0 0 1-4 4h-.3A5 5 0 0 1 13 14.9V18h3v3H8v-3h3v-3.1A5 5 0 0 1 8.3 12H8a4 4 0 0 1-4-4V5h3V3Zm0 4H6v1a2 2 0 0 0 1 1.7V7Zm10 0v2.7A2 2 0 0 0 18 8V7h-1Z"/></symbol>
     <symbol id="i-target" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20Zm0 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm0 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0 2.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></symbol>
   </defs>
 </svg>
@@ -372,14 +389,2078 @@ function rollDay() {
   const t = today();
   if (S.day.d !== t) S.day = { d: t, xp: 0 };
   if (S.hearts.d !== t) S.hearts = { n: 5, d: t };
+  gameStreakGuard(t);
   if (S.streak.last && dayDiff(S.streak.last, t) > 1) S.streak.n = 0;
 }
 function addXP(n) {
   rollDay();
+  const before = S.xp;
   S.xp += n; S.day.xp += n;
+  gameOnXP(before, n);
   const t = today();
   if (S.streak.last !== t) { S.streak.n = (S.streak.last && dayDiff(S.streak.last, t) === 1) ? S.streak.n + 1 : 1; S.streak.last = t; }
 }
+function injectCss(id, css) { if (document.getElementById(id)) return; const st = document.createElement("style"); st.id = id; st.textContent = css; document.head.appendChild(st); }
+
+/* ---------- feature modules (src/js/*.js, inlined by the build) ---------- */
+/* ---------- game: levels, daily quests, weekly challenge, achievements ---------- */
+// Lifetime stats live in S.g, today's counters in S.day.c. Everything else derives from those.
+
+const LEVEL_TITLES = [[1, "Intern"], [3, "Trainee"], [5, "Rookie Rep"], [8, "Registered Rep"], [12, "Senior Advisor"], [16, "Branch Leader"], [20, "Managing Partner"], [25, "Legend of the Bullpen"]];
+// XP needed to reach level n: 40 * (n-1) * n / 2 + 10 * (n-1)  (gentle early, steeper later)
+function levelXP(n) { return 20 * (n - 1) * n + 10 * (n - 1); }
+function levelOf(xp) {
+  let n = 1; while (levelXP(n + 1) <= xp) n++;
+  let title = LEVEL_TITLES[0][1]; for (const [lv, t] of LEVEL_TITLES) if (n >= lv) title = t;
+  return { n, title, from: levelXP(n), to: levelXP(n + 1) };
+}
+
+function gameState() {
+  if (!S.g) S.g = {};
+  const g = S.g;
+  g.c = g.c || {}; g.badges = g.badges || {}; g.labs = g.labs || {}; g.freezes = g.freezes || 0;
+  g.quests = g.quests || { d: null, done: [] }; g.week = g.week || { k: null, xp: 0, done: false };
+  g.questsDone = g.questsDone || 0; g.sweeps = g.sweeps || 0;
+  if (!S.day.c) S.day.c = {};
+  return g;
+}
+function weekKey(d = new Date()) { const x = new Date(d); x.setHours(12); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return ymd(x); } // Monday of this week
+
+/* daily quests: three per day, picked from the pool by the date so they're stable all day */
+const QUEST_POOL = [
+  { id: "lessons2", t: "Finish 2 lessons", key: "lessons", goal: 2 },
+  { id: "lessons3", t: "Finish 3 lessons", key: "lessons", goal: 3 },
+  { id: "right20", t: "Answer 20 questions right", key: "right", goal: 20 },
+  { id: "right35", t: "Answer 35 questions right", key: "right", goal: 35 },
+  { id: "drills8", t: "Solve 8 math drills", key: "drills", goal: 8 },
+  { id: "drills15", t: "Solve 15 math drills", key: "drills", goal: 15 },
+  { id: "reviews10", t: "Answer 10 spaced-review cards", key: "reviews", goal: 10 },
+  { id: "combo5", t: "Hit a 5-answer combo", key: "combo", goal: 5 },
+  { id: "combo10", t: "Hit a 10-answer combo", key: "combo", goal: 10 },
+  { id: "labs2", t: "Explore 2 Lab diagrams", key: "labs", goal: 2 },
+  { id: "perfect1", t: "Finish a lesson with no mistakes", key: "perfect", goal: 1 },
+  { id: "exam80", t: "Score 80% or better on an exam sim", key: "exam80", goal: 1 },
+  { id: "listen1", t: "Listen to a lesson's notes", key: "listens", goal: 1 },
+  { id: "weak1", t: "Train your weak spots once", key: "weak", goal: 1 },
+];
+function hashStr(t) { let x = 2166136261; for (const ch of t) { x ^= ch.codePointAt(0); x = Math.imul(x, 16777619) >>> 0; } return x; }
+function todaysQuests() {
+  const seed = hashStr(today() + "bullpen"), keys = new Set(), out = [];
+  const pool = QUEST_POOL.slice().sort((a, b) => hashStr(a.id + seed) - hashStr(b.id + seed));
+  for (const q of pool) { if (keys.has(q.key)) continue; keys.add(q.key); out.push(q); if (out.length === 3) break; }
+  return out;
+}
+const WEEKLY = { t: "Earn 300 XP this week", goal: 300, reward: "a streak freeze" };
+
+/* achievements */
+const BADGES = [
+  { id: "first", name: "First steps", d: "Finish your first lesson", icon: "star", test: (g) => (g.c.lessons || 0) >= 1 },
+  { id: "perfect", name: "Flawless", d: "Finish a lesson with no mistakes", icon: "check", test: (g) => (g.c.perfect || 0) >= 1 },
+  { id: "perfect10", name: "Clean sheet", d: "10 lessons with no mistakes", icon: "check", test: (g) => (g.c.perfect || 0) >= 10 },
+  { id: "lessons25", name: "Bookworm", d: "Finish 25 lessons", icon: "book", test: (g) => (g.c.lessons || 0) >= 25 },
+  { id: "lessons100", name: "Scholar", d: "Finish 100 lessons", icon: "book", test: (g) => (g.c.lessons || 0) >= 100 },
+  { id: "streak3", name: "Warming up", d: "3-day streak", icon: "flame", test: () => S.streak.n >= 3 },
+  { id: "streak7", name: "On fire", d: "7-day streak", icon: "flame", test: () => S.streak.n >= 7 },
+  { id: "streak30", name: "Unstoppable", d: "30-day streak", icon: "flame", test: () => S.streak.n >= 30 },
+  { id: "xp1000", name: "Bull market", d: "Earn 1,000 XP", icon: "bolt", test: () => S.xp >= 1000 },
+  { id: "xp5000", name: "All-time high", d: "Earn 5,000 XP", icon: "bolt", test: () => S.xp >= 5000 },
+  { id: "combo10", name: "Hot hand", d: "10 right answers in a row", icon: "target", test: (g) => (g.c.combo || 0) >= 10 },
+  { id: "combo25", name: "In the zone", d: "25 right answers in a row", icon: "target", test: (g) => (g.c.combo || 0) >= 25 },
+  { id: "drills25", name: "Number cruncher", d: "Solve 25 math drills", icon: "dumbbell", test: (g) => (g.c.drills || 0) >= 25 },
+  { id: "drills150", name: "Human calculator", d: "Solve 150 math drills", icon: "dumbbell", test: (g) => (g.c.drills || 0) >= 150 },
+  { id: "lab1", name: "Curious", d: "Explore a Lab diagram", icon: "bulb", test: (g) => Object.keys(g.labs).length >= 1 },
+  { id: "laball", name: "Lab rat", d: "Explore every Lab diagram", icon: "bulb", test: (g) => typeof LAB !== "undefined" && LAB.length && LAB.every((l) => g.labs[l.id]) },
+  { id: "listen5", name: "Commuter", d: "Listen to 5 lessons' notes", icon: "book", test: (g) => (g.c.listens || 0) >= 5 },
+  { id: "review100", name: "Memory palace", d: "Answer 100 spaced-review cards", icon: "clock", test: (g) => (g.c.reviews || 0) >= 100 },
+  { id: "fixes25", name: "Comeback kid", d: "Fix 25 questions you'd missed", icon: "target", test: (g) => (g.c.fixes || 0) >= 25 },
+  { id: "quests10", name: "Quest taker", d: "Complete 10 daily quests", icon: "star", test: (g) => g.questsDone >= 10 },
+  { id: "sweep7", name: "Clean sweep", d: "Finish all 3 daily quests on 7 days", icon: "star", test: (g) => g.sweeps >= 7 },
+  { id: "weekly", name: "Strong week", d: "Win a weekly challenge", icon: "chest", test: (g) => (g.c.weeklies || 0) >= 1 },
+  { id: "planner", name: "Game plan", d: "Set an exam date", icon: "map", test: () => !!(S.plan && Object.values(S.plan.dates || {}).some(Boolean)) },
+  { id: "simpass", name: "Dress rehearsal", d: "Pass any exam sim", icon: "clock", test: (g) => (g.c.simpass || 0) >= 1 },
+  { id: "full-sie", name: "SIE ready", d: "Pass a full-length SIE sim", icon: "chest", test: (g) => !!g.full_sie },
+  { id: "full-s7", name: "Series 7 ready", d: "Pass a full-length Series 7 sim", icon: "chest", test: (g) => !!g.full_s7 },
+  { id: "full-s66", name: "Series 66 ready", d: "Pass a full-length Series 66 sim", icon: "chest", test: (g) => !!g.full_s66 },
+  { id: "full-lh", name: "Producer ready", d: "Pass a full-length Life & Health sim", icon: "chest", test: (g) => !!g.full_lh },
+  { id: "colorado", name: "Rocky Mountain rules", d: "Finish every Colorado lesson", icon: "map", test: () => C.courses.every((c) => c.units.every((u) => !u.co || u.lessons.every((l) => S.done[l.key]))) },
+  { id: "fulldeck", name: "Full deck", d: "Start all four courses", icon: "star", test: () => C.courses.every((c) => c.units.some((u) => u.lessons.some((l) => S.done[l.key]))) },
+  { id: "owl", name: "Night owl", d: "Study after 10 p.m.", icon: "clock", test: (g) => !!g.owl },
+  { id: "lark", name: "Early bird", d: "Study before 7 a.m.", icon: "clock", test: (g) => !!g.lark },
+].concat(["sie", "s7", "s66", "lh"].map((cid) => ({ id: "course-" + cid, name: { sie: "SIE", s7: "Series 7", s66: "Series 66", lh: "Life & Health" }[cid] + " complete", d: "Finish every lesson in the course", icon: "chest",
+  test: () => { const c = C.courses.find((x) => x.id === cid); return !!c && c.units.every((u) => u.lessons.every((l) => S.done[l.key])); } })));
+
+let unlockQueue = [];
+// Count something that happened. key: lessons, perfect, right, drills, reviews, labs, listens, weak, exam80, fixes, simpass.
+function gameCount(key, n = 1) {
+  const g = gameState();
+  S.day.c[key] = (S.day.c[key] || 0) + n;
+  g.c[key] = (g.c[key] || 0) + n;
+  const h = new Date().getHours(); if (h >= 22) g.owl = 1; if (h < 7) g.lark = 1;
+}
+function gameMax(key, v) { const g = gameState(); S.day.c[key] = Math.max(S.day.c[key] || 0, v); g.c[key] = Math.max(g.c[key] || 0, v); }
+
+// Check quests, weekly challenge and badges; award XP and queue celebrations. Safe to call often.
+function gameCheck() {
+  if (!C) return;
+  const g = gameState();
+  if (g.quests.d !== today()) g.quests = { d: today(), done: [] };
+  const qs = todaysQuests();
+  let gained = 0;
+  for (const q of qs) if (!g.quests.done.includes(q.id) && (S.day.c[q.key] || 0) >= q.goal) {
+    g.quests.done.push(q.id); g.questsDone++; gained += 15;
+    unlockQueue.push({ kind: "quest", name: q.t, d: "+15 XP" });
+  }
+  if (qs.every((q) => g.quests.done.includes(q.id)) && !g.quests.swept) { g.quests.swept = true; g.sweeps++; gained += 25; unlockQueue.push({ kind: "quest", name: "Daily sweep", d: "All three quests done. +25 XP" }); }
+  if (gained) addXP(gained, true);
+  const wk = weekKey();
+  if (g.week.k !== wk) g.week = { k: wk, xp: 0, done: false };
+  if (!g.week.done && g.week.xp >= WEEKLY.goal) {
+    g.week.done = true; g.c.weeklies = (g.c.weeklies || 0) + 1;
+    if (g.freezes < 2) g.freezes++;
+    unlockQueue.push({ kind: "quest", name: "Weekly challenge won", d: "You earned a streak freeze. It saves your streak if you miss a day." });
+  }
+  for (const b of BADGES) if (!g.badges[b.id]) { let ok = false; try { ok = b.test(g); } catch (e) {} if (ok) { g.badges[b.id] = today(); unlockQueue.push({ kind: "badge", name: b.name, d: b.d, icon: b.icon }); } }
+  save();
+}
+// Called by addXP so the weekly challenge and level-ups track every point.
+function gameOnXP(before, n) {
+  const g = gameState();
+  const wk = weekKey(); if (g.week.k !== wk) g.week = { k: wk, xp: 0, done: false };
+  g.week.xp += n;
+  const a = levelOf(before), b = levelOf(S.xp);
+  if (b.n > a.n) unlockQueue.push({ kind: "level", name: `Level ${b.n}`, d: b.title === a.title ? "Keep going." : `New title: ${b.title}` });
+}
+// Streak freeze: missing exactly one day spends a freeze instead of the streak.
+function gameStreakGuard(t) {
+  const g = gameState();
+  if (S.streak.last && dayDiff(S.streak.last, t) === 2 && g.freezes > 0 && S.streak.n > 0) {
+    g.freezes--; S.streak.last = addDays(t, -1);
+    unlockQueue.push({ kind: "quest", name: "Streak freeze used", d: `Your ${S.streak.n}-day streak is safe.` });
+  }
+}
+
+// Show queued celebrations one at a time.
+function gameCelebrate() {
+  if (!unlockQueue.length || document.querySelector(".unlock")) return;
+  const u = unlockQueue.shift();
+  const el = document.createElement("div");
+  el.className = "unlock"; el.setAttribute("role", "status");
+  const icon = u.kind === "level" ? "bolt" : u.kind === "quest" ? "star" : u.icon || "star";
+  el.innerHTML = `<div class="unlock-medal k-${u.kind}">${ico(icon)}</div><div style="min-width:0"><div class="unlock-k">${u.kind === "badge" ? "Achievement unlocked" : u.kind === "level" ? "Level up" : "Challenge"}</div><b>${esc(u.name)}</b><div class="small">${esc(u.d)}</div></div>`;
+  document.body.appendChild(el);
+  if (u.kind !== "quest") { beep("win"); confetti(); } else beep("good");
+  const close = () => { el.classList.add("out"); setTimeout(() => { el.remove(); gameCelebrate(); }, 250); };
+  el.addEventListener("click", close);
+  setTimeout(close, 3200);
+}
+
+function levelCard() {
+  const L = levelOf(S.xp), p = Math.round(((S.xp - L.from) / (L.to - L.from)) * 100);
+  return `<div class="card levelcard"><div class="row" style="flex-wrap:nowrap"><div class="lvl">${L.n}</div><div style="flex:1;min-width:0;display:grid;gap:6px">
+    <div class="row"><h3>${esc(L.title)}</h3><span class="small mono">${S.xp - L.from}/${L.to - L.from} XP</span></div>
+    <div class="bar gold"><i style="width:${p}%"></i></div><span class="small">${L.to - S.xp} XP to level ${L.n + 1}</span></div></div></div>`;
+}
+
+function questsView() {
+  const g = gameState(); gameCheck();
+  const qs = todaysQuests(), wk = g.week;
+  const qrow = (q) => { const v = Math.min(q.goal, S.day.c[q.key] || 0), done = g.quests.done.includes(q.id);
+    return `<div class="quest ${done ? "done" : ""}"><div class="qicon">${ico(done ? "check" : "target")}</div><div style="flex:1;min-width:0;display:grid;gap:5px"><div class="row"><b>${esc(q.t)}</b><span class="small mono">${v}/${q.goal}</span></div><div class="bar gold"><i style="width:${Math.round((v / q.goal) * 100)}%"></i></div></div><span class="qxp mono">+15</span></div>`; };
+  const got = BADGES.filter((b) => g.badges[b.id]).length;
+  const tried = Object.values(S.seen).reduce((a, s) => a + s.c + s.w, 0), right = Object.values(S.seen).reduce((a, s) => a + s.c, 0);
+  return `<div class="section"><h2>Quests</h2>
+  ${levelCard()}
+  <div class="card"><div class="row"><h3>Today's quests</h3><span class="small">New ones every day</span></div>${qs.map(qrow).join("")}
+    <p class="small">Finish all three for a 25 XP sweep bonus.</p></div>
+  <div class="card"><div class="row"><h3>Weekly challenge</h3><span class="small">${g.freezes} streak freeze${g.freezes === 1 ? "" : "s"} saved</span></div>
+    <div class="quest ${wk.done ? "done" : ""}"><div class="qicon">${ico(wk.done ? "check" : "chest")}</div><div style="flex:1;min-width:0;display:grid;gap:5px"><div class="row"><b>${WEEKLY.t}</b><span class="small mono">${Math.min(wk.xp, WEEKLY.goal)}/${WEEKLY.goal}</span></div><div class="bar gold"><i style="width:${Math.min(100, Math.round((wk.xp / WEEKLY.goal) * 100))}%"></i></div></div></div>
+    <p class="small">Reward: ${WEEKLY.reward}. A freeze protects your streak if you miss one day (you can hold 2).</p></div>
+  <div class="grid2">
+    <div class="stat c-flame">${ico("flame")}<div><b>${S.streak.n}</b><span>Day streak</span></div></div>
+    <div class="stat c-gold">${ico("bolt")}<div><b>${S.xp}</b><span>Total XP</span></div></div>
+    <div class="stat" style="color:var(--c)">${ico("star")}<div><b>${g.c.lessons || 0}</b><span>Lessons done</span></div></div>
+    <div class="stat" style="color:var(--good)">${ico("target")}<div><b>${tried ? Math.round((right / tried) * 100) + "%" : "–"}</b><span>Accuracy</span></div></div>
+  </div>
+  <div class="card"><div class="row"><h3>Achievements</h3><span class="small mono">${got}/${BADGES.length}</span></div>
+    <div class="badges">${BADGES.map((b) => { const on = !!g.badges[b.id]; return `<div class="badge ${on ? "on" : ""}" title="${esc(b.d)}"><div class="medal">${ico(on ? b.icon : "lock")}</div><b>${esc(b.name)}</b><span>${esc(b.d)}</span></div>`; }).join("")}</div></div>
+  </div>`;
+}
+
+const GAME_CSS = `
+.unlock { position: fixed; z-index: 80; left: 50%; top: calc(14px + env(safe-area-inset-top, 0px)); transform: translateX(-50%); width: min(420px, calc(100% - 32px));
+  display: flex; gap: 12px; align-items: center; background: var(--surface); border: 2px solid var(--gold); border-radius: 18px; padding: 12px 14px; box-shadow: 0 12px 30px rgb(0 0 0 / .18); cursor: pointer; animation: drop .35s ease-out; }
+.unlock.out { opacity: 0; transform: translate(-50%, -10px); transition: .25s; }
+.unlock b { font-family: var(--display); font-size: 18px; display: block; }
+.unlock-k { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.unlock-medal { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--surface); }
+.unlock-medal.k-quest { background: var(--c); }
+.unlock-medal svg { width: 28px; height: 28px; }
+@keyframes drop { from { opacity: 0; transform: translate(-50%, -16px); } }
+.levelcard .lvl { flex: none; width: 62px; height: 62px; border-radius: 18px; background: var(--gold); color: var(--surface); display: grid; place-items: center; font: 800 30px var(--display); box-shadow: 0 4px 0 var(--line); }
+.quest { display: flex; gap: 12px; align-items: center; padding: 8px 0; }
+.quest .qicon { flex: none; width: 38px; height: 38px; border-radius: 12px; background: var(--sunk); color: var(--muted); display: grid; place-items: center; }
+.quest .qicon svg { width: 22px; height: 22px; }
+.quest.done .qicon { background: var(--good-bg); color: var(--good); }
+.quest .qxp { flex: none; color: var(--gold); font-weight: 700; font-size: 13px; }
+.quest b { font-size: 15px; }
+.badges { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
+.badge { display: grid; justify-items: center; text-align: center; gap: 4px; padding: 10px 6px; border-radius: 14px; background: var(--sunk); }
+.badge .medal { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--line); color: var(--muted); }
+.badge .medal svg { width: 24px; height: 24px; }
+.badge b { font-size: 13px; line-height: 1.2; color: var(--muted); }
+.badge span { font-size: 11px; line-height: 1.25; color: var(--muted); }
+.badge.on { background: var(--surface); border: 2px solid var(--gold); }
+.badge.on .medal { background: var(--gold); color: var(--surface); }
+.badge.on b { color: var(--ink); }
+.combo { display: inline-flex; align-items: center; gap: 4px; color: var(--flame); font-weight: 800; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+.combo svg { width: 18px; height: 18px; }
+`;
+
+if (typeof module === "object" && module.exports) module.exports = { levelOf, levelXP, QUEST_POOL, BADGES };
+
+
+/* ---------- study plan: exam dates -> a daily target ---------- */
+// Leaves the last 7 days before each exam for review and full-length sims.
+const PLAN_ORDER = ["sie", "s7", "s66", "lh"];
+function planState() { if (!S.plan) S.plan = { dates: {} }; S.plan.dates = S.plan.dates || {}; return S.plan; }
+function planFor(c) {
+  const date = planState().dates[c.id];
+  const lessons = c.units.flatMap((u) => u.lessons), left = lessons.filter((l) => !S.done[l.key]).length;
+  if (!date) return { date: null, left, total: lessons.length };
+  const days = dayDiff(today(), date);
+  if (days < 0) return { date, days, left, total: lessons.length, phase: "past" };
+  const learnDays = Math.max(1, days - 7);
+  const phase = days <= 7 ? "final" : "learn";
+  return { date, days, left, total: lessons.length, phase, perDay: left ? Math.ceil(left / learnDays) : 0 };
+}
+function nextExam() {
+  let best = null;
+  for (const id of PLAN_ORDER) { const c = C.courses.find((x) => x.id === id), p = planFor(c); if (p.date && p.days >= 0 && (!best || p.days < best.p.days)) best = { c, p }; }
+  return best;
+}
+const fmtDate = (d) => new Date(d + "T12:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+
+// The "Today" card on the Learn screen.
+function todayCard() {
+  const c = course(), p = planFor(c), dc = S.day.c || {};
+  const due = dueIds(c).length;
+  const tasks = [];
+  if (p.date && p.phase === "final") {
+    tasks.push(["Take a full-length exam sim", (dc.sims || 0) >= 1, (dc.sims || 0) + "/1"]);
+    tasks.push(["Train your weak spots", (dc.weak || 0) >= 1, (dc.weak || 0) + "/1"]);
+  } else {
+    const goal = p.date ? Math.max(1, p.perDay || 1) : 2;
+    tasks.push([`Finish ${goal} lesson${goal === 1 ? "" : "s"}`, (dc.lessons || 0) >= goal, Math.min(goal, dc.lessons || 0) + "/" + goal]);
+  }
+  tasks.push([due ? `Clear ${Math.min(due, 15)} review cards` : "Review cards: all caught up", !due, due ? `${due} due` : ""]);
+  tasks.push(["Solve 8 math drills", (dc.drills || 0) >= 8, Math.min(8, dc.drills || 0) + "/8"]);
+  const head = p.date ? (p.phase === "past" ? `Your ${esc(c.name)} date (${fmtDate(p.date)}) has passed. Set the next one in Plan.` : p.days === 0 ? `${esc(c.name)} exam is <b>today</b>. You've got this.` : `<b class="mono">${p.days}</b> day${p.days === 1 ? "" : "s"} to the ${esc(c.name)} · ${p.phase === "final" ? "final week: review mode" : `${p.left} lesson${p.left === 1 ? "" : "s"} left`}`)
+    : `No exam date yet. <button class="linkbtn" data-go="plan">Set one in Plan</button> and the daily target adjusts to fit.`;
+  return `<div class="card today"><div class="row"><h3>Today</h3><span class="small">${head}</span></div>
+    <ul class="tasks">${tasks.map(([t, ok, n]) => `<li class="${ok ? "ok" : ""}"><span class="tick">${ok ? ico("check") : ""}</span><span style="flex:1">${t}</span><span class="small mono">${n}</span></li>`).join("")}</ul></div>`;
+}
+
+function planView() {
+  const st = planState();
+  const rows = PLAN_ORDER.map((id) => {
+    const c = C.courses.find((x) => x.id === id), p = planFor(c), r = readiness(c).score, need = c.exam.passNum || 70;
+    const status = !p.date ? "No date set" : p.phase === "past" ? "Date passed" : p.days === 0 ? "Exam day" : `${p.days} days · ${p.left ? `${p.perDay} lesson${p.perDay === 1 ? "" : "s"}/day` : "all lessons done"}${p.phase === "final" ? " · final week" : ""}`;
+    return `<div class="planrow" data-course="${id}"><div class="dot"></div><div style="min-width:0;flex:1;display:grid;gap:4px">
+      <div class="row"><b>${esc(c.name)}</b><span class="small mono">readiness ${r}% / ${need}%</span></div>
+      <label class="small" for="date-${id}">Exam date</label>
+      <input type="date" id="date-${id}" class="dateinput" data-plandate="${id}" value="${esc(p.date || "")}" min="${today()}">
+      <span class="small">${status}</span></div></div>`;
+  }).join("");
+  return `<div class="section"><h2>Study plan</h2>
+    <div class="card"><h3>Exam dates</h3><p class="small">Pick a date for each exam. The Today card on Learn turns it into a daily target, and the last week before each exam switches to full-length sims and weak spots.</p>
+      ${rows}
+      <div class="row" style="justify-content:flex-start"><button class="btn ghost" id="plan10">Fill a 16-week plan</button><button class="skip" id="planclear">Clear dates</button></div>
+      <p class="small">The 16-week plan spaces the exams in Edward Jones order: SIE at 4 weeks, Series 7 at 10, Series 66 at 13, Life & Health at 16. Change any date to match your real schedule.</p></div>
+  </div>` + roadView() + settingsView();
+}
+function planFill() {
+  const st = planState();
+  [["sie", 28], ["s7", 70], ["s66", 91], ["lh", 112]].forEach(([id, d]) => { st.dates[id] = addDays(today(), d); });
+  save(); gameCheck(); render();
+}
+
+const PLAN_CSS = `
+.today { margin-top: 14px; border-color: var(--c); }
+.tasks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.tasks li { display: flex; gap: 10px; align-items: center; font-weight: 600; }
+.tasks .tick { flex: none; width: 24px; height: 24px; border-radius: 8px; border: 2px solid var(--line); display: grid; place-items: center; color: var(--surface); }
+.tasks .tick svg { width: 16px; height: 16px; }
+.tasks li.ok .tick { background: var(--good); border-color: var(--good); }
+.tasks li.ok > span:nth-child(2) { color: var(--muted); text-decoration: line-through; }
+.linkbtn { border: 0; background: none; padding: 0; color: var(--c); font-weight: 700; cursor: pointer; text-decoration: underline; font-size: inherit; }
+.planrow { display: flex; gap: 12px; padding: 10px 0; border-top: 2px solid var(--sunk); }
+.planrow .dot { flex: none; width: 12px; height: 12px; margin-top: 6px; border-radius: 4px; background: var(--c); }
+.dateinput { font: 600 16px var(--body); padding: 8px 10px; border: 2px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--ink); max-width: 220px; }
+`;
+
+if (typeof module === "object" && module.exports) module.exports = { planFor };
+
+
+/* ---------- listen mode: the phone reads lessons aloud (Web Speech API, free, on-device) ---------- */
+const canListen = () => typeof window !== "undefined" && "speechSynthesis" in window && typeof SpeechSynthesisUtterance !== "undefined";
+let listenOn = null; // { onEnd }
+function plainText(t) {
+  return String(t).replace(/\*\*(.+?)\*\*/g, "$1").replace(/\*(.+?)\*/g, "$1").replace(/^• /gm, "").replace(/÷/g, " divided by ").replace(/×/g, " times ")
+    .replace(/\bP\/E\b/g, "P E").replace(/\bT\+1\b/g, "T plus 1").replace(/\bCO\b/g, "Colorado").replace(/(\d)%/g, "$1 percent").replace(/\n+/g, ". ");
+}
+function pickVoice() {
+  const vs = speechSynthesis.getVoices();
+  return vs.find((v) => /en-US/i.test(v.lang) && /natural|premium|enhanced|samantha|google us/i.test(v.name)) || vs.find((v) => /en-US/i.test(v.lang)) || vs.find((v) => /^en/i.test(v.lang)) || null;
+}
+// Speak a list of chunks in order. Splitting keeps iOS from cutting off long text.
+function listenStart(chunks, onEnd) {
+  if (!canListen()) { toast("This browser can't read aloud"); return false; }
+  listenStop();
+  const parts = chunks.flatMap((c) => plainText(c).match(/[^.!?]+[.!?]*/g) || []).map((s) => s.trim()).filter(Boolean);
+  const v = pickVoice(), rate = S.settings.rate || 1;
+  listenOn = { onEnd };
+  parts.forEach((p, i) => {
+    const u = new SpeechSynthesisUtterance(p);
+    if (v) u.voice = v; u.rate = rate; u.lang = (v && v.lang) || "en-US";
+    if (i === parts.length - 1) u.onend = () => { const o = listenOn; listenOn = null; o && o.onEnd && o.onEnd(); };
+    speechSynthesis.speak(u);
+  });
+  return true;
+}
+function listenStop() { if (!canListen()) return; const o = listenOn; listenOn = null; speechSynthesis.cancel(); o && o.onEnd && o.onEnd(); }
+// Toggle button helper: btn gets "Listen" / "Stop" labels.
+function listenToggle(btn, chunks, countIt) {
+  if (listenOn) { listenStop(); return; }
+  const set = (on) => { btn.innerHTML = `${ico(on ? "x" : "speaker")}<span>${on ? "Stop" : btn.dataset.label || "Listen"}</span>`; btn.setAttribute("aria-pressed", String(on)); };
+  if (listenStart(chunks, () => set(false))) { set(true); if (countIt) { gameCount("listens"); gameCheck(); save(); } }
+}
+if (canListen()) try { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => {}; } catch (e) {}
+
+const LISTEN_CSS = `
+.listenbtn { display: inline-flex; align-items: center; gap: 6px; border: 2px solid var(--line); background: var(--surface); color: var(--c); border-radius: 12px; padding: 8px 12px; font-weight: 700; font-size: 13px; letter-spacing: .04em; cursor: pointer; min-height: 40px; }
+.listenbtn svg { width: 18px; height: 18px; }
+.listenbtn[aria-pressed="true"] { border-color: var(--c); background: var(--c-lt); }
+`;
+
+if (typeof module === "object" && module.exports) module.exports = { plainText };
+
+
+/* ---------- drills: unlimited randomized calculation practice (pure logic, no DOM) ----------
+   Each generator's make(rnd) returns { p, o, a, x, v }: prompt, options (correct first,
+   a = 0), worked solution, and v = the raw inputs (used by drills.test.cjs to re-check
+   the math). makeDrill() shuffles the options and stamps an id. All numbers are drawn
+   so the answers come out clean; any rounding is stated in the prompt. Limits and
+   tables are the 2026 figures (IRS Notice 2025-67, Uniform Lifetime Table 2022+). */
+
+const drillInt = (r, lo, hi) => lo + Math.floor(r() * (hi - lo + 1));
+const drillPick = (r, arr) => arr[Math.floor(r() * arr.length)];
+const drillStep = (r, lo, hi, step) => drillR(lo + step * drillInt(r, 0, Math.round((hi - lo) / step)), 6);
+function drillR(n, dp = 2) { const f = Math.pow(10, dp); return Math.round(n * f + (n >= 0 ? 1e-7 : -1e-7)) / f; }
+function drillComma(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+// $1,234.56 style; whole amounts drop the .00.
+function drillMoney(n) {
+  const cents = Math.round(Math.abs(n) * 100 + 1e-7), neg = n < 0 && cents > 0;
+  const d = Math.floor(cents / 100), c = cents % 100;
+  return (neg ? "-$" : "$") + drillComma(d) + (c ? "." + String(c).padStart(2, "0") : "");
+}
+const drillPct = (n, dp = 2) => drillR(n, dp).toFixed(dp) + "%";
+// Short percent for rates given in a prompt (5.5% not 5.50%).
+const drillRate = (n) => String(drillR(n, 3)) + "%";
+const drillFrac = (q) => { const w = Math.floor(q), f = q - w; const map = { 0: "", 0.125: " 1/8", 0.25: " 1/4", 0.375: " 3/8", 0.5: " 1/2", 0.625: " 5/8", 0.75: " 3/4", 0.875: " 7/8" }; return w + map[drillR(f, 3)]; };
+const DRILL_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+// Build the 4 options: the answer first, then classic-mistake distractors (numbers are
+// formatted with fmt, strings used as-is), deduplicated, topped up with near misses.
+function drillChoices(fmt, ans, ds) {
+  const A = typeof ans === "string" ? ans : fmt(ans);
+  const out = [A];
+  const bad = (s) => !s || /NaN|undefined|Infinity/.test(s) || out.includes(s);
+  for (const d of ds) {
+    if (out.length >= 4) break;
+    const s = typeof d === "string" ? d : Number.isFinite(d) && !(d < 0 && typeof ans === "number" && ans >= 0) ? fmt(d) : null;
+    if (!bad(s)) out.push(s);
+  }
+  if (typeof ans === "number") {
+    for (let k = 1; out.length < 4 && k < 40; k++) {
+      for (const c of [ans * (1 + 0.1 * k), ans * (1 - 0.1 * k), ans + k, ans - k * 0.5]) {
+        if (out.length >= 4) break;
+        if (c < 0 && ans >= 0) continue;
+        const s = fmt(c); if (!bad(s)) out.push(s);
+      }
+    }
+  }
+  if (out.length < 4) throw new Error("drill could not build 4 options for " + A);
+  return out;
+}
+const drillQ = (p, fmt, ans, ds, x, v) => ({ p, o: drillChoices(fmt, ans, ds), a: 0, x, v });
+
+const drillShares = (n) => drillComma(n) + " shares";
+const drillYears = (n) => (drillR(n, 1) % 1 ? drillR(n, 1).toFixed(1) : String(drillR(n, 1))) + " years";
+
+/* --- options helpers --- */
+const DRILL_UNL = "Unlimited";
+function drillOptionBasic(kind) {
+  const meta = {
+    "long-call": { name: "Long call", verb: "buys", type: "call" },
+    "long-put": { name: "Long put", verb: "buys", type: "put" },
+    "short-call": { name: "Short call", verb: "writes (sells)", type: "call" },
+    "short-put": { name: "Short put", verb: "writes (sells)", type: "put" },
+  }[kind];
+  return {
+    id: kind, name: meta.name + ": breakeven, max gain, max loss", courses: ["sie", "s7"], topic: "Options",
+    make(r) {
+      const K = drillStep(r, 25, 150, 5), P = drillStep(r, 1, 8, 0.5), n = drillInt(r, 1, 3), m = drillPick(r, ["be", "gain", "loss"]);
+      const ctr = n === 1 ? "1 " + meta.type + " contract" : n + " " + meta.type + " contracts";
+      const p0 = `An investor ${meta.verb} ${ctr} (100 shares each), strike ${drillMoney(K)}, premium ${drillMoney(P)}. `;
+      const call = meta.type === "call", long = kind.startsWith("long");
+      const mult = 100 * n, sh = drillComma(mult) + " shares";
+      if (m === "be") {
+        const be = call ? K + P : K - P, wrong = call ? K - P : K + P;
+        return drillQ(p0 + "What is the breakeven stock price?", drillMoney, be, [wrong, K, call ? K + 2 * P : K - 2 * P],
+          `${call ? "Call" : "Put"} breakeven = strike ${call ? "+" : "−"} premium (same for buyer and seller)\n= ${drillMoney(K)} ${call ? "+" : "−"} ${drillMoney(P)}\n= ${drillMoney(be)}`, { kind, m, K, P, n });
+      }
+      const premTot = P * mult, intrinsicMax = (K - P) * mult;
+      // value for each metric
+      let ans, ds, x;
+      if ((m === "gain" && kind === "long-call") || (m === "loss" && kind === "short-call")) {
+        ans = DRILL_UNL; ds = [drillMoney(premTot), drillMoney(K * mult), drillMoney((K + P) * mult)];
+        x = `${kind === "long-call" ? "A call buyer profits" : "A naked call writer loses"} as the stock rises, and a stock price has no ceiling\n= ${DRILL_UNL}`;
+      } else if ((m === "loss" && long) || (m === "gain" && !long)) {
+        ans = premTot; ds = [P, K * mult, (K - P) * mult, P * 100];
+        x = `${long ? "Max loss for a buyer" : "Max gain for a writer"} = premium × 100 × contracts\n= ${drillMoney(P)} × 100 × ${n}\n= ${drillMoney(ans)}`;
+      } else {
+        // long put max gain, short put max loss: (strike - premium) x shares
+        ans = intrinsicMax; ds = [K * mult, P * mult, (K + P) * mult, K - P, DRILL_UNL];
+        x = `${long ? "Long put max gain (stock falls to $0)" : "Short put max loss (stock falls to $0)"} = (strike − premium) × 100 × contracts\n= (${drillMoney(K)} − ${drillMoney(P)}) × 100 × ${n}\n= ${drillMoney(ans)}`;
+      }
+      return drillQ(p0 + `What is the investor's maximum ${m === "gain" ? "gain" : "loss"} (total, ${sh})?`, drillMoney, ans, ds, x, { kind, m, K, P, n });
+    },
+  };
+}
+
+const DRILL_ULT = { 73: 26.5, 74: 25.5, 75: 24.6, 76: 23.7, 77: 22.9, 78: 22.0, 79: 21.1, 80: 20.2, 81: 19.4, 82: 18.5, 83: 17.7, 84: 16.8, 85: 16.0, 86: 15.2, 87: 14.4 };
+
+const DRILLS = [
+  /* ===================== Bonds ===================== */
+  {
+    id: "current-yield", name: "Current yield", courses: ["sie", "s7", "s66"], topic: "Bonds",
+    make(r) {
+      const c = drillStep(r, 3, 8, 0.5), q = drillStep(r, 85, 115, 0.5);
+      const I = c * 10, P = q * 10, cy = (I / P) * 100;
+      return drillQ(`A $1,000 par bond with a ${drillRate(c)} coupon is quoted at ${q}. What is its current yield? (Round to two decimals.)`,
+        drillPct, cy, [c, (I / 2 / P) * 100, c * (P / 1000), (I / P) * 50],
+        `Current yield = annual interest ÷ market price\nAnnual interest = ${drillRate(c)} × $1,000 = ${drillMoney(I)}; price = ${q}% of par = ${drillMoney(P)}\n= ${drillMoney(I)} ÷ ${drillMoney(P)}\n= ${drillPct(cy)}`, { c, q });
+    },
+  },
+  {
+    id: "bond-price", name: "Bond price from a quote", courses: ["sie", "s7"], topic: "Bonds",
+    make(r) {
+      const n = drillPick(r, [1, 5, 10]);
+      if (r() < 0.5) {
+        const q = drillStep(r, 92, 108, 0.125), P = q * 10 * n;
+        return drillQ(`A corporate bond is quoted at ${drillFrac(q)}. What is the dollar price of ${n === 1 ? "one $1,000 par bond" : n + " bonds ($1,000 par each)"}?`,
+          drillMoney, P, [q * n, q * 100 * n, (2000 - q * 10) * n, q * 10],
+          `Corporate quotes are percent of par\nPrice = quote% × $1,000 × bonds\n= ${drillR(q, 3)}% × $1,000 × ${n}\n= ${drillMoney(P)}`, { kind: "corp", q, n });
+      }
+      const pts = drillInt(r, 94, 105), th = drillInt(r, 1, 31), pct = pts + th / 32, P = pct * 10 * n;
+      const naive = Number(pts + "." + String(th).padStart(2, "0"));
+      return drillQ(`A Treasury note is quoted at ${pts}:${String(th).padStart(2, "0")} (points and 32nds). What is the dollar price of ${n === 1 ? "one $1,000 par note" : n + " notes ($1,000 par each)"}? (Round to the nearest cent.)`,
+        drillMoney, P, [naive * 10 * n, pct * n, (pts + th / 100) * 10 * n, (pts + th / 64) * 10 * n],
+        `Treasury quotes are points + 32nds of a point (not decimals)\n${pts}:${String(th).padStart(2, "0")} = ${pts} + ${th}/32 = ${drillR(pct, 5)}% of par\nPrice = ${drillR(pct, 5)}% × $1,000 × ${n}\n= ${drillMoney(P)}`, { kind: "tsy", pts, th, n });
+    },
+  },
+  {
+    id: "yield-order", name: "Premium/discount yield ordering", courses: ["sie", "s7", "s66"], topic: "Bonds",
+    make(r) {
+      const c = drillStep(r, 3, 8, 0.5), prem = r() < 0.5, q = prem ? drillStep(r, 102, 112, 0.5) : drillStep(r, 88, 98, 0.5);
+      const names = ["nominal yield", "current yield", "yield to maturity"];
+      const order = prem ? [0, 1, 2] : [2, 1, 0];
+      const fmt = (o) => o.map((i) => names[i]).join(" > ").replace(/^./, (s) => s.toUpperCase());
+      const all = [[0, 1, 2], [2, 1, 0], [1, 0, 2], [0, 2, 1], [1, 2, 0], [2, 0, 1]].filter((o) => o.join() !== order.join());
+      // classic mistakes: the reverse first (premium/discount mixed up), then two others
+      const ds = [fmt(prem ? [2, 1, 0] : [0, 1, 2]), "All three are equal", ...all.slice(2).map(fmt)];
+      return drillQ(`A ${drillRate(c)} coupon bond (non-callable) trades at ${q}, a ${prem ? "premium" : "discount"}. Which ranks its yields correctly?`,
+        (s) => s, fmt(order), ds,
+        `Price ${prem ? "above" : "below"} par → ${prem ? "premium" : "discount"}\nNominal yield (coupon) is fixed at ${drillRate(c)}; current yield = ${drillMoney(c * 10)} ÷ ${drillMoney(q * 10)} = ${drillPct((c * 1000) / (q * 10))}\nYTM also counts the ${prem ? "loss of the premium" : "gain of the discount"} at maturity, so it is ${prem ? "lowest" : "highest"}\n= ${fmt(order)}`, { prem, c, q });
+    },
+  },
+  {
+    id: "tax-equivalent-yield", name: "Tax-equivalent yield", courses: ["sie", "s7", "s66"], topic: "Bonds",
+    make(r) {
+      const y = drillStep(r, 2.5, 5, 0.25), t = drillPick(r, [22, 24, 32, 35, 37]), tey = y / (1 - t / 100);
+      return drillQ(`An investor in the ${t}% federal bracket owns a municipal bond yielding ${drillRate(y)} (federally tax-free). What is the tax-equivalent yield? (Round to two decimals.)`,
+        drillPct, tey, [y * (1 - t / 100), y * (1 + t / 100), y / (t / 100), y + t / 10],
+        `Tax-equivalent yield = muni yield ÷ (1 − tax rate)\n= ${drillRate(y)} ÷ (1 − ${t / 100})\n= ${drillRate(y)} ÷ ${drillR(1 - t / 100, 2)}\n= ${drillPct(tey)}`, { y, t });
+    },
+  },
+  {
+    id: "after-tax-yield", name: "After-tax yield", courses: ["sie", "s7", "s66"], topic: "Bonds",
+    make(r) {
+      const y = drillStep(r, 4, 8, 0.25), t = drillPick(r, [22, 24, 32, 35, 37]), at = y * (1 - t / 100);
+      return drillQ(`An investor in the ${t}% bracket buys a corporate bond yielding ${drillRate(y)} (fully taxable). What is the after-tax yield? (Round to two decimals.)`,
+        drillPct, at, [y / (1 - t / 100), y * (t / 100), y * (1 + t / 100), y - t / 10],
+        `After-tax yield = taxable yield × (1 − tax rate)\n= ${drillRate(y)} × (1 − ${t / 100})\n= ${drillRate(y)} × ${drillR(1 - t / 100, 2)}\n= ${drillPct(at)}`, { y, t });
+    },
+  },
+  {
+    id: "accrued-corporate", name: "Accrued interest (30/360)", courses: ["s7"], topic: "Bonds",
+    make(r) {
+      const sched = drillPick(r, [[0, 1], [1, 15], [2, 1], [3, 15], [4, 1], [5, 15]]); // first coupon month (0=Jan), day
+      const m1 = sched[0] + (r() < 0.5 ? 0 : 6), d1 = sched[1];
+      let k, d2, days;
+      do { k = drillInt(r, 0, 5); d2 = drillInt(r, 1, 28); days = 30 * k + (d2 - d1); } while (days < 5 || days > 175);
+      const c = drillStep(r, 3, 8, 0.5), n = drillPick(r, [1, 5, 10]);
+      const ai = 1000 * n * (c / 100) * (days / 360);
+      const m2 = (m1 + k) % 12, pay2 = (m1 + 6) % 12;
+      const p = `A ${drillRate(c)} corporate bond pays interest on ${DRILL_MONTHS[m1 % 12].slice(0, 3)} ${d1} and ${DRILL_MONTHS[pay2].slice(0, 3)} ${d1}. A purchase of ${n === 1 ? "one $1,000 bond" : n + " bonds ($1,000 par each)"} settles on ${DRILL_MONTHS[m2]} ${d2}. Using 30/360, how much accrued interest does the buyer pay? (Interest accrues from the last coupon date up to, not including, settlement. Round to the nearest cent.)`;
+      return drillQ(p, drillMoney, ai, [1000 * n * (c / 100) * ((days + 1) / 360), 1000 * n * (c / 100) * (days / 365), 1000 * n * (c / 200) * (days / 360), 1000 * n * (c / 200)],
+        `Days (30/360) = 30 × whole months + extra days\n= 30 × ${k} + (${d2} − ${d1}) = ${days} days\nAccrued = par × coupon × days ÷ 360\n= ${drillMoney(1000 * n)} × ${drillRate(c)} × ${days}/360\n= ${drillMoney(ai)}`, { c, n, days });
+    },
+  },
+  {
+    id: "accrued-treasury", name: "Accrued interest (actual/actual Treasury)", courses: ["s7"], topic: "Bonds",
+    make(r) {
+      const periods = [[0, 1, 6, 1, 0], [6, 1, 0, 1, 1], [1, 15, 7, 15, 0], [4, 15, 10, 15, 0], [7, 15, 1, 15, 1], [10, 15, 4, 15, 1]];
+      const [ma, da, mb, db, wrap] = drillPick(r, periods);
+      const t0 = Date.UTC(2027, ma, da), t1 = Date.UTC(2027 + wrap, mb, db), period = Math.round((t1 - t0) / 864e5);
+      const days = drillInt(r, 10, period - 10), ts = new Date(t0 + days * 864e5);
+      const c = drillStep(r, 3, 5, 0.25), half = 1000 * (c / 100) / 2, ai = half * days / period;
+      const sm = ts.getUTCMonth(), sd = ts.getUTCDate(), sy = ts.getUTCFullYear();
+      const d30 = 30 * (((sm - ma) + 12) % 12) + (Math.min(sd, 30) - da);
+      const fmtD = (m, d) => DRILL_MONTHS[m].slice(0, 3) + " " + d;
+      return drillQ(`A ${drillRate(c)} Treasury note ($1,000 par) last paid interest on ${fmtD(ma, da)}, 2027; the next coupon is ${fmtD(mb, db)}, ${2027 + wrap} (a ${period}-day period). A purchase settles on ${fmtD(sm, sd)}, ${sy}, which is ${days} days after the last coupon. Using actual/actual, what is the accrued interest? (Round to the nearest cent.)`,
+        drillMoney, ai, [1000 * (c / 100) * d30 / 360, 1000 * (c / 100) * days / 365, half * (days + 1) / period, 1000 * (c / 100) * days / period],
+        `Accrued (actual/actual) = semiannual coupon × days held ÷ days in period\nSemiannual coupon = ${drillRate(c)} × $1,000 ÷ 2 = ${drillMoney(half)}\n= ${drillMoney(half)} × ${days}/${period}\n= ${drillMoney(ai)}`, { c, days, period });
+    },
+  },
+  {
+    id: "conversion-parity", name: "Conversion parity", courses: ["sie", "s7"], topic: "Bonds",
+    make(r) {
+      const cp = drillPick(r, [20, 25, 40, 50, 100, 125]), ratio = 1000 / cp;
+      if (r() < 0.5) {
+        const B = drillStep(r, 900, 1250, 5), par = B / ratio;
+        return drillQ(`A convertible bond ($1,000 par) is convertible at ${drillMoney(cp)} and trades at ${drillMoney(B)}. What is the parity price of the common stock? (Round to the nearest cent.)`,
+          drillMoney, par, [cp, B / 100, B / cp, (B / 1000) * cp + 1],
+          `Conversion ratio = par ÷ conversion price = $1,000 ÷ ${drillMoney(cp)} = ${drillComma(ratio)} shares\nParity stock price = bond market price ÷ conversion ratio\n= ${drillMoney(B)} ÷ ${ratio}\n= ${drillMoney(par)}`, { kind: "stock", cp, B });
+      }
+      const S = drillStep(r, cp * 0.7, cp * 1.4, 0.25), par = S * ratio;
+      return drillQ(`A convertible bond ($1,000 par) is convertible at ${drillMoney(cp)}. The common stock trades at ${drillMoney(S)}. What is the parity price of the bond?`,
+        drillMoney, par, [1000, S * cp, 1000 + (S - cp), (S / cp) * 100],
+        `Conversion ratio = $1,000 ÷ ${drillMoney(cp)} = ${drillComma(ratio)} shares\nParity bond price = conversion ratio × stock price\n= ${ratio} × ${drillMoney(S)}\n= ${drillMoney(par)}`, { kind: "bond", cp, S });
+    },
+  },
+  {
+    id: "conversion-ratio", name: "Conversion ratio", courses: ["sie", "s7"], topic: "Bonds",
+    make(r) {
+      const cp = drillPick(r, [10, 16, 20, 25, 40, 50, 80, 100, 125, 200, 250]), ratio = 1000 / cp, n = drillPick(r, [1, 5, 10]);
+      const tot = ratio * n;
+      return drillQ(`An investor owns ${n === 1 ? "one $1,000 par convertible bond" : n + " convertible bonds ($1,000 par each)"} with a conversion price of ${drillMoney(cp)}. How many shares are received on conversion?`,
+        drillShares, tot, [cp * n, (1000 * n) / (cp * 10), ratio, cp * 10 * n],
+        `Conversion ratio = par ÷ conversion price\n= $1,000 ÷ ${drillMoney(cp)} = ${ratio} shares per bond\n× ${n} bond${n > 1 ? "s" : ""}\n= ${drillShares(tot)}`, { cp, n });
+    },
+  },
+  /* ===================== Funds ===================== */
+  {
+    id: "nav", name: "Net asset value per share", courses: ["sie", "s7"], topic: "Investment companies",
+    make(r) {
+      const sh = drillPick(r, [2, 4, 5, 8, 10, 20]) * 1e6, nav = drillStep(r, 8, 40, 0.01), L = drillStep(r, 1, 20, 0.5) * 1e6;
+      const A = drillR(nav * sh + L, 0);
+      return drillQ(`A mutual fund has total assets of ${drillMoney(A)}, liabilities of ${drillMoney(L)}, and ${drillComma(sh)} shares outstanding. What is the NAV per share? (Round to the nearest cent.)`,
+        drillMoney, (A - L) / sh, [A / sh, (A + L) / sh, ((A - L) / sh) / (1 - 0.0575)],
+        `NAV per share = (total assets − liabilities) ÷ shares outstanding\n= (${drillMoney(A)} − ${drillMoney(L)}) ÷ ${drillComma(sh)}\n= ${drillMoney((A - L) / sh)}`, { A, L, sh });
+    },
+  },
+  {
+    id: "pop", name: "Public offering price", courses: ["sie", "s7"], topic: "Investment companies",
+    make(r) {
+      const nav = drillStep(r, 8, 40, 0.01), sc = drillPick(r, [2.5, 3.5, 4, 4.5, 5, 5.5, 5.75]), pop = nav / (1 - sc / 100);
+      return drillQ(`A Class A fund share has a NAV of ${drillMoney(nav)} and a ${drillRate(sc)} sales charge. What is the public offering price? (Round to the nearest cent.)`,
+        drillMoney, pop, [nav * (1 + sc / 100), nav * (1 - sc / 100), nav, nav + sc],
+        `POP = NAV ÷ (1 − sales charge %)\nThe sales charge is a percent of POP, not of NAV\n= ${drillMoney(nav)} ÷ (1 − ${drillR(sc / 100, 4)})\n= ${drillMoney(nav)} ÷ ${drillR(1 - sc / 100, 4)}\n= ${drillMoney(pop)}`, { nav, sc });
+    },
+  },
+  {
+    id: "sales-charge-pct", name: "Sales charge % from NAV and POP", courses: ["sie", "s7"], topic: "Investment companies",
+    make(r) {
+      const nav = drillStep(r, 8, 40, 0.01), sc0 = drillPick(r, [2.5, 3.5, 4, 4.5, 5, 5.5, 5.75]), pop = drillR(nav / (1 - sc0 / 100), 2);
+      const sc = ((pop - nav) / pop) * 100;
+      return drillQ(`A fund's NAV is ${drillMoney(nav)} and its public offering price is ${drillMoney(pop)}. What is the sales charge percentage? (Round to two decimals.)`,
+        drillPct, sc, [((pop - nav) / nav) * 100, (nav / pop) * 100, (pop - nav) * 10],
+        `Sales charge % = (POP − NAV) ÷ POP\n= (${drillMoney(pop)} − ${drillMoney(nav)}) ÷ ${drillMoney(pop)}\n= ${drillMoney(pop - nav)} ÷ ${drillMoney(pop)}\n= ${drillPct(sc)}`, { nav, pop });
+    },
+  },
+  {
+    id: "breakpoint", name: "Breakpoint savings", courses: ["sie", "s7"], topic: "Investment companies",
+    make(r) {
+      const tiers = [[0, 5.75], [25000, 5], [50000, 4.5], [100000, 3.5], [250000, 2.5]];
+      const i = drillInt(r, 1, 4), [th, rate] = tiers[i], prev = tiers[i - 1][1];
+      const A = th + drillStep(r, 1000, i === 4 ? 40000 : (tiers[i + 1][0] - th) / 2, 1000);
+      const save = A * (prev - rate) / 100;
+      const table = tiers.map(([t, s], j) => (j < 4 ? `${drillMoney(t)}–${drillMoney(tiers[j + 1][0] - 1)}: ${s}%` : `${drillMoney(t)}+: ${s}%`)).join("; ");
+      return drillQ(`Sales charge schedule: ${table}. An investor puts in ${drillMoney(A)} and qualifies for the ${rate}% breakpoint. Compared with the next-higher charge (${prev}%), how much does the breakpoint save?`,
+        drillMoney, save, [A * rate / 100, A * prev / 100, (A - th) * (prev - rate) / 100, (prev - rate) * 1000],
+        `Savings = amount invested × (higher rate − breakpoint rate)\n= ${drillMoney(A)} × (${prev}% − ${rate}%)\n= ${drillMoney(A)} × ${drillR(prev - rate, 2)}%\n= ${drillMoney(save)}`, { A, prev, rate });
+    },
+  },
+  /* ===================== Equity ===================== */
+  {
+    id: "dividend-yield", name: "Dividend yield", courses: ["sie", "s7", "s66"], topic: "Equity",
+    make(r) {
+      const P = drillStep(r, 20, 150, 0.5), q = drillStep(r, 0.1, 1.5, 0.05), eps = drillR(4 * q * drillStep(r, 1.5, 4, 0.5), 2);
+      const dy = (4 * q / P) * 100;
+      return drillQ(`A stock trades at ${drillMoney(P)}, earns ${drillMoney(eps)} per share, and pays a quarterly dividend of ${drillMoney(q)}. What is its dividend yield? (Round to two decimals.)`,
+        drillPct, dy, [(q / P) * 100, (4 * q / eps) * 100, (eps / P) * 100, (4 * q / P) * 50],
+        `Dividend yield = annual dividends ÷ market price\nAnnual dividend = ${drillMoney(q)} × 4 = ${drillMoney(4 * q)}\n= ${drillMoney(4 * q)} ÷ ${drillMoney(P)}\n= ${drillPct(dy)}`, { P, q });
+    },
+  },
+  {
+    id: "eps", name: "Earnings per share", courses: ["sie", "s7", "s66"], topic: "Equity",
+    make(r) {
+      const sh = drillPick(r, [1, 2, 4, 5, 8, 10, 20]) * 1e6, NI = drillStep(r, 2, 60, 0.5) * 1e6, pd = drillStep(r, 0.25, Math.min(5, NI / 2e6), 0.25) * 1e6;
+      const eps = (NI - pd) / sh;
+      return drillQ(`A company reports net income of ${drillMoney(NI)}, pays ${drillMoney(pd)} in preferred dividends, and has ${drillComma(sh)} common shares outstanding. What is EPS? (Round to the nearest cent.)`,
+        drillMoney, eps, [NI / sh, (NI + pd) / sh, pd / sh],
+        `EPS = (net income − preferred dividends) ÷ common shares outstanding\n= (${drillMoney(NI)} − ${drillMoney(pd)}) ÷ ${drillComma(sh)}\n= ${drillMoney(NI - pd)} ÷ ${drillComma(sh)}\n= ${drillMoney(eps)}`, { NI, pd, sh });
+    },
+  },
+  {
+    id: "pe-ratio", name: "Price-to-earnings ratio", courses: ["sie", "s7", "s66"], topic: "Equity",
+    make(r) {
+      const eps = drillStep(r, 1, 8, 0.25), pe0 = drillStep(r, 8, 35, 0.5), P = drillR(eps * pe0, 2), div = drillR(eps * drillStep(r, 0.2, 0.6, 0.1), 2);
+      const pe = P / eps;
+      return drillQ(`A stock trades at ${drillMoney(P)}. EPS is ${drillMoney(eps)} and the annual dividend is ${drillMoney(div)}. What is the P/E ratio? (Round to one decimal.)`,
+        (n) => drillR(n, 1).toFixed(1), pe, [(eps / P) * 100, P / div, P * eps / 100],
+        `P/E = market price ÷ earnings per share\n= ${drillMoney(P)} ÷ ${drillMoney(eps)}\n= ${drillR(pe, 1).toFixed(1)}`, { P, eps });
+    },
+  },
+  /* ===================== Options ===================== */
+  {
+    id: "option-intrinsic", name: "Call/put intrinsic value", courses: ["sie", "s7"], topic: "Options",
+    make(r) {
+      const call = r() < 0.5, K = drillStep(r, 25, 150, 5), S = drillR(K + drillStep(r, -12, 12, 0.5), 2);
+      const iv = Math.max(0, call ? S - K : K - S), tv = drillStep(r, 0.5, 4, 0.25), prem = iv + tv;
+      return drillQ(`An XYZ ${K} ${call ? "call" : "put"} is trading at a premium of ${drillMoney(prem)}. XYZ stock is at ${drillMoney(S)}. What is the option's intrinsic value per share?`,
+        drillMoney, iv, [Math.abs(S - K) === iv ? tv : Math.abs(S - K), prem, iv * 100, iv + prem],
+        `${call ? "Call intrinsic = stock price − strike" : "Put intrinsic = strike − stock price"} (never below $0)\n= ${call ? `${drillMoney(S)} − ${drillMoney(K)}` : `${drillMoney(K)} − ${drillMoney(S)}`}${iv === 0 ? " → not positive, so the option is out of (or at) the money" : ""}\n${iv === 0 ? `All of the ${drillMoney(prem)} premium is time value` : `The other ${drillMoney(tv)} of the ${drillMoney(prem)} premium is time value`}\nIntrinsic value = ${drillMoney(iv)}`, { call, K, S });
+    },
+  },
+  drillOptionBasic("long-call"),
+  drillOptionBasic("long-put"),
+  drillOptionBasic("short-call"),
+  drillOptionBasic("short-put"),
+  {
+    id: "covered-call", name: "Covered call", courses: ["sie", "s7"], topic: "Options",
+    make(r) {
+      const S0 = drillStep(r, 25, 120, 1), K = Math.ceil(S0 / 5) * 5 + drillPick(r, [0, 5, 10]), P = drillStep(r, 1, 6, 0.5), m = drillPick(r, ["be", "gain", "loss"]);
+      const p0 = `An investor buys 100 shares of XYZ at ${drillMoney(S0)} and writes 1 XYZ ${K} call for a premium of ${drillMoney(P)}. `;
+      if (m === "be") return drillQ(p0 + "What is the breakeven stock price?", drillMoney, S0 - P, [S0 + P, K + P, K - P],
+        `Covered call breakeven = stock cost − premium\n= ${drillMoney(S0)} − ${drillMoney(P)}\n= ${drillMoney(S0 - P)}`, { m, S0, K, P });
+      if (m === "gain") { const g = (K - S0 + P) * 100; return drillQ(p0 + "What is the maximum gain?", drillMoney, g, [P * 100, (K + P) * 100, DRILL_UNL, (K - S0) * 100],
+        `Max gain = (strike − stock cost + premium) × 100 (stock is called away at the strike)\n= (${drillMoney(K)} − ${drillMoney(S0)} + ${drillMoney(P)}) × 100\n= ${drillMoney(g)}`, { m, S0, K, P }); }
+      const L = (S0 - P) * 100;
+      return drillQ(p0 + "What is the maximum loss?", drillMoney, L, [S0 * 100, DRILL_UNL, (K - P) * 100, P * 100],
+        `Max loss = (stock cost − premium) × 100 (stock falls to $0)\n= (${drillMoney(S0)} − ${drillMoney(P)}) × 100\n= ${drillMoney(L)}`, { m, S0, K, P });
+    },
+  },
+  {
+    id: "protective-put", name: "Protective put", courses: ["sie", "s7"], topic: "Options",
+    make(r) {
+      const S0 = drillStep(r, 25, 120, 1), K = Math.floor(S0 / 5) * 5 - drillPick(r, [0, 5]), P = drillStep(r, 1, 6, 0.5), m = drillPick(r, ["be", "gain", "loss"]);
+      const p0 = `An investor buys 100 shares of XYZ at ${drillMoney(S0)} and buys 1 XYZ ${K} put for a premium of ${drillMoney(P)}. `;
+      if (m === "be") return drillQ(p0 + "What is the breakeven stock price?", drillMoney, S0 + P, [S0 - P, K - P, K + P],
+        `Long stock + long put breakeven = stock cost + premium\n= ${drillMoney(S0)} + ${drillMoney(P)}\n= ${drillMoney(S0 + P)}`, { m, S0, K, P });
+      if (m === "gain") return drillQ(p0 + "What is the maximum gain?", (s) => s, DRILL_UNL, [drillMoney((K - P) * 100), drillMoney(P * 100), drillMoney((S0 + P) * 100)],
+        `The investor owns the stock, which can rise without limit; the put only costs the premium\n= ${DRILL_UNL}`, { m, S0, K, P });
+      const L = (S0 - K + P) * 100;
+      return drillQ(p0 + "What is the maximum loss?", drillMoney, L, [P * 100, (S0 - K) * 100, (S0 + P) * 100, (S0 - P) * 100],
+        `Max loss = (stock cost − put strike + premium) × 100 (the put floors the sale price at the strike)\n= (${drillMoney(S0)} − ${drillMoney(K)} + ${drillMoney(P)}) × 100\n= ${drillMoney(L)}`, { m, S0, K, P });
+    },
+  },
+  {
+    id: "long-straddle", name: "Long straddle", courses: ["s7"], topic: "Options",
+    make(r) {
+      const K = drillStep(r, 30, 150, 5), Pc = drillStep(r, 1, 7, 0.5), Pp = drillStep(r, 1, 7, 0.5), T = Pc + Pp;
+      const pair = (a, b) => `${drillMoney(a)} and ${drillMoney(b)}`;
+      const p0 = `An investor buys 1 XYZ ${K} call for ${drillMoney(Pc)} and 1 XYZ ${K} put for ${drillMoney(Pp)} (same stock and expiration). `;
+      if (r() < 0.6) return drillQ(p0 + "What are the two breakeven prices?", (s) => s, pair(K - T, K + T), [pair(K - Pc, K + Pc), pair(K - Pp, K + Pp), pair(K - T / 2, K + T / 2), pair(K - 2 * T, K + 2 * T), pair(K, K + T), pair(K - T, K)],
+        `Total premium = ${drillMoney(Pc)} + ${drillMoney(Pp)} = ${drillMoney(T)}\nBreakevens = strike ± total premium\n= ${drillMoney(K)} − ${drillMoney(T)} and ${drillMoney(K)} + ${drillMoney(T)}\n= ${pair(K - T, K + T)}`, { m: "be", K, Pc, Pp });
+      return drillQ(p0 + "What is the maximum loss?", drillMoney, T * 100, [Pc * 100, T, DRILL_UNL, Math.abs(Pc - Pp) * 100],
+        `Max loss = total premium × 100 (stock sits exactly at the strike at expiration)\n= (${drillMoney(Pc)} + ${drillMoney(Pp)}) × 100\n= ${drillMoney(T * 100)}`, { m: "loss", K, Pc, Pp });
+    },
+  },
+  {
+    id: "option-spread", name: "Debit/credit spreads", courses: ["s7"], topic: "Options",
+    make(r) {
+      const type = drillPick(r, ["bull-call", "bear-put", "bear-call", "bull-put"]), w = drillPick(r, [5, 10]);
+      const K1 = drillStep(r, 30, 140, 5), K2 = K1 + w, net = drillStep(r, 0.5, w - 1, 0.5), cheap = drillStep(r, 0.5, 4, 0.5), dear = cheap + net;
+      const call = type.endsWith("call"), debit = type === "bull-call" || type === "bear-put";
+      // calls: lower strike is dearer; puts: higher strike is dearer
+      const pLow = call ? dear : cheap, pHigh = call ? cheap : dear;
+      const legs = type === "bull-call" ? `buys 1 XYZ ${K1} call at ${drillMoney(pLow)} and sells 1 XYZ ${K2} call at ${drillMoney(pHigh)}`
+        : type === "bear-put" ? `buys 1 XYZ ${K2} put at ${drillMoney(pHigh)} and sells 1 XYZ ${K1} put at ${drillMoney(pLow)}`
+        : type === "bear-call" ? `sells 1 XYZ ${K1} call at ${drillMoney(pLow)} and buys 1 XYZ ${K2} call at ${drillMoney(pHigh)}`
+        : `sells 1 XYZ ${K2} put at ${drillMoney(pHigh)} and buys 1 XYZ ${K1} put at ${drillMoney(pLow)}`;
+      const m = drillPick(r, ["be", "gain", "loss"]);
+      const p0 = `An investor ${legs} (same stock and expiration). `;
+      const label = `Net ${debit ? "debit" : "credit"} = ${drillMoney(dear)} − ${drillMoney(cheap)} = ${drillMoney(net)}`;
+      if (m === "be") {
+        const be = call ? K1 + net : K2 - net;
+        return drillQ(p0 + "What is the breakeven stock price?", drillMoney, be, [call ? K2 + net : K1 - net, call ? K1 - net : K2 + net, call ? K2 - net : K1 + net, call ? K1 : K2],
+          `${label}\nCall spread breakeven = lower strike + net premium; put spread breakeven = higher strike − net premium\n= ${drillMoney(call ? K1 : K2)} ${call ? "+" : "−"} ${drillMoney(net)}\n= ${drillMoney(be)}`, { type, m, K1, K2, net });
+      }
+      const small = net * 100, big = (w - net) * 100;
+      const ans = (m === "gain") === debit ? big : small;
+      return drillQ(p0 + `What is the maximum ${m}?`, drillMoney, ans, [ans === big ? small : big, w * 100, ans / 100, DRILL_UNL],
+        `${label}\n${debit ? "Debit spread: max loss = net debit; max gain = strike difference − net debit" : "Credit spread: max gain = net credit; max loss = strike difference − net credit"}\n${ans === small ? `= ${drillMoney(net)} × 100` : `= (${drillMoney(w)} − ${drillMoney(net)}) × 100`}\n= ${drillMoney(ans)}`, { type, m, K1, K2, net });
+    },
+  },
+  /* ===================== Margin ===================== */
+  {
+    id: "regt-deposit", name: "Reg T initial deposit", courses: ["sie", "s7"], topic: "Margin",
+    make(r) {
+      let N, p; do { N = drillStep(r, 100, 1000, 100); p = drillStep(r, 20, 120, 0.5); } while (N * p < 4000);
+      const X = N * p, dep = X * 0.5;
+      return drillQ(`A customer buys ${drillComma(N)} shares at ${drillMoney(p)} in a new margin account. What is the Regulation T deposit required?`,
+        drillMoney, dep, [X * 0.25, X, X * 0.3, X * 0.75],
+        `Reg T requirement = 50% of the purchase price (here well above the $2,000 minimum)\nPurchase = ${drillComma(N)} × ${drillMoney(p)} = ${drillMoney(X)}\n= 50% × ${drillMoney(X)}\n= ${drillMoney(dep)}`, { N, p });
+    },
+  },
+  {
+    id: "margin-equity", name: "Margin account equity", courses: ["s7"], topic: "Margin",
+    make(r) {
+      const N = drillStep(r, 100, 1000, 100), p = drillStep(r, 20, 100, 1), p2 = drillR(p * drillStep(r, 0.8, 1.3, 0.05), 2);
+      const X = N * p, DR = X / 2, Y = N * p2, eq = Y - DR;
+      return drillQ(`A customer buys ${drillComma(N)} shares at ${drillMoney(p)} in a margin account, depositing the 50% Reg T requirement. The stock moves to ${drillMoney(p2)}. What is the account's equity?`,
+        drillMoney, eq, [Y - X, X / 2, Y / 2, Y],
+        `Debit balance = purchase − deposit = ${drillMoney(X)} − ${drillMoney(X / 2)} = ${drillMoney(DR)}\nEquity = long market value − debit balance\n= ${drillMoney(Y)} − ${drillMoney(DR)}\n= ${drillMoney(eq)}`, { N, p, p2 });
+    },
+  },
+  {
+    id: "maint-call-long", name: "Maintenance call price (long)", courses: ["s7"], topic: "Margin",
+    make(r) {
+      const N = drillStep(r, 100, 1000, 100), p = drillStep(r, 20, 120, 1), DR = N * p / 2, cp = DR / 0.75 / N;
+      return drillQ(`A customer buys ${drillComma(N)} shares at ${drillMoney(p)} on margin, depositing the 50% Reg T requirement. With 25% minimum maintenance, at what share price will a maintenance call be issued? (Round to the nearest cent.)`,
+        drillMoney, cp, [DR / 0.25 / N, (DR * 1.3) / N, p * 0.75, (DR / 1.3) / N],
+        `Debit balance = ${drillMoney(N * p)} × 50% = ${drillMoney(DR)}\nLong call point (market value) = debit ÷ 0.75\n= ${drillMoney(DR)} ÷ 0.75 = ${drillMoney(DR / 0.75)}\nPer share = ${drillMoney(DR / 0.75)} ÷ ${drillComma(N)}\n= ${drillMoney(cp)}`, { N, p });
+    },
+  },
+  {
+    id: "maint-call-short", name: "Maintenance call price (short)", courses: ["s7"], topic: "Margin",
+    make(r) {
+      const N = drillStep(r, 100, 1000, 100), p = drillStep(r, 20, 120, 1), CR = N * p * 1.5, cp = CR / 1.3 / N;
+      return drillQ(`A customer sells short ${drillComma(N)} shares at ${drillMoney(p)}, depositing the 50% Reg T requirement. With 30% minimum maintenance, at what share price will a maintenance call be issued? (Round to the nearest cent.)`,
+        drillMoney, cp, [p / 1.3, CR / 0.75 / N, (CR * 0.7) / N, p * 1.3],
+        `Credit balance = short proceeds + 50% deposit = ${drillMoney(N * p)} + ${drillMoney(N * p / 2)} = ${drillMoney(CR)}\nShort call point (market value) = credit ÷ 1.30\n= ${drillMoney(CR)} ÷ 1.30 = ${drillMoney(CR / 1.3)}\nPer share = ${drillMoney(CR / 1.3)} ÷ ${drillComma(N)}\n= ${drillMoney(cp)}`, { N, p });
+    },
+  },
+  {
+    id: "sma", name: "SMA / excess equity", courses: ["s7"], topic: "Margin",
+    make(r) {
+      const N = drillStep(r, 100, 1000, 100), p = drillStep(r, 20, 100, 1), p2 = p + drillStep(r, 2, 30, 1);
+      const X = N * p, DR = X / 2, Y = N * p2, sma = Y / 2 - DR, bp = sma * 2, askBp = r() < 0.4;
+      const base = `Excess equity (SMA) = equity − 50% Reg T on current value\nEquity = ${drillMoney(Y)} − ${drillMoney(DR)} = ${drillMoney(Y - DR)}\n= ${drillMoney(Y - DR)} − ${drillMoney(Y / 2)}\n= ${drillMoney(sma)}`;
+      const p0 = `A customer buys ${drillComma(N)} shares at ${drillMoney(p)} on margin (50% Reg T, no other activity). The stock rises to ${drillMoney(p2)}. `;
+      if (askBp) return drillQ(p0 + "What is the account's buying power?", drillMoney, bp, [sma, Y - X, (Y - DR) * 2], `${base}\nBuying power = SMA ÷ 50% = 2 × SMA\n= 2 × ${drillMoney(sma)}\n= ${drillMoney(bp)}`, { m: "bp", N, p, p2 });
+      return drillQ(p0 + "How much SMA (excess equity) does the account have?", drillMoney, sma, [Y - X, Y - DR, bp], base, { m: "sma", N, p, p2 });
+    },
+  },
+  /* ===================== Portfolio / time value ===================== */
+  {
+    id: "rule-of-72", name: "Rule of 72", courses: ["s66"], topic: "Time value of money",
+    make(r) {
+      if (r() < 0.5) {
+        const rate = drillPick(r, [2, 3, 4, 6, 8, 9, 12]), y = 72 / rate;
+        return drillQ(`Using the Rule of 72, about how long does money take to double at ${rate}% a year?`, drillYears, y, [100 / rate, 70 / rate === y ? 50 / rate : 70 / rate, rate * 7.2, 72 / (rate * 2)],
+          `Years to double ≈ 72 ÷ annual rate\n= 72 ÷ ${rate}\n= ${drillYears(y)}`, { m: "years", rate });
+      }
+      const y = drillPick(r, [6, 8, 9, 12, 18, 24]), rate = 72 / y;
+      return drillQ(`Using the Rule of 72, what annual return doubles an investment in ${y} years?`, (n) => drillR(n, 2) + "%", rate, [100 / y, 72 / y / 2, y / 72 * 100, 70 / y],
+        `Rate ≈ 72 ÷ years to double\n= 72 ÷ ${y}\n= ${rate}%`, { m: "rate", y });
+    },
+  },
+  {
+    id: "real-return", name: "Real (inflation-adjusted) return", courses: ["sie", "s7", "s66"], topic: "Time value of money",
+    make(r) {
+      const n = drillStep(r, 3, 12, 0.5), i = drillStep(r, 1, 5, 0.5), rr = n - i;
+      return drillQ(`An investment returns ${drillRate(n)} while inflation is ${drillRate(i)}. What is the approximate real return (nominal minus inflation)?`,
+        drillPct, rr, [n + i, n, n / i, i - n, n * (1 - i / 100)],
+        `Real return ≈ nominal return − inflation\n= ${drillRate(n)} − ${drillRate(i)}\n= ${drillPct(rr)}`, { n, i });
+    },
+  },
+  {
+    id: "future-value", name: "Future value (lump sum)", courses: ["s66"], topic: "Time value of money",
+    make(r) {
+      const PV = drillStep(r, 1000, 50000, 1000), rate = drillInt(r, 2, 10), n = drillInt(r, 2, 5), fv = PV * Math.pow(1 + rate / 100, n);
+      return drillQ(`A client invests ${drillMoney(PV)} at ${rate}% compounded annually for ${n} years. What is the future value? (Round to the nearest dollar.)`,
+        (v) => drillMoney(Math.round(v)), fv, [PV * (1 + rate / 100 * n), PV * Math.pow(1 + rate / 100, n - 1), PV * Math.pow(1 + rate / 100, n + 1), PV / Math.pow(1 + rate / 100, n)],
+        `FV = PV × (1 + r)^n\n= ${drillMoney(PV)} × (1 + ${rate / 100})^${n}\n= ${drillMoney(PV)} × ${drillR(Math.pow(1 + rate / 100, n), 6)}\n= ${drillMoney(Math.round(fv))}`, { PV, rate, n });
+    },
+  },
+  {
+    id: "present-value", name: "Present value (lump sum)", courses: ["s66"], topic: "Time value of money",
+    make(r) {
+      const FV = drillStep(r, 10000, 200000, 5000), rate = drillInt(r, 2, 10), n = drillInt(r, 2, 5), pv = FV / Math.pow(1 + rate / 100, n);
+      return drillQ(`A client needs ${drillMoney(FV)} in ${n} years and can earn ${rate}% compounded annually. How much must be invested today? (Round to the nearest dollar.)`,
+        (v) => drillMoney(Math.round(v)), pv, [FV / (1 + rate / 100 * n), FV * (1 - rate / 100 * n), FV / Math.pow(1 + rate / 100, n - 1), FV * Math.pow(1 - rate / 100, n)],
+        `PV = FV ÷ (1 + r)^n\n= ${drillMoney(FV)} ÷ (1 + ${rate / 100})^${n}\n= ${drillMoney(FV)} ÷ ${drillR(Math.pow(1 + rate / 100, n), 6)}\n= ${drillMoney(Math.round(pv))}`, { FV, rate, n });
+    },
+  },
+  {
+    id: "capm", name: "CAPM expected return", courses: ["s66"], topic: "Portfolio theory",
+    make(r) {
+      const rf = drillStep(r, 2, 5, 0.5), rm = drillStep(r, 7, 12, 0.5), b = drillStep(r, 0.5, 1.8, 0.1), er = rf + b * (rm - rf);
+      return drillQ(`The risk-free rate is ${drillRate(rf)}, the expected market return is ${drillRate(rm)}, and a stock's beta is ${b}. What is the stock's expected return under CAPM? (Round to two decimals.)`,
+        drillPct, er, [b * rm, rf + b * rm, rm + b * (rm - rf), b * (rm - rf)],
+        `CAPM: E(R) = Rf + β × (Rm − Rf)\n= ${drillRate(rf)} + ${b} × (${drillRate(rm)} − ${drillRate(rf)})\n= ${drillRate(rf)} + ${b} × ${drillR(rm - rf, 2)}%\n= ${drillPct(er)}`, { rf, rm, b });
+    },
+  },
+  {
+    id: "sharpe", name: "Sharpe ratio", courses: ["s66"], topic: "Portfolio theory",
+    make(r) {
+      const rp = drillStep(r, 6, 16, 0.5), rf = drillStep(r, 2, 5, 0.5), sd = drillStep(r, 8, 25, 1), b = drillStep(r, 0.6, 1.6, 0.1), s = (rp - rf) / sd;
+      const f = (n) => drillR(n, 2).toFixed(2);
+      return drillQ(`A portfolio returned ${drillRate(rp)} with a standard deviation of ${sd}% and a beta of ${b}. The risk-free rate is ${drillRate(rf)}. What is the Sharpe ratio? (Round to two decimals.)`,
+        f, s, [rp / sd, (rp - rf) / b, sd / (rp - rf), (rp + rf) / sd],
+        `Sharpe = (portfolio return − risk-free rate) ÷ standard deviation\n= (${drillRate(rp)} − ${drillRate(rf)}) ÷ ${sd}%\n= ${drillR(rp - rf, 2)} ÷ ${sd}\n= ${f(s)}`, { rp, rf, sd });
+    },
+  },
+  /* ===================== Tax ===================== */
+  {
+    id: "capital-loss", name: "Capital loss offset and carryforward", courses: ["sie", "s7", "s66"], topic: "Taxation",
+    make(r) {
+      const G = drillStep(r, 1000, 20000, 500), N = drillStep(r, 500, 15000, 500), L = G + N;
+      const ded = Math.min(3000, N), cf = N - ded, askCf = N > 3000 && r() < 0.5;
+      const p0 = `A single filer has ${drillMoney(G)} of capital gains and ${drillMoney(L)} of capital losses this year, plus ample ordinary income. `;
+      const x = `Net capital loss = losses − gains = ${drillMoney(L)} − ${drillMoney(G)} = ${drillMoney(N)}\nDeduct against ordinary income: up to $3,000 a year ($1,500 married filing separately)\nDeduction = smaller of $3,000 and ${drillMoney(N)}\n= ${drillMoney(ded)}`;
+      if (askCf) return drillQ(p0 + "How much loss carries forward to next year?", drillMoney, cf, [L - 3000, N, 0, L - G - 1500],
+        `${x}\nCarryforward = net loss − amount deducted\n= ${drillMoney(N)} − ${drillMoney(ded)}\n= ${drillMoney(cf)}`, { m: "cf", G, L });
+      return drillQ(p0 + "How much can be deducted against ordinary income this year?", drillMoney, ded, [N === ded ? 3000 : N, L, 0, 1500, L - 3000],
+        x, { m: "ded", G, L });
+    },
+  },
+  {
+    id: "wash-sale", name: "Wash sale adjusted basis", courses: ["sie", "s7", "s66"], topic: "Taxation",
+    make(r) {
+      const N = drillStep(r, 100, 500, 50), b1 = drillStep(r, 20, 120, 1), s = drillR(b1 - drillStep(r, 2, 15, 1), 2), b2 = drillR(s + drillStep(r, -3, 3, 0.5), 2);
+      const loss = b1 - s, adj = b2 + loss;
+      return drillQ(`An investor buys ${N} shares at ${drillMoney(b1)}, sells them at ${drillMoney(s)} (a loss), and 20 days later buys ${N} shares of the same stock at ${drillMoney(b2)}. What is the cost basis per share of the new shares?`,
+        drillMoney, adj, [b2, b2 - loss, b1, s],
+        `The rebuy within 30 days makes this a wash sale: the loss is disallowed and added to the new basis\nDisallowed loss per share = ${drillMoney(b1)} − ${drillMoney(s)} = ${drillMoney(loss)}\nAdjusted basis = new purchase price + disallowed loss\n= ${drillMoney(b2)} + ${drillMoney(loss)}\n= ${drillMoney(adj)}`, { b1, s, b2 });
+    },
+  },
+  {
+    id: "reinvest-basis", name: "Cost basis with reinvested dividends", courses: ["sie", "s7", "s66"], topic: "Taxation",
+    make(r) {
+      const X = drillStep(r, 5000, 50000, 500), Y = drillR(X * drillStep(r, 1.1, 1.8, 0.05), 0), D = drillStep(r, 250, Math.min(5000, (Y - X) / 2), 50);
+      const g = Y - X - D;
+      return drillQ(`An investor put ${drillMoney(X)} into a mutual fund and reinvested ${drillMoney(D)} of taxable dividends over the years. The whole position is sold for ${drillMoney(Y)}. What is the capital gain?`,
+        drillMoney, g, [Y - X, Y - X + D, Y - D, Y],
+        `Reinvested dividends were taxed when paid, so they add to basis\nCost basis = original investment + reinvested dividends = ${drillMoney(X)} + ${drillMoney(D)} = ${drillMoney(X + D)}\nGain = sale proceeds − cost basis\n= ${drillMoney(Y)} − ${drillMoney(X + D)}\n= ${drillMoney(g)}`, { X, D, Y });
+    },
+  },
+  /* ===================== Retirement ===================== */
+  {
+    id: "rmd", name: "Required minimum distribution", courses: ["s7", "s66"], topic: "Retirement plans",
+    make(r) {
+      const age = drillInt(r, 74, 86), div = DRILL_ULT[age], bal = drillStep(r, 100000, 2000000, 5000), rmd = bal / div;
+      const nxt = DRILL_ULT[age + 1], prv = DRILL_ULT[age - 1];
+      return drillQ(`An IRA owner turns ${age} this year. The account was worth ${drillMoney(bal)} on December 31 of last year. The IRS Uniform Lifetime Table distribution period for age ${age} is ${div.toFixed(1)}. What is this year's RMD? (Round to the nearest dollar.)`,
+        (v) => drillMoney(Math.round(v)), rmd, [bal / prv, bal / nxt, bal * div / 1000, bal * 0.04],
+        `RMD = prior year-end balance ÷ distribution period (Uniform Lifetime Table)\n= ${drillMoney(bal)} ÷ ${div.toFixed(1)}\n= ${drillMoney(Math.round(rmd))}`, { age, bal, div });
+    },
+  },
+  {
+    id: "ira-room", name: "IRA contribution room (2026)", courses: ["sie", "s7", "s66"], topic: "Retirement plans",
+    make(r) {
+      const age = drillPick(r, [drillInt(r, 22, 49), drillInt(r, 50, 75), 49, 50]), Y = drillStep(r, 0, 5000, 250);
+      const lim = age >= 50 ? 8600 : 7500, room = lim - Y;
+      return drillQ(`For 2026, a client who will be ${age} by December 31 has ample earned income and has already put ${drillMoney(Y)} into a traditional IRA. How much more can go into IRAs for 2026? (2026 limit: $7,500, plus a $1,100 catch-up at 50+.)`,
+        drillMoney, room, [age >= 50 ? 7500 - Y : 8600 - Y, 7000 - Y, lim, age >= 50 ? 8000 - Y : 8500 - Y],
+        `Limit = $7,500${age >= 50 ? " + $1,100 catch-up (age 50+) = $8,600" : " (under 50, no catch-up)"}\nRoom = limit − already contributed\n= ${drillMoney(lim)} − ${drillMoney(Y)}\n= ${drillMoney(room)}`, { age, Y });
+    },
+  },
+  {
+    id: "401k-room", name: "401(k) deferral room (2026)", courses: ["s7", "s66"], topic: "Retirement plans",
+    make(r) {
+      const age = drillPick(r, [drillInt(r, 25, 49), drillInt(r, 50, 59), drillInt(r, 60, 63), drillInt(r, 64, 70)]), Y = drillStep(r, 0, 20000, 500);
+      const cu = age >= 60 && age <= 63 ? 11250 : age >= 50 ? 8000 : 0, lim = 24500 + cu, room = lim - Y;
+      const alt = [24500, 32500, 35750].filter((l) => l !== lim).map((l) => l - Y);
+      return drillQ(`An employee who will be ${age} by December 31, 2026 has deferred ${drillMoney(Y)} of salary into the company 401(k) so far this year. How much more can the employee defer for 2026? (2026: $24,500 base; catch-up $8,000 at 50+, or $11,250 at ages 60–63.)`,
+        drillMoney, room, [...alt, 7500 - Y, lim],
+        `Limit = $24,500${cu ? ` + ${drillMoney(cu)} catch-up (age ${age}${cu === 11250 ? ", in the 60–63 window" : ""}) = ${drillMoney(lim)}` : " (under 50, no catch-up)"}\nRoom = limit − deferred so far\n= ${drillMoney(lim)} − ${drillMoney(Y)}\n= ${drillMoney(room)}`, { age, Y });
+    },
+  },
+  /* ===================== Insurance ===================== */
+  {
+    id: "exclusion-ratio", name: "Annuity exclusion ratio", courses: ["lh", "s66"], topic: "Annuities",
+    make(r) {
+      const pay = drillStep(r, 500, 3000, 100), yrs = drillInt(r, 10, 25), ratio = drillPick(r, [0.4, 0.5, 0.6, 0.75, 0.8]);
+      const exp = pay * 12 * yrs, inv = exp * ratio, excl = pay * ratio, tax = pay - excl, askTax = r() < 0.5;
+      const x0 = `Expected return = ${drillMoney(pay)} × 12 × ${yrs} = ${drillMoney(exp)}\nExclusion ratio = investment in the contract ÷ expected return\n= ${drillMoney(inv)} ÷ ${drillMoney(exp)} = ${ratio * 100}%\nExcluded (tax-free) part = ${drillMoney(pay)} × ${ratio * 100}% = ${drillMoney(excl)}`;
+      return drillQ(`A client annuitizes a nonqualified annuity with a cost basis of ${drillMoney(inv)}. Payments are ${drillMoney(pay)} a month for life, and the client's life expectancy is ${yrs} years. How much of each payment is ${askTax ? "taxable" : "excluded from tax"}?`,
+        drillMoney, askTax ? tax : excl, [askTax ? excl : tax, pay, inv / yrs, 0],
+        askTax ? `${x0}\nTaxable part = payment − excluded part\n= ${drillMoney(pay)} − ${drillMoney(excl)}\n= ${drillMoney(tax)}` : x0, { pay, yrs, inv, askTax });
+    },
+  },
+  {
+    id: "human-life-value", name: "Human life value", courses: ["lh"], topic: "Life insurance",
+    make(r) {
+      const I = drillStep(r, 40000, 150000, 5000), M = drillR(I * drillStep(r, 0.2, 0.35, 0.05), -2), Y = drillInt(r, 10, 35), hlv = (I - M) * Y;
+      return drillQ(`A ${65 - Y}-year-old earns ${drillMoney(I)} a year and spends ${drillMoney(M)} a year on personal maintenance. Retirement is at 65. Ignoring taxes, inflation and interest, what is the human life value?`,
+        drillMoney, hlv, [I * Y, M * Y, I - M, (I + M) * Y],
+        `Human life value = (annual income − personal maintenance) × years to retirement\n= (${drillMoney(I)} − ${drillMoney(M)}) × ${Y}\n= ${drillMoney(I - M)} × ${Y}\n= ${drillMoney(hlv)}`, { I, M, Y });
+    },
+  },
+  {
+    id: "coverage-gap", name: "Needs-based coverage gap", courses: ["lh"], topic: "Life insurance",
+    make(r) {
+      const fe = drillStep(r, 10000, 25000, 1000), mort = drillStep(r, 100000, 400000, 5000), edu = drillStep(r, 0, 150000, 10000), inc = drillStep(r, 200000, 800000, 10000);
+      const grp = drillStep(r, 50000, 200000, 10000), sav = drillStep(r, 10000, 150000, 5000);
+      const need = fe + mort + edu + inc, have = grp + sav, gap = need - have;
+      return drillQ(`Needs analysis: final expenses ${drillMoney(fe)}, mortgage payoff ${drillMoney(mort)}, college fund ${drillMoney(edu)}, income fund ${drillMoney(inc)}. Existing resources: group life ${drillMoney(grp)}, savings ${drillMoney(sav)}. How much additional life insurance is needed?`,
+        drillMoney, gap, [need, need + have, need - grp, need - sav],
+        `Coverage gap = total needs − existing resources\nNeeds = ${drillMoney(fe)} + ${drillMoney(mort)} + ${drillMoney(edu)} + ${drillMoney(inc)} = ${drillMoney(need)}\nResources = ${drillMoney(grp)} + ${drillMoney(sav)} = ${drillMoney(have)}\n= ${drillMoney(need)} − ${drillMoney(have)}\n= ${drillMoney(gap)}`, { fe, mort, edu, inc, grp, sav });
+    },
+  },
+  {
+    id: "health-claim", name: "Deductible, coinsurance, out-of-pocket max", courses: ["lh"], topic: "Health insurance",
+    make(r) {
+      const D = drillPick(r, [500, 1000, 1500, 2000, 2500, 3000]), co = drillPick(r, [10, 20, 30]), M = drillStep(r, 4000, 9000, 500);
+      const C = drillStep(r, D + 1000, 60000, 500), raw = D + (co / 100) * (C - D), ins = Math.min(raw, M), carrier = C - ins, askCarrier = r() < 0.4;
+      const p = `A plan has a ${drillMoney(D)} deductible, ${100 - co}/${co} coinsurance, and a ${drillMoney(M)} out-of-pocket maximum (deductible counts toward it). The insured has a ${drillMoney(C)} covered claim, the first of the year. How much does ${askCarrier ? "the insurer" : "the insured"} pay?`;
+      const x = `Insured pays deductible + ${co}% of the rest, capped at the out-of-pocket max\n= ${drillMoney(D)} + ${co}% × (${drillMoney(C)} − ${drillMoney(D)}) = ${drillMoney(raw)}${raw > M ? `\nThat exceeds the ${drillMoney(M)} cap, so the insured pays ${drillMoney(M)}` : ""}\nInsured = ${drillMoney(ins)}`;
+      if (askCarrier) return drillQ(p, drillMoney, carrier, [(1 - co / 100) * (C - D), (1 - co / 100) * C, C - D, C - raw],
+        `${x}\nInsurer = claim − insured share\n= ${drillMoney(C)} − ${drillMoney(ins)}\n= ${drillMoney(carrier)}`, { D, co, M, C, askCarrier });
+      return drillQ(p, drillMoney, ins, [raw > M ? raw : M, (co / 100) * C, D + (co / 100) * C, (co / 100) * (C - D)], x, { D, co, M, C, askCarrier });
+    },
+  },
+  {
+    id: "disability-benefit", name: "Disability income replacement", courses: ["lh"], topic: "Disability insurance",
+    make(r) {
+      const S = drillStep(r, 36000, 180000, 1200), pct = drillPick(r, [50, 60, 66.67, 70]), cap = drillPick(r, [5000, 7500, 10000, 15000]);
+      const f = pct === 66.67 ? 2 / 3 : pct / 100, mo = S / 12, raw = mo * f, ben = Math.min(raw, cap);
+      const pl = pct === 66.67 ? "66 2/3%" : pct + "%";
+      return drillQ(`A group long-term disability plan replaces ${pl} of monthly salary, up to a ${drillMoney(cap)} monthly maximum. An employee earning ${drillMoney(S)} a year becomes disabled. What is the monthly benefit? (Round to the nearest cent.)`,
+        drillMoney, ben, [raw > cap ? raw : cap, S * f, mo * (1 - f), mo],
+        `Monthly salary = ${drillMoney(S)} ÷ 12 = ${drillMoney(mo)}\nBenefit = monthly salary × ${pl}, capped at ${drillMoney(cap)}\n= ${drillMoney(mo)} × ${pl} = ${drillMoney(raw)}${raw > cap ? `\nAbove the cap, so the benefit is ${drillMoney(cap)}` : ""}\n= ${drillMoney(ben)}`, { S, pct, cap });
+    },
+  },
+];
+
+function drillsFor(courseId) { return DRILLS.filter((g) => g.courses.includes(courseId)); }
+
+const drillState = { n: 0 };
+function makeDrill(gen, rnd = Math.random) {
+  const q = gen.make(rnd);
+  const order = q.o.map((t, i) => ({ t, i }));
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  drillState.n++;
+  return { id: "drill." + gen.id + "." + drillState.n, k: "mc", p: q.p, o: order.map((e) => e.t), a: order.findIndex((e) => e.i === q.a), x: q.x, drill: gen.id };
+}
+
+if (typeof module === "object" && module.exports) module.exports = { DRILLS, drillsFor, makeDrill, drillMoney, drillPct };
+
+
+// Bullpen Lab: interactive diagrams for the hardest exam topics.
+// Exports LAB (list of labs, each with render(el)) plus the pure math helpers.
+// All drawing is inline SVG or plain DOM generated here; colors come only from CSS tokens.
+
+const LAB_CSS = `
+.lab { display: grid; gap: 14px; min-width: 0; }
+.lab-what { background: var(--sunk); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
+.lab-what > b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.lab-what p { margin: 2px 0 0; }
+.lab-try { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; }
+.lab-try li { padding: 8px 10px 8px 34px; position: relative; border: 2px dashed var(--line); border-radius: 12px; }
+.lab-try li::before { content: "Try"; position: absolute; left: 6px; top: 9px; font-size: 10px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--c); }
+.lab-h { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.lab-seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.lab-seg button { min-height: 40px; border: 2px solid var(--line); border-bottom-width: 4px; background: var(--surface); color: var(--ink); border-radius: 12px; padding: 6px 12px; font-weight: 700; font-size: 14px; cursor: pointer; line-height: 1.2; }
+.lab-seg button[aria-pressed="true"] { border-color: var(--c); background: var(--c-lt); color: var(--c); }
+.lab-seg.fill button { flex: 1 1 0; }
+.lab-sls { display: grid; gap: 4px; }
+.lab-sl { display: grid; gap: 0; min-width: 0; }
+.lab-sl label { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; font-weight: 700; }
+.lab-sl output { font-family: var(--mono); color: var(--c); white-space: nowrap; }
+.lab-sl input[type="range"] { width: 100%; min-height: 40px; margin: 0; accent-color: var(--c); cursor: pointer; }
+.lab-svg { display: block; width: 100%; height: auto; }
+.lab-svg text { fill: var(--ink); font-family: var(--body); font-size: 12px; }
+.lab-svg .t-mu { fill: var(--muted); }
+.lab-svg .t-good { fill: var(--good); font-weight: 700; }
+.lab-svg .t-bad { fill: var(--bad); font-weight: 700; }
+.lab-svg .t-c { fill: var(--c); font-weight: 700; }
+.lab-svg .t-b { font-weight: 700; }
+.lab-svg .t-sm { font-size: 10.5px; }
+.lab-svg .ln { stroke: var(--line); fill: none; }
+.lab-svg .ln-ink { stroke: var(--ink); fill: none; }
+.lab-svg .ln-mu { stroke: var(--muted); fill: none; }
+.lab-svg .ln-c { stroke: var(--c); fill: none; }
+.lab-svg .ln-good { stroke: var(--good); fill: none; }
+.lab-svg .ln-bad { stroke: var(--bad); fill: none; }
+.lab-svg .f-good { fill: var(--good); }
+.lab-svg .f-bad { fill: var(--bad); }
+.lab-svg .f-c { fill: var(--c); }
+.lab-svg .f-ink { fill: var(--ink); }
+.lab-svg .f-mu { fill: var(--muted); }
+.lab-svg .f-surf { fill: var(--surface); }
+.lab-svg .f-sunk { fill: var(--sunk); }
+.lab-svg .f-gold { fill: var(--gold); }
+.lab-svg .f-goodbg { fill: var(--good-bg); }
+.lab-svg .f-badbg { fill: var(--bad-bg); }
+.lab-svg .f-clt { fill: var(--c-lt); }
+.lab-svg .a-good { fill: var(--good); opacity: .22; }
+.lab-svg .a-bad { fill: var(--bad); opacity: .22; }
+.lab-out { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; }
+.lab-out div { background: var(--sunk); border-radius: 10px; padding: 7px 10px; min-width: 0; }
+.lab-out dt { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 700; }
+.lab-out dd { margin: 0; font-weight: 700; font-size: 15px; font-family: var(--mono); overflow-wrap: anywhere; }
+.lab-out .wide { grid-column: 1 / -1; }
+.lab-good { color: var(--good); } .lab-bad { color: var(--bad); } .lab-c { color: var(--c); }
+.lab-pill { display: inline-block; padding: 3px 10px; border-radius: 99px; font-weight: 800; font-size: 13px; letter-spacing: .04em; }
+.lab-pill.good { background: var(--good-bg); color: var(--good); }
+.lab-pill.bad { background: var(--bad-bg); color: var(--bad); }
+.lab-pill.warn { background: var(--sunk); color: var(--ink); border: 2px solid var(--gold); }
+.lab-pill.c { background: var(--c-lt); color: var(--c); }
+.lab-note { font-size: 14px; margin: 0; }
+.lab-stack { display: flex; height: 34px; border-radius: 10px; overflow: hidden; background: var(--sunk); border: 2px solid var(--line); position: relative; }
+.lab-stack > i { display: block; height: 100%; transition: width .35s ease; min-width: 0; font-style: normal; font-size: 12px; font-weight: 800; line-height: 30px; white-space: nowrap; overflow: hidden; padding: 0 6px; color: var(--surface); }
+.lab-stack .eq { background: var(--good); }
+.lab-stack .dr { background: var(--muted); text-align: right; }
+.lab-stack .mk { position: absolute; top: -2px; bottom: -2px; width: 3px; background: var(--ink); }
+.lab-scale { position: relative; height: 18px; font-size: 11px; color: var(--muted); font-weight: 700; }
+.lab-scale span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.lab-zones { position: relative; height: 22px; border-radius: 8px; overflow: hidden; display: flex; border: 2px solid var(--line); }
+.lab-zones > i { display: block; height: 100%; transition: width .35s ease; }
+.lab-zones .z-call { background: var(--bad-bg); }
+.lab-zones .z-rest { background: var(--gold); opacity: .45; }
+.lab-zones .z-ok { background: var(--good-bg); }
+.lab-zones .dot { position: absolute; top: 1px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--c); border: 3px solid var(--surface); transition: left .35s ease; }
+.lab-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); font-weight: 700; }
+.lab-legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; }
+.lab-seesaw-plank { transition: transform .45s cubic-bezier(.3, 1.4, .5, 1); transform-box: view-box; transform-origin: 170px 74px; }
+.lab-yo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-weight: 700; font-size: 14px; }
+.lab-yo span.k { background: var(--sunk); border-radius: 8px; padding: 4px 8px; font-family: var(--mono); font-size: 13px; }
+.lab-yo span.k.hi { background: var(--c-lt); color: var(--c); }
+.lab-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.lab-list li { display: flex; gap: 8px; align-items: center; justify-content: space-between; background: var(--sunk); border-radius: 10px; padding: 6px 6px 6px 10px; font-size: 14px; min-width: 0; }
+.lab-list li span { min-width: 0; overflow-wrap: anywhere; }
+.lab-x { flex: none; width: 40px; height: 40px; border: 0; border-radius: 10px; background: var(--surface); color: var(--muted); font-size: 20px; font-weight: 700; cursor: pointer; }
+.lab-warn { border: 2px solid var(--bad); background: var(--bad-bg); color: var(--ink); border-radius: 12px; padding: 8px 10px; font-size: 14px; }
+.lab-okmsg { border: 2px solid var(--good); background: var(--good-bg); color: var(--ink); border-radius: 12px; padding: 8px 10px; font-size: 14px; }
+.lab-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.lab-btns .btn { flex: 1 1 120px; padding: 11px 12px; }
+.lab-btns .btn:first-child { flex-grow: 2; }
+.lab-place { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lab-place button { min-height: 44px; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 12px; background: var(--surface); color: var(--ink); font-weight: 700; font-size: 14px; cursor: pointer; }
+.lab-place button.b { border-left: 6px solid var(--good); }
+.lab-place button.s { border-left: 6px solid var(--bad); }
+.lab-detail { border: 2px solid var(--c); border-radius: 14px; padding: 12px 14px; display: grid; gap: 8px; background: var(--surface); }
+.lab-detail h4 { margin: 0; font-family: var(--display); font-size: 19px; color: var(--c); }
+.lab-detail p { margin: 0; font-size: 14px; }
+.lab-detail dl { margin: 0; display: grid; gap: 6px; }
+.lab-detail dt { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 800; }
+.lab-detail dd { margin: 0; font-size: 14px; }
+.lab-tap { cursor: pointer; }
+.lab-tap:focus-visible { outline: 3px solid var(--c); }
+.lab-med { display: grid; gap: 10px; }
+.lab-path { border: 2px solid var(--line); border-radius: 14px; padding: 10px; display: grid; gap: 8px; }
+.lab-path > b { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.lab-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lab-tile { min-height: 64px; text-align: left; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 12px; background: var(--surface); color: var(--ink); padding: 8px 10px; cursor: pointer; display: grid; gap: 2px; align-content: start; font-size: 13px; line-height: 1.25; }
+.lab-tile b { font-family: var(--display); font-size: 17px; }
+.lab-tile[aria-pressed="true"] { border-color: var(--c); background: var(--c-lt); }
+.lab-tile.span { grid-column: 1 / -1; }
+.lab-tile.no { border-style: dashed; color: var(--muted); }
+.lab-tile.no b { text-decoration: line-through; text-decoration-color: var(--bad); text-decoration-thickness: 3px; }
+.lab-or { text-align: center; font-weight: 800; color: var(--muted); font-size: 12px; letter-spacing: .1em; }
+.lab-crumbs { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+.lab-crumbs span { background: var(--sunk); border-radius: 8px; padding: 3px 8px; color: var(--muted); font-weight: 700; }
+.lab-q { font-family: var(--display); font-size: 19px; font-weight: 600; line-height: 1.3; margin: 0; }
+.lab-ans { display: grid; gap: 8px; }
+.lab-ans button { min-height: 48px; text-align: left; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 12px; background: var(--surface); color: var(--ink); padding: 10px 12px; font-size: 15px; cursor: pointer; line-height: 1.3; }
+.lab-ans button small { display: block; color: var(--muted); font-size: 12px; }
+.lab-ans button:hover { background: var(--sunk); }
+.lab-res { border: 2px solid var(--c); border-radius: 14px; padding: 12px 14px; display: grid; gap: 8px; background: var(--c-lt); }
+.lab-res h4 { margin: 0; font-family: var(--display); font-size: 21px; color: var(--c); }
+.lab-res p { margin: 0; font-size: 14px; }
+.lab-res .death { background: var(--surface); border-radius: 10px; padding: 8px 10px; }
+.lab details { border: 2px solid var(--line); border-radius: 12px; padding: 8px 12px; }
+.lab summary { cursor: pointer; font-weight: 700; min-height: 32px; display: flex; align-items: center; }
+.lab table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.lab td, .lab th { text-align: left; vertical-align: top; padding: 6px 4px; border-top: 1px solid var(--line); }
+.lab th { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  .lab *, .lab-seesaw-plank { transition: none !important; animation: none !important; }
+}
+`;
+
+/* ---------- small shared helpers ---------- */
+
+function labMoney(n, dec) {
+  if (n === Infinity) return "Unlimited";
+  const d = dec == null ? 0 : dec;
+  const a = Math.abs(n);
+  const s = a.toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d });
+  return (n < 0 && Number(s.replace(/,/g, "")) !== 0 ? "−$" : "$") + s;
+}
+function labSigned(n, dec) {
+  const t = labMoney(n, dec);
+  return n > 0 && t !== "$0" ? "+" + t : t;
+}
+function labPct(n, dec) { return (n * 100).toFixed(dec == null ? 1 : dec) + "%"; }
+function labShort(n) {
+  const a = Math.abs(n), sign = n < 0 ? "−" : "";
+  if (a >= 1000) { const k = a / 1000; return sign + "$" + (Math.round(k * 10) % 10 === 0 ? k.toFixed(0) : k.toFixed(1)) + "k"; }
+  return sign + "$" + Math.round(a);
+}
+function labNiceStep(range, maxTicks) {
+  const raw = range / maxTicks, p = Math.pow(10, Math.floor(Math.log10(raw)));
+  for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= raw) return m * p;
+  return 10 * p;
+}
+function labReduced() {
+  try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; }
+}
+function labCss() { if (typeof injectCss === "function") injectCss("lab-css", LAB_CSS); }
+
+function labSlider(id, label, min, max, step, value) {
+  return `<div class="lab-sl"><label for="${id}"><span>${esc(label)}</span><output id="${id}-o" for="${id}"></output></label>` +
+    `<input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${value}"></div>`;
+}
+function labSeg(id, aria, items, current, cls) {
+  return `<div class="lab-seg ${cls || ""}" role="group" aria-label="${esc(aria)}" id="${id}">` +
+    items.map(([v, t]) => `<button type="button" data-v="${esc(v)}" aria-pressed="${v === current}">${esc(t)}</button>`).join("") + `</div>`;
+}
+function labSegSet(group, v) { group.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === v))); }
+function labIntro(what, tries) {
+  return `<div class="lab-what"><b>What this shows</b><p>${what}</p></div>`;
+}
+function labTries(tries) {
+  return `<p class="lab-h">Try this</p><ul class="lab-try">${tries.map((t) => `<li>${t}</li>`).join("")}</ul>`;
+}
+function labOut(items) {
+  return `<dl class="lab-out">${items.map(([k, v, cls]) => `<div class="${cls || ""}"><dt>${esc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+}
+
+/* ---------- 1. options math ---------- */
+
+// Legs per strategy. t: c = call, p = put, s = stock. q: +1 long / -1 short.
+// For options K = strike and x = premium per share; for stock K = cost per share.
+const LAB_OPT = {
+  "long-call": { name: "Long call", def: { K: 50, prem: 5 },
+    sl: [["K", "Strike"], ["prem", "Premium paid"]],
+    legs: (p) => [{ t: "c", q: 1, K: p.K, x: p.prem }],
+    outlook: "Bullish. You pay a premium for the right to BUY 100 shares at the strike." },
+  "long-put": { name: "Long put", def: { K: 50, prem: 5 },
+    sl: [["K", "Strike"], ["prem", "Premium paid"]],
+    legs: (p) => [{ t: "p", q: 1, K: p.K, x: p.prem }],
+    outlook: "Bearish. You pay a premium for the right to SELL 100 shares at the strike." },
+  "short-call": { name: "Short call", def: { K: 50, prem: 5 },
+    sl: [["K", "Strike"], ["prem", "Premium received"]],
+    legs: (p) => [{ t: "c", q: -1, K: p.K, x: p.prem }],
+    outlook: "Bearish to neutral. You collect the premium but must sell at the strike if assigned. Naked, the risk has no ceiling." },
+  "short-put": { name: "Short put", def: { K: 50, prem: 5 },
+    sl: [["K", "Strike"], ["prem", "Premium received"]],
+    legs: (p) => [{ t: "p", q: -1, K: p.K, x: p.prem }],
+    outlook: "Bullish to neutral. You collect the premium but must buy at the strike if assigned." },
+  "covered-call": { name: "Covered call", def: { cost: 48, K: 55, prem: 3 },
+    sl: [["cost", "Stock cost"], ["K", "Call strike (sold)"], ["prem", "Premium received"]],
+    legs: (p) => [{ t: "s", q: 1, K: p.cost, x: 0 }, { t: "c", q: -1, K: p.K, x: p.prem }],
+    outlook: "Own 100 shares and sell a call: extra income and a small cushion, but the upside is capped at the strike." },
+  "protective-put": { name: "Protective put", def: { cost: 50, K: 45, prem: 2 },
+    sl: [["cost", "Stock cost"], ["K", "Put strike (bought)"], ["prem", "Premium paid"]],
+    legs: (p) => [{ t: "s", q: 1, K: p.cost, x: 0 }, { t: "p", q: 1, K: p.K, x: p.prem }],
+    outlook: "Own 100 shares and buy a put: insurance. Losses stop at the strike; upside stays open." },
+  "bull-call-spread": { name: "Bull call spread", def: { K1: 45, p1: 7, K2: 55, p2: 3 },
+    sl: [["K1", "Lower strike (buy call)"], ["p1", "Premium paid, lower call"], ["K2", "Higher strike (sell call)"], ["p2", "Premium received, higher call"]],
+    legs: (p) => [{ t: "c", q: 1, K: p.K1, x: p.p1 }, { t: "c", q: -1, K: p.K2, x: p.p2 }],
+    outlook: "Mildly bullish debit spread: buy the lower-strike call, sell the higher one. Both gain and loss are capped." },
+  "bear-put-spread": { name: "Bear put spread", def: { K1: 45, p1: 3, K2: 55, p2: 7 },
+    sl: [["K2", "Higher strike (buy put)"], ["p2", "Premium paid, higher put"], ["K1", "Lower strike (sell put)"], ["p1", "Premium received, lower put"]],
+    legs: (p) => [{ t: "p", q: 1, K: p.K2, x: p.p2 }, { t: "p", q: -1, K: p.K1, x: p.p1 }],
+    outlook: "Mildly bearish debit spread: buy the higher-strike put, sell the lower one. Both gain and loss are capped." },
+  "long-straddle": { name: "Long straddle", def: { K: 50, pc: 5, pp: 4 },
+    sl: [["K", "Strike (both options)"], ["pc", "Call premium paid"], ["pp", "Put premium paid"]],
+    legs: (p) => [{ t: "c", q: 1, K: p.K, x: p.pc }, { t: "p", q: 1, K: p.K, x: p.pp }],
+    outlook: "Expecting a BIG move but unsure which way: buy a call and a put at the same strike." },
+};
+const LAB_OPT_RANGE = {
+  K: [20, 80, 1], K1: [20, 79, 1], K2: [21, 80, 1], cost: [20, 80, 1],
+  prem: [0.5, 15, 0.5], p1: [0.5, 15, 0.5], p2: [0.5, 15, 0.5], pc: [0.5, 15, 0.5], pp: [0.5, 15, 0.5],
+};
+
+function labLegValue(leg, P) {
+  if (leg.t === "s") return leg.q * (P - leg.K);
+  const intrinsic = leg.t === "c" ? Math.max(P - leg.K, 0) : Math.max(leg.K - P, 0);
+  return leg.q * (intrinsic - leg.x);
+}
+function labOptLegs(strategy, params) {
+  const s = LAB_OPT[strategy];
+  if (!s) throw new Error("unknown strategy " + strategy);
+  return s.legs(Object.assign({}, s.def, params || {}));
+}
+// Profit or loss at expiration for one contract (100 shares), in dollars.
+function labOptionsPayoff(strategy, params, price) {
+  const v = labOptLegs(strategy, params).reduce((a, l) => a + labLegValue(l, price), 0) * 100;
+  return Math.round(v * 1e6) / 1e6;
+}
+// Max gain / max loss (positive dollars, Infinity when unlimited) and breakeven prices.
+// The payoff is piecewise linear with kinks at the strikes, so checking 0, each kink and
+// the slope beyond the last kink is exact.
+function labOptionsStats(strategy, params) {
+  const legs = labOptLegs(strategy, params);
+  const pl = (P) => labOptionsPayoff(strategy, params, P);
+  const xs = [0, ...legs.filter((l) => l.t !== "s").map((l) => l.K)].sort((a, b) => a - b).filter((x, i, a) => i === 0 || x !== a[i - 1]);
+  const vs = xs.map(pl);
+  const slope = legs.reduce((a, l) => a + (l.t === "p" ? 0 : l.q), 0) * 100; // dollars per $1 above the top strike
+  const top = Math.max(...vs), bot = Math.min(...vs);
+  const maxGain = slope > 0 ? Infinity : Math.max(top, 0);
+  const maxLoss = slope < 0 ? Infinity : Math.max(-bot, 0);
+  const be = [];
+  const add = (x) => { x = Math.round(x * 1e6) / 1e6; if (!be.some((b) => Math.abs(b - x) < 1e-6)) be.push(x); };
+  for (let i = 0; i < xs.length; i++) {
+    if (vs[i] === 0 && !(i === 0 && xs[0] === 0)) add(xs[i]);
+    if (i < xs.length - 1 && vs[i] * vs[i + 1] < 0) add(xs[i] + (0 - vs[i]) * (xs[i + 1] - xs[i]) / (vs[i + 1] - vs[i]));
+  }
+  const last = vs[vs.length - 1], xl = xs[xs.length - 1];
+  if (slope !== 0 && last !== 0 && Math.sign(-last) === Math.sign(slope)) add(xl - last / slope);
+  const premium = legs.reduce((a, l) => a + (l.t === "s" ? 0 : l.q * l.x), 0) * 100; // + = paid (debit)
+  return { maxGain, maxLoss, breakevens: be.sort((a, b) => a - b), netPremium: premium };
+}
+
+/* ---------- 2. margin math ---------- */
+
+// Long account. Initial deposit = Reg T 50%, but at least $2,000 (FINRA minimum),
+// and never more than the full purchase price.
+function labMarginState(purchase, lmv) {
+  const deposit = Math.min(purchase, Math.max(purchase * 0.5, 2000));
+  const dr = purchase - deposit;
+  const eq = lmv - dr;
+  const regT = 0.5 * lmv, maint = 0.25 * lmv;
+  const excess = eq - regT;
+  const status = eq < maint ? "call" : eq < regT ? "restricted" : "excess";
+  return {
+    deposit, dr, lmv, eq, eqPct: lmv > 0 ? eq / lmv : 0, regT, maint, excess: Math.max(0, excess),
+    status, callAmount: Math.max(0, maint - eq),
+    callBelow: dr / 0.75, restrictedBelow: dr / 0.5,
+  };
+}
+// Short account. Deposit = Reg T 50% of the sale, at least $2,000. CR = proceeds + deposit.
+// Maintenance on stock = 30% of SMV, so a call hits when SMV rises above CR / 1.30.
+function labShortMarginState(sale, smv) {
+  const deposit = Math.max(sale * 0.5, 2000);
+  const cr = sale + deposit;
+  const eq = cr - smv;
+  const regT = 0.5 * smv, maint = 0.3 * smv;
+  const excess = eq - regT;
+  const status = eq < maint ? "call" : eq < regT ? "restricted" : "excess";
+  return {
+    deposit, cr, smv, eq, eqPct: smv > 0 ? eq / smv : 0, regT, maint, excess: Math.max(0, excess),
+    status, callAmount: Math.max(0, maint - eq),
+    callAbove: cr / 1.3, restrictedAbove: cr / 1.5,
+  };
+}
+
+/* ---------- 3. bond math ---------- */
+
+// Price of a bond paying semiannual coupons: PV of the coupons plus PV of par.
+function labBondPrice(couponPct, marketPct, years, par) {
+  const F = par || 1000, n = Math.round(years * 2), c = F * couponPct / 100 / 2, r = marketPct / 100 / 2;
+  if (r === 0) return c * n + F;
+  const d = Math.pow(1 + r, -n);
+  return c * (1 - d) / r + F * d;
+}
+function labBondStats(couponPct, marketPct, years, par) {
+  const F = par || 1000;
+  const price = labBondPrice(couponPct, marketPct, years, F);
+  const cy = (F * couponPct / 100) / price;
+  const kind = Math.abs(couponPct - marketPct) < 1e-9 ? "par" : couponPct > marketPct ? "premium" : "discount";
+  return { price, nominal: couponPct / 100, cy, ytm: marketPct / 100, kind };
+}
+
+/* ---------- 4. order math ---------- */
+
+const LAB_ORD = {
+  "buy-limit": { name: "Buy limit", short: "BL", side: "below", buy: true, stop: false },
+  "sell-limit": { name: "Sell limit", short: "SL", side: "above", buy: false, stop: false },
+  "buy-stop": { name: "Buy stop", short: "BS", side: "above", buy: true, stop: true },
+  "sell-stop": { name: "Sell stop", short: "SS", side: "below", buy: false, stop: true },
+};
+// Is this order on the correct side of the market? (BLiSS: Buy Limits and Sell Stops below.)
+function labOrderCheck(type, price, market) {
+  const o = LAB_ORD[type];
+  const ok = o.side === "below" ? price < market : price > market;
+  return { ok, side: o.side, immediate: !ok };
+}
+// Walk a price path. path[0] is the price when the order is entered.
+// Limits fill when the market trades at the limit or better. Stops trigger when the market
+// trades at or through the stop and then fill as market orders at that trade price.
+function labSimOrders(orders, path) {
+  return orders.map((o) => {
+    const d = LAB_ORD[o.type];
+    const hit = (p) => (d.side === "below" ? p <= o.price : p >= o.price);
+    for (let t = 0; t < path.length; t++) {
+      if (hit(path[t])) return { filled: true, step: t, fill: path[t], immediate: t === 0, stop: d.stop };
+    }
+    return { filled: false, step: -1, fill: null, immediate: false, stop: d.stop };
+  });
+}
+
+/* ---------- render: options ---------- */
+
+function labRenderOptions(el) {
+  labCss();
+  const P = "lab-options-";
+  let strat = "long-call";
+  let params = Object.assign({}, LAB_OPT[strat].def);
+  let mark = 60;
+  el.innerHTML = `<div class="lab">
+    ${labIntro("Profit or loss at expiration for one contract (100 shares) as the stock price changes. Green is profit, red is loss. Dots on the zero line are breakevens.")}
+    <p class="lab-h">Strategy</p>
+    ${labSeg(P + "strat", "Strategy", Object.keys(LAB_OPT).map((k) => [k, LAB_OPT[k].name]), strat)}
+    <p class="lab-note" id="${P}outlook"></p>
+    <div class="lab-sls" id="${P}sls"></div>
+    <svg class="lab-svg" id="${P}chart" viewBox="0 0 340 256" role="img" aria-label="Profit and loss chart at expiration"></svg>
+    ${labSlider(P + "mark", "Stock price at expiration", 0, 100, 0.5, mark)}
+    <div id="${P}out"></div>
+    ${labTries([
+      "Long call, then drag the premium: the breakeven is always <b>strike + premium</b>. For puts (long or short) it is <b>strike − premium</b>.",
+      "Switch to <b>Short call</b>: max loss reads Unlimited, the riskiest position on the exam. Then try <b>Covered call</b>: owning the stock caps that risk, and max gain becomes strike − cost + premium.",
+      "Open <b>Long straddle</b>: two breakevens (strike ± both premiums). Park the marker at the strike to see the worst case, losing both premiums.",
+    ])}
+  </div>`;
+  const q = (s) => el.querySelector("#" + P + s);
+  const fmtFor = (k) => (k.startsWith("p") && k !== "pp" && k !== "pc" ? (v) => "$" + v.toFixed(2) : k === "pc" || k === "pp" ? (v) => "$" + v.toFixed(2) : (v) => "$" + v);
+
+  function buildSliders() {
+    const s = LAB_OPT[strat];
+    q("outlook").textContent = s.outlook;
+    q("sls").innerHTML = s.sl.map(([k, label]) => {
+      const [mn, mx, st] = LAB_OPT_RANGE[k];
+      return labSlider(P + "p-" + k, label, mn, mx, st, params[k]);
+    }).join("");
+    s.sl.forEach(([k]) => {
+      const inp = q("p-" + k);
+      inp.addEventListener("input", () => {
+        params[k] = Number(inp.value);
+        // keep spread strikes in order: lower strike below the higher one
+        if (k === "K1" && params.K1 >= params.K2) { params.K2 = params.K1 + 1; q("p-K2").value = params.K2; }
+        if (k === "K2" && params.K2 <= params.K1) { params.K1 = params.K2 - 1; q("p-K1").value = params.K1; }
+        update();
+      });
+    });
+  }
+
+  function update() {
+    const s = LAB_OPT[strat];
+    s.sl.forEach(([k]) => { q("p-" + k + "-o").textContent = (fmtFor(k))(params[k]); });
+    q("mark-o").textContent = "$" + mark.toFixed(2);
+    const st = labOptionsStats(strat, params);
+    const legs = labOptLegs(strat, params);
+    // chart geometry
+    const W = 340, L = 46, R = 10, T = 34, B = 40, H = 256;
+    const xs = [0, 100, ...legs.filter((l) => l.t !== "s").map((l) => l.K)].sort((a, b) => a - b);
+    const vs = xs.map((x) => labOptionsPayoff(strat, params, x));
+    let ymin = Math.min(0, ...vs), ymax = Math.max(0, ...vs);
+    if (ymax - ymin < 200) { ymax += 100; ymin -= 100; }
+    const pad = (ymax - ymin) * 0.1; ymax += pad; ymin -= pad;
+    const sx = (x) => L + (x / 100) * (W - L - R);
+    const sy = (v) => T + (ymax - v) / (ymax - ymin) * (H - T - B);
+    const y0 = sy(0);
+    const pts = xs.map((x, i) => `${sx(x).toFixed(1)},${sy(vs[i]).toFixed(1)}`).join(" ");
+    const area = `${sx(0).toFixed(1)},${y0.toFixed(1)} ${pts} ${sx(100).toFixed(1)},${y0.toFixed(1)}`;
+    let g = `<defs><clipPath id="${P}up"><rect x="${L}" y="0" width="${W - L - R}" height="${y0.toFixed(1)}"/></clipPath>` +
+      `<clipPath id="${P}dn"><rect x="${L}" y="${y0.toFixed(1)}" width="${W - L - R}" height="${(H - y0).toFixed(1)}"/></clipPath>` +
+      `<clipPath id="${P}plot"><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}"/></clipPath></defs>`;
+    // grid + y ticks
+    const step = labNiceStep(ymax - ymin, 4);
+    for (let v = Math.ceil(ymin / step) * step; v <= ymax; v += step) {
+      const y = sy(v);
+      g += `<line class="ln" x1="${L}" x2="${W - R}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke-width="1"/>` +
+        `<text class="t-mu t-sm" x="${L - 5}" y="${(y + 4).toFixed(1)}" text-anchor="end">${v === 0 ? "$0" : labShort(v)}</text>`;
+    }
+    for (let x = 0; x <= 100; x += 20) {
+      g += `<text class="t-mu t-sm" x="${sx(x).toFixed(1)}" y="${H - B + 15}" text-anchor="${x === 100 ? "end" : x === 0 ? "start" : "middle"}">$${x}</text>`;
+    }
+    g += `<text class="t-mu t-sm" x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">Stock price at expiration</text>`;
+    // strikes
+    const ks = [...new Set(legs.filter((l) => l.t !== "s").map((l) => l.K))];
+    ks.forEach((k) => {
+      g += `<line class="ln-mu" x1="${sx(k).toFixed(1)}" x2="${sx(k).toFixed(1)}" y1="${T}" y2="${H - B}" stroke-width="1" stroke-dasharray="2 3"/>` +
+        `<text class="t-mu t-sm" x="${sx(k).toFixed(1)}" y="${T - 3}" text-anchor="middle">K ${k}</text>`;
+    });
+    // shaded regions + curve
+    g += `<g clip-path="url(#${P}plot)"><polygon class="a-good" points="${area}" clip-path="url(#${P}up)"/>` +
+      `<polygon class="a-bad" points="${area}" clip-path="url(#${P}dn)"/></g>`;
+    g += `<line class="ln-ink" x1="${L}" x2="${W - R}" y1="${y0.toFixed(1)}" y2="${y0.toFixed(1)}" stroke-width="1.5"/>`;
+    g += `<g clip-path="url(#${P}plot)"><polyline class="ln-good" points="${pts}" stroke-width="3" stroke-linejoin="round" clip-path="url(#${P}up)"/>` +
+      `<polyline class="ln-bad" points="${pts}" stroke-width="3" stroke-linejoin="round" clip-path="url(#${P}dn)"/></g>`;
+    // breakevens
+    st.breakevens.forEach((b, i) => {
+      if (b < 0 || b > 100) return;
+      const x = sx(b), above = i % 2 === 1;
+      const anchor = x < L + 30 ? "start" : x > W - R - 30 ? "end" : "middle";
+      g += `<circle class="f-ink" cx="${x.toFixed(1)}" cy="${y0.toFixed(1)}" r="5"/>` +
+        `<circle class="f-surf" cx="${x.toFixed(1)}" cy="${y0.toFixed(1)}" r="2.2"/>` +
+        `<text class="t-b t-sm" x="${x.toFixed(1)}" y="${(above ? y0 - 9 : y0 + 17).toFixed(1)}" text-anchor="${anchor}" paint-order="stroke" style="stroke: var(--surface); stroke-width: 4px">BE $${b.toFixed(2)}</text>`;
+    });
+    // marker
+    const mv = labOptionsPayoff(strat, params, mark), mx = sx(mark), my = sy(mv);
+    g += `<line class="ln-c" x1="${mx.toFixed(1)}" x2="${mx.toFixed(1)}" y1="${T}" y2="${H - B}" stroke-width="2" stroke-dasharray="5 3"/>` +
+      `<circle class="f-c" cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="6"/>`;
+    const lx = Math.min(Math.max(mx, L + 30), W - R - 30);
+    const ly = T - 18;
+    g += `<text class="${mv >= 0 ? "t-good" : "t-bad"}" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" paint-order="stroke" style="stroke: var(--surface); stroke-width: 4px">${labSigned(mv)}</text>`;
+    q("chart").innerHTML = g;
+
+    const bes = st.breakevens.length ? st.breakevens.map((b) => "$" + b.toFixed(2)).join(" and ") : "None";
+    const np = st.netPremium;
+    q("out").innerHTML = labOut([
+      ["Max gain", `<span class="lab-good">${st.maxGain === Infinity ? "Unlimited" : labMoney(st.maxGain)}</span>`],
+      ["Max loss", `<span class="lab-bad">${st.maxLoss === Infinity ? "Unlimited" : st.maxLoss === 0 ? "None" : labMoney(st.maxLoss)}</span>`],
+      ["Breakeven" + (st.breakevens.length > 1 ? "s" : ""), bes],
+      [`P/L at $${mark.toFixed(2)}`, `<span class="${mv >= 0 ? "lab-good" : "lab-bad"}">${labSigned(mv)}</span>`],
+      ["Premium", np > 0 ? `You pay ${labMoney(np)} (debit)` : np < 0 ? `You collect ${labMoney(-np)} (credit)` : "$0", "wide"],
+    ]);
+  }
+
+  q("strat").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    strat = b.dataset.v; params = Object.assign({}, LAB_OPT[strat].def);
+    labSegSet(q("strat"), strat); buildSliders(); update();
+  });
+  q("mark").addEventListener("input", () => { mark = Number(q("mark").value); update(); });
+  buildSliders(); update();
+}
+
+/* ---------- render: margin ---------- */
+
+function labRenderMargin(el) {
+  labCss();
+  const P = "lab-margin-";
+  let mode = "long", amount = 20000, pct = 100, sma = 0;
+  el.innerHTML = `<div class="lab">
+    ${labIntro("A margin account lets you borrow part of a purchase from the broker. Your <b>equity</b> is what you would keep if you sold everything and repaid the loan. Slide the market value and watch equity move while the loan stays fixed.")}
+    ${labSeg(P + "mode", "Account type", [["long", "Long account"], ["short", "Short account"]], mode, "fill")}
+    <div class="lab-sls">
+      ${labSlider(P + "amt", "Purchase amount", 2000, 50000, 500, amount)}
+      ${labSlider(P + "mv", "Current market value", 30, 200, 1, pct)}
+    </div>
+    <div id="${P}status"></div>
+    <div>
+      <div class="lab-stack" id="${P}stack" aria-hidden="true"><i class="eq"></i><i class="dr"></i><span class="mk" id="${P}mk1"></span><span class="mk" id="${P}mk2"></span></div>
+      <div class="lab-scale" id="${P}scale"></div>
+      <div class="lab-legend" id="${P}legend"></div>
+    </div>
+    <div>
+      <p class="lab-h" id="${P}zt"></p>
+      <div class="lab-zones" id="${P}zones" aria-hidden="true"><i class="z-call"></i><i class="z-rest"></i><i class="z-ok"></i><span class="dot"></span></div>
+      <div class="lab-scale" id="${P}zscale"></div>
+      <div class="lab-legend"><span><i style="background:var(--bad-bg);border:1px solid var(--bad)"></i>Call</span><span><i style="background:var(--gold);opacity:.6"></i>Restricted</span><span><i style="background:var(--good-bg);border:1px solid var(--good)"></i>Excess equity</span><span>Dot = now</span></div>
+    </div>
+    <div id="${P}out"></div>
+    <p class="small" id="${P}foot"></p>
+    ${labTries([
+      "Long: push market value up 20%. Excess equity appears and is credited to <b>SMA</b>. Now slide back down: SMA stays put, because SMA never drops when prices fall.",
+      "Slide down until the pill reads <b>Restricted</b> (equity below 50%). That is not a call. Keep going to the red zone: the <b>maintenance call</b> point is debit ÷ 0.75.",
+      "Switch to <b>Short account</b>: here the account loses when the price RISES. The call point is credit ÷ 1.30, because short maintenance is 30%.",
+    ])}
+  </div>`;
+  const q = (s) => el.querySelector("#" + P + s);
+
+  function update() {
+    const short = mode === "short";
+    const mv = Math.round(amount * pct / 100);
+    q("amt-o").textContent = labMoney(amount);
+    q("mv-o").textContent = labMoney(mv) + " (" + pct + "%)";
+    el.querySelector(`label[for="${P}amt"] span`).textContent = short ? "Short sale amount" : "Purchase amount";
+    el.querySelector(`label[for="${P}mv"] span`).textContent = short ? "Current short market value (SMV)" : "Current market value (LMV)";
+    const s = short ? labShortMarginState(amount, mv) : labMarginState(amount, mv);
+    sma = Math.max(sma, s.excess);
+    // status pill
+    const pill = s.status === "call"
+      ? `<span class="lab-pill bad">Maintenance call: deposit ${labMoney(s.callAmount)}</span>`
+      : s.status === "restricted" ? `<span class="lab-pill warn">Restricted (equity below 50%)</span>`
+        : `<span class="lab-pill good">Healthy: excess equity ${labMoney(s.excess)}</span>`;
+    q("status").innerHTML = pill;
+    // stacked bar, normalized to LMV (long) or CR (short)
+    const total = short ? s.cr : s.lmv;
+    const eqW = Math.max(0, Math.min(1, s.eq / total));
+    const [eqEl, drEl] = q("stack").querySelectorAll("i");
+    eqEl.style.width = (eqW * 100).toFixed(2) + "%";
+    drEl.style.width = ((1 - eqW) * 100).toFixed(2) + "%";
+    eqEl.textContent = eqW > 0.18 ? "EQ " + labShort(s.eq) : "";
+    drEl.textContent = 1 - eqW > 0.18 ? (short ? "SMV " : "DR ") + labShort(short ? s.smv : s.dr) : "";
+    // markers: equity share of the bar at the maintenance and Reg T lines
+    const m1 = short ? 0.3 / 1.3 : 0.25, m2 = short ? 0.5 / 1.5 : 0.5;
+    q("mk1").style.left = (m1 * 100).toFixed(2) + "%";
+    q("mk2").style.left = (m2 * 100).toFixed(2) + "%";
+    q("scale").innerHTML = `<span style="left:${(m1 * 100).toFixed(2)}%">${short ? "30% maint" : "25% maint"}</span><span style="left:${(m2 * 100).toFixed(2)}%">50% Reg T</span>`;
+    q("legend").innerHTML = short
+      ? `<span><i style="background:var(--good)"></i>Equity</span><span><i style="background:var(--muted)"></i>SMV (stock you owe)</span><span>Bar = credit balance ${labShort(s.cr)}</span>`
+      : `<span><i style="background:var(--good)"></i>Equity (yours)</span><span><i style="background:var(--muted)"></i>Debit (loan)</span><span>Bar = market value</span>`;
+    // zone strip on a price scale from 0 to 2x the amount
+    const max = amount * 2;
+    const z = q("zones").querySelectorAll("i");
+    const dot = q("zones").querySelector(".dot");
+    const clamp = (v) => Math.max(0, Math.min(1, v / max)) * 100;
+    if (!short) {
+      q("zt").textContent = "Where the market value sits";
+      const a = clamp(s.callBelow), b = clamp(s.restrictedBelow);
+      z[0].className = "z-call"; z[0].style.width = a + "%";
+      z[1].className = "z-rest"; z[1].style.width = (b - a) + "%";
+      z[2].className = "z-ok"; z[2].style.width = (100 - b) + "%";
+      q("zscale").innerHTML = `<span style="left:${Math.max(6, a).toFixed(1)}%">call ${labShort(s.callBelow)}</span><span style="left:${Math.min(94, Math.max(b, a + 26)).toFixed(1)}%">50% at ${labShort(s.restrictedBelow)}</span>`;
+    } else {
+      q("zt").textContent = "Where the short market value sits";
+      const a = clamp(s.restrictedAbove), b = clamp(s.callAbove);
+      z[0].className = "z-ok"; z[0].style.width = a + "%";
+      z[1].className = "z-rest"; z[1].style.width = (b - a) + "%";
+      z[2].className = "z-call"; z[2].style.width = (100 - b) + "%";
+      q("zscale").innerHTML = `<span style="left:${Math.max(6, Math.min(a, b - 26)).toFixed(1)}%">50% at ${labShort(s.restrictedAbove)}</span><span style="left:${Math.min(94, b).toFixed(1)}%">call ${labShort(s.callAbove)}</span>`;
+    }
+    dot.style.left = clamp(mv) + "%";
+    // readouts
+    const rows = short ? [
+      ["Deposit (Reg T)", labMoney(s.deposit)],
+      ["Credit (CR)", labMoney(s.cr)],
+      ["SMV now", labMoney(s.smv)],
+      ["Equity = CR − SMV", `<span class="${s.eq >= 0 ? "lab-good" : "lab-bad"}">${labMoney(s.eq)}</span>`],
+      ["Equity %", labPct(s.eqPct)],
+      ["Reg T (50% SMV)", labMoney(s.regT)],
+      ["Excess equity", labMoney(s.excess)],
+      ["SMA (high-water)", labMoney(sma)],
+      ["Call if SMV rises above", `${labMoney(s.callAbove)} <span class="small">(CR ÷ 1.30)</span>`, "wide"],
+    ] : [
+      ["Deposit", labMoney(s.deposit)],
+      ["Debit (DR, loan)", labMoney(s.dr)],
+      ["LMV now", labMoney(s.lmv)],
+      ["Equity = LMV − DR", `<span class="${s.eq >= 0 ? "lab-good" : "lab-bad"}">${labMoney(s.eq)}</span>`],
+      ["Equity %", labPct(s.eqPct)],
+      ["Reg T (50% LMV)", labMoney(s.regT)],
+      ["Excess equity", labMoney(s.excess)],
+      ["SMA (high-water)", labMoney(sma)],
+      ["Buying power (2 × SMA)", labMoney(2 * sma)],
+      ["Maintenance (25%)", labMoney(s.maint)],
+      ["Call if LMV falls below", `${labMoney(s.callBelow)} <span class="small">(DR ÷ 0.75)</span>`, "wide"],
+    ];
+    q("out").innerHTML = labOut(rows);
+    const minNote = s.deposit !== amount * 0.5
+      ? ` Small trade: the $2,000 FINRA minimum applies${!short && amount <= 2000 ? " (pay in full when the purchase is $2,000 or less)" : ""}.` : "";
+    q("foot").textContent = (short
+      ? "Short sale: deposit 50% of the sale, so CR = 150% of proceeds. FINRA maintenance is 30% of SMV for stock at $5 or more; firms may require more."
+      : "Long purchase: deposit the 50% Reg T requirement and borrow the rest. FINRA maintenance is 25% of LMV; firms may set a higher house minimum. Restricted accounts can still trade, but a sale releases only 50% of proceeds.") + minNote;
+  }
+
+  q("mode").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    mode = b.dataset.v; sma = 0; pct = 100; q("mv").value = 100; labSegSet(q("mode"), mode); update();
+  });
+  q("amt").addEventListener("input", () => { amount = Number(q("amt").value); sma = 0; update(); });
+  q("mv").addEventListener("input", () => { pct = Number(q("mv").value); update(); });
+  update();
+}
+
+/* ---------- render: bond seesaw ---------- */
+
+function labRenderBond(el) {
+  labCss();
+  const P = "lab-bond-";
+  let cpn = 6, mkt = 5, yrs = 10;
+  el.innerHTML = `<div class="lab">
+    ${labIntro("A bond's coupon is fixed when it is issued. When market rates move, the price adjusts so a new buyer earns the market rate. Price and yield sit on opposite ends of a seesaw.")}
+    <div class="lab-sls">
+      ${labSlider(P + "cpn", "Coupon rate (fixed)", 1, 10, 0.25, cpn)}
+      ${labSlider(P + "mkt", "Market rate (= YTM)", 1, 10, 0.25, mkt)}
+      ${labSlider(P + "yrs", "Years to maturity", 1, 30, 1, yrs)}
+    </div>
+    <svg class="lab-svg" id="${P}saw" viewBox="0 0 340 128" role="img" aria-label="Seesaw of price versus yield"></svg>
+    <div id="${P}out"></div>
+    <div><p class="lab-h">Yield order</p><div class="lab-yo" id="${P}yo"></div></div>
+    <div><p class="lab-h">Price vs market rate</p>
+    <svg class="lab-svg" id="${P}spark" viewBox="0 0 340 150" role="img" aria-label="Price versus market rate"></svg></div>
+    <p class="small">Par $1,000, coupons paid every six months, priced on a coupon date.</p>
+    ${labTries([
+      "Set the market rate above the coupon: the bond sells at a <b>discount</b> and the order flips to nominal &lt; CY &lt; YTM. Below the coupon it is a <b>premium</b>: nominal &gt; CY &gt; YTM.",
+      "Keep rates the same and move maturity from 2 to 30 years. The longer bond's price swings far more for the same rate change: longer maturity = more interest-rate risk.",
+      "Make coupon and market rate equal: price is exactly $1,000 (par) and all three yields match.",
+    ])}
+  </div>`;
+  const q = (s) => el.querySelector("#" + P + s);
+  // static seesaw parts; the plank group rotates
+  q("saw").innerHTML = `
+    <polygon class="f-mu" points="170,74 150,116 190,116"/>
+    <rect class="f-sunk" x="40" y="116" width="260" height="6" rx="3"/>
+    <g class="lab-seesaw-plank" id="${P}plank">
+      <rect class="f-ink" x="22" y="68" width="296" height="10" rx="5"/>
+      <rect class="f-c" x="14" y="30" width="96" height="38" rx="9"/>
+      <text x="62" y="45" text-anchor="middle" style="fill: var(--surface)" class="t-sm t-b">PRICE</text>
+      <text x="62" y="61" text-anchor="middle" style="fill: var(--surface)" class="t-b" id="${P}pv"></text>
+      <rect class="f-gold" x="230" y="30" width="96" height="38" rx="9"/>
+      <text x="278" y="45" text-anchor="middle" style="fill: var(--ink)" class="t-sm t-b">YIELD</text>
+      <text x="278" y="61" text-anchor="middle" style="fill: var(--ink)" class="t-b" id="${P}yv"></text>
+    </g>
+    <text class="t-mu t-sm" x="170" y="14" text-anchor="middle" id="${P}cap"></text>`;
+
+  function update() {
+    q("cpn-o").textContent = cpn.toFixed(2) + "%";
+    q("mkt-o").textContent = mkt.toFixed(2) + "%";
+    q("yrs-o").textContent = yrs + (yrs === 1 ? " year" : " years");
+    const s = labBondStats(cpn, mkt, yrs);
+    const ang = Math.max(-16, Math.min(16, -(mkt - cpn) * 4)); // yield up => yield end rises, price end drops
+    q("plank").style.transform = `rotate(${ang}deg)`;
+    q("pv").textContent = labMoney(s.price, 0);
+    q("yv").textContent = mkt.toFixed(2) + "%";
+    q("cap").textContent = s.kind === "par" ? "Balanced: coupon = market rate" : mkt > cpn ? "Market rate above coupon: price drops" : "Market rate below coupon: price rises";
+    const up = labBondPrice(cpn, Math.min(mkt + 1, 30), yrs), chg = up - s.price;
+    const kindPill = s.kind === "premium" ? `<span class="lab-pill good">Premium</span>` : s.kind === "discount" ? `<span class="lab-pill bad">Discount</span>` : `<span class="lab-pill c">Par</span>`;
+    q("out").innerHTML = labOut([
+      ["Price", labMoney(s.price, 2)],
+      ["Trades at", kindPill],
+      ["Annual coupon", labMoney(cpn * 10, 2)],
+      ["Current yield", labPct(s.cy, 2)],
+      ["YTM", labPct(s.ytm, 2)],
+      ["If rates rise 1%", `<span class="lab-bad">${labMoney(chg, 2)}</span> <span class="small">(${(chg / s.price * 100).toFixed(1)}%)</span>`],
+    ]);
+    // yield ordering
+    const items = [["Nominal", s.nominal], ["CY", s.cy], ["YTM", s.ytm]];
+    const sep = s.kind === "par" ? "=" : s.kind === "premium" ? "&gt;" : "&lt;";
+    q("yo").innerHTML = items.map(([n, v], i) => `<span class="k${(s.kind === "premium" && i === 0) || (s.kind === "discount" && i === 2) ? " hi" : ""}">${n} ${labPct(v, 2)}</span>`).join(`<span>${sep}</span>`) +
+      `<span class="small" style="flex-basis:100%">${s.kind === "premium" ? "Premium: the coupon is the highest yield; YTM is lowest because you lose the premium at maturity." : s.kind === "discount" ? "Discount: YTM is highest because you also gain the discount at maturity." : "At par every yield is the same."}</span>`;
+    // sparkline: price vs market rate 1%..10%, chosen maturity (solid) vs 2 years (dashed)
+    const W = 340, H = 150, L = 46, R = 12, T = 12, B = 24;
+    const rates = []; for (let r = 1; r <= 10.0001; r += 0.25) rates.push(r);
+    const cur = rates.map((r) => labBondPrice(cpn, r, yrs)), two = rates.map((r) => labBondPrice(cpn, r, 2));
+    const all = cur.concat(two, [1000]);
+    let lo = Math.min(...all), hi = Math.max(...all); const pd = (hi - lo) * 0.08; lo -= pd; hi += pd;
+    const sx = (r) => L + (r - 1) / 9 * (W - L - R), sy = (p) => T + (hi - p) / (hi - lo) * (H - T - B);
+    const line = (arr) => arr.map((p, i) => `${sx(rates[i]).toFixed(1)},${sy(p).toFixed(1)}`).join(" ");
+    let g = `<line class="ln" x1="${L}" x2="${W - R}" y1="${sy(1000).toFixed(1)}" y2="${sy(1000).toFixed(1)}" stroke-width="1" stroke-dasharray="3 3"/>` +
+      `<text class="t-mu t-sm" x="${L - 5}" y="${(sy(1000) + 4).toFixed(1)}" text-anchor="end">$1,000</text>` +
+      `<text class="t-mu t-sm" x="${L - 5}" y="${(T + 8).toFixed(1)}" text-anchor="end">${labShort(hi)}</text>` +
+      `<text class="t-mu t-sm" x="${L - 5}" y="${(H - B).toFixed(1)}" text-anchor="end">${labShort(lo)}</text>`;
+    [1, 4, 7, 10].forEach((r) => { g += `<text class="t-mu t-sm" x="${sx(r).toFixed(1)}" y="${H - 8}" text-anchor="middle">${r}%</text>`; });
+    g += `<polyline class="ln-mu" points="${line(two)}" stroke-width="2" stroke-dasharray="5 4"/>` +
+      `<polyline class="ln-c" points="${line(cur)}" stroke-width="3" stroke-linejoin="round"/>` +
+      `<circle class="f-c" cx="${sx(mkt).toFixed(1)}" cy="${sy(s.price).toFixed(1)}" r="5.5"/>`;
+    const tx = sx(1.2), firstCur = sy(cur[0]), firstTwo = sy(two[0]);
+    g += `<text class="t-c t-sm" x="${(tx + 4).toFixed(1)}" y="${(firstCur < firstTwo ? firstCur - 6 : firstCur + 14).toFixed(1)}">${yrs} yr</text>`;
+    if (yrs !== 2) g += `<text class="t-mu t-sm" x="${(W - R - 4).toFixed(1)}" y="${(sy(two[two.length - 1]) - 6).toFixed(1)}" text-anchor="end">2 yr</text>`;
+    q("spark").innerHTML = g;
+  }
+  q("cpn").addEventListener("input", () => { cpn = Number(q("cpn").value); update(); });
+  q("mkt").addEventListener("input", () => { mkt = Number(q("mkt").value); update(); });
+  q("yrs").addEventListener("input", () => { yrs = Number(q("yrs").value); update(); });
+  update();
+}
+
+/* ---------- render: orders ---------- */
+
+function labRenderOrders(el) {
+  labCss();
+  const P = "lab-orders-";
+  let market = 50, price = 45, orders = [], path = null, timer = null, nextId = 1;
+  const LO = 20, HI = 80, STEPS = 48;
+  el.innerHTML = `<div class="lab">
+    ${labIntro("Limit orders name the worst price you will accept. Stop orders wait until the market reaches a price, then become market orders. Memory trick <b>BLiSS</b>: <b>B</b>uy <b>Li</b>mits and <b>S</b>ell <b>S</b>tops go below the market; sell limits and buy stops go above.")}
+    <div class="lab-sls">
+      ${labSlider(P + "mkt", "Current market price", 30, 70, 0.5, market)}
+      ${labSlider(P + "px", "Order price", 25, 75, 0.5, price)}
+    </div>
+    <div class="lab-place" role="group" aria-label="Place an order at the order price">
+      <button type="button" class="b" data-t="buy-limit">Buy limit</button>
+      <button type="button" class="s" data-t="sell-limit">Sell limit</button>
+      <button type="button" class="b" data-t="buy-stop">Buy stop</button>
+      <button type="button" class="s" data-t="sell-stop">Sell stop</button>
+    </div>
+    <div id="${P}msg" aria-live="polite"></div>
+    <svg class="lab-svg" id="${P}chart" viewBox="0 0 340 220" role="img" aria-label="Price path with orders"></svg>
+    <div class="lab-legend"><span><i style="background:var(--good)"></i>Buy order</span><span><i style="background:var(--bad)"></i>Sell order</span><span>Solid = limit, dashed = stop</span></div>
+    <ul class="lab-list" id="${P}list"></ul>
+    <div class="lab-btns">
+      <button type="button" class="btn" id="${P}sim">Simulate price path</button>
+      <button type="button" class="btn ghost" id="${P}clear">Clear</button>
+    </div>
+    ${labTries([
+      "Place a <b>buy limit</b> above the market. It warns you: a buy limit above the market is marketable and would fill right away. Buy limits belong below.",
+      "Set a <b>sell stop</b> a few dollars under the market (the classic way to protect a long position), then simulate. When it triggers it becomes a market order, so the fill can be worse than the stop.",
+      "Short sellers protect themselves with a <b>buy stop</b> above the market. Place one and simulate a few paths.",
+    ])}
+  </div>`;
+  const q = (s) => el.querySelector("#" + P + s);
+  let lo = 35, hi = 65; // visible price window, recomputed from market, orders and path
+  const sy = (p) => 26 + (hi - p) / (hi - lo) * (220 - 26 - 28);
+  const sx = (t) => 40 + t / STEPS * (340 - 40 - 52);
+
+  function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+  function draw(shown) {
+    const W = 340;
+    const m0 = path ? path[0] : market;
+    const vals = [m0, ...orders.map((o) => o.price), ...(path || [])];
+    lo = Math.floor((Math.min(...vals) - 3) / 5) * 5; hi = Math.ceil((Math.max(...vals) + 3) / 5) * 5;
+    if (hi - lo < 20) { const mid = (hi + lo) / 2; lo = Math.floor((mid - 10) / 5) * 5; hi = lo + 20; }
+    let g = "";
+    const gs = hi - lo > 30 ? 10 : 5;
+    for (let p = Math.ceil(lo / gs) * gs; p <= hi; p += gs) {
+      g += `<line class="ln" x1="40" x2="${W - 52}" y1="${sy(p).toFixed(1)}" y2="${sy(p).toFixed(1)}" stroke-width="1"/>` +
+        `<text class="t-mu t-sm" x="35" y="${(sy(p) + 4).toFixed(1)}" text-anchor="end">$${p}</text>`;
+    }
+    g += `<text class="t-mu t-sm" x="${(40 + W - 52) / 2}" y="214" text-anchor="middle">Time →</text>`;
+    const res = path ? labSimOrders(orders, path.slice(0, shown)) : null;
+    const labelYs = [];
+    orders.forEach((o, i) => {
+      const d = LAB_ORD[o.type], y = sy(o.price), cls = d.buy ? "ln-good" : "ln-bad";
+      g += `<line class="${cls}" x1="40" x2="${W - 52}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke-width="2" ${d.stop ? 'stroke-dasharray="6 4"' : ""}/>`;
+      let ly = y + 4; while (labelYs.some((v) => Math.abs(v - ly) < 11)) ly += 11; labelYs.push(ly);
+      g += `<text class="${d.buy ? "t-good" : "t-bad"} t-sm" x="${W - 48}" y="${ly.toFixed(1)}">${d.short} ${o.price.toFixed(1)}</text>`;
+      if (res && res[i].filled) {
+        g += `<circle class="${d.buy ? "f-good" : "f-bad"}" cx="${sx(res[i].step).toFixed(1)}" cy="${sy(res[i].fill).toFixed(1)}" r="6"/>` +
+          `<circle class="f-surf" cx="${sx(res[i].step).toFixed(1)}" cy="${sy(res[i].fill).toFixed(1)}" r="2.4"/>`;
+      }
+    });
+    if (path) {
+      const pts = path.slice(0, shown).map((p, t) => `${sx(t).toFixed(1)},${sy(p).toFixed(1)}`).join(" ");
+      g += `<polyline class="ln-ink" points="${pts}" stroke-width="2.2" stroke-linejoin="round"/>`;
+      const last = path[shown - 1];
+      g += `<circle class="f-ink" cx="${sx(shown - 1).toFixed(1)}" cy="${sy(last).toFixed(1)}" r="4"/>`;
+    } else {
+      g += `<line class="ln-ink" x1="40" x2="${W - 52}" y1="${sy(market).toFixed(1)}" y2="${sy(market).toFixed(1)}" stroke-width="1.5" stroke-dasharray="1 3"/>` +
+        `<circle class="f-ink" cx="40" cy="${sy(market).toFixed(1)}" r="5"/>`;
+    }
+    g += `<text class="t-b t-sm" x="40" y="12">Start $${m0.toFixed(2)}${path ? " · now $" + path[shown - 1].toFixed(2) : ""}</text>`;
+    q("chart").innerHTML = g;
+    // list
+    q("list").innerHTML = orders.length ? orders.map((o, i) => {
+      const d = LAB_ORD[o.type], chk = labOrderCheck(o.type, o.price, path ? path[0] : market);
+      let st = chk.ok ? `<span class="small">waiting (${d.side} market)</span>` : `<span class="lab-bad small">wrong side: fills at once</span>`;
+      if (res) {
+        const r = res[i];
+        if (r.filled) st = d.stop
+          ? `<span class="lab-good small">${r.immediate ? "triggered at once" : "triggered"}, market fill $${r.fill.toFixed(2)}</span>`
+          : `<span class="lab-good small">filled $${r.fill.toFixed(2)}${r.immediate ? " at once" : ""}</span>`;
+        else if (shown >= path.length) st = `<span class="small">not reached: still open</span>`;
+      }
+      return `<li><span><b class="${d.buy ? "lab-good" : "lab-bad"}">${d.name}</b> $${o.price.toFixed(2)}<br>${st}</span><button type="button" class="lab-x" data-i="${o.id}" aria-label="Remove ${d.name} at $${o.price.toFixed(2)}">×</button></li>`;
+    }).join("") : `<li><span class="small">No orders yet. Pick an order price and tap an order type.</span></li>`;
+  }
+  function resetPath() { stopTimer(); path = null; q("sim").disabled = false; }
+  function genPath() {
+    const out = [market]; let p = market;
+    const drift = (Math.random() - 0.5) * 0.5;
+    for (let t = 1; t <= STEPS; t++) {
+      let step = drift + (Math.random() + Math.random() + Math.random() - 1.5) * 2.2;
+      if (Math.random() < 0.06) step += (Math.random() < 0.5 ? -1 : 1) * 3; // occasional gap
+      p = Math.max(LO + 1, Math.min(HI - 1, p + step));
+      out.push(Math.round(p * 100) / 100);
+    }
+    return out;
+  }
+  q("mkt").addEventListener("input", () => { market = Number(q("mkt").value); q("mkt-o").textContent = "$" + market.toFixed(2); resetPath(); draw(0); });
+  q("px").addEventListener("input", () => { price = Number(q("px").value); q("px-o").textContent = "$" + price.toFixed(2); });
+  el.querySelector(".lab-place").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    resetPath();
+    const type = b.dataset.t, d = LAB_ORD[type], chk = labOrderCheck(type, price, market);
+    if (orders.length >= 6) orders.shift();
+    orders.push({ id: nextId++, type, price });
+    const where = d.side === "below" ? "below" : "above";
+    q("msg").innerHTML = chk.ok
+      ? `<div class="lab-okmsg"><b>${d.name} at $${price.toFixed(2)}</b> is correctly ${where} the market. ${d.stop ? "It sleeps until the market trades at or through $" + price.toFixed(2) + ", then becomes a market order." : "It fills only at $" + price.toFixed(2) + " or better."}</div>`
+      : `<div class="lab-warn"><b>Wrong side.</b> A ${d.name.toLowerCase()} belongs ${where} the market ($${market.toFixed(2)}). At $${price.toFixed(2)} it would ${d.stop ? "trigger" : "execute"} immediately.</div>`;
+    draw(0);
+  });
+  q("list").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-i]"); if (!b) return;
+    orders = orders.filter((o) => o.id !== Number(b.dataset.i)); resetPath(); draw(0);
+  });
+  q("clear").addEventListener("click", () => { orders = []; resetPath(); q("msg").innerHTML = ""; draw(0); });
+  q("sim").addEventListener("click", () => {
+    stopTimer(); path = genPath();
+    if (labReduced()) { draw(path.length); return; }
+    let shown = 1; q("sim").disabled = true; draw(shown);
+    timer = setInterval(() => {
+      shown++; draw(shown);
+      if (shown >= path.length) { stopTimer(); q("sim").disabled = false; }
+    }, 70);
+  });
+  q("mkt-o").textContent = "$" + market.toFixed(2);
+  q("px-o").textContent = "$" + price.toFixed(2);
+  draw(0);
+  return () => stopTimer();
+}
+
+/* ---------- render: business cycle ---------- */
+
+const LAB_CYCLE = {
+  expansion: { name: "Expansion", what: "Output grows, hiring picks up, consumers spend and profits rise.",
+    econ: "GDP rising, unemployment falling, inflation starting to build late in the run.",
+    rates: "Low at first, then rising as demand for credit grows.",
+    fed: "Accommodative early. Late in an expansion the Fed leans toward tightening to keep inflation in check.",
+    sectors: "Cyclicals lead: consumer discretionary, industrials, materials, technology, financials.", tool: "neutral" },
+  peak: { name: "Peak", what: "The economy runs at full speed: tight labor market, strong demand, prices rising fastest.",
+    econ: "GDP growth topping out, unemployment at its low, inflation high.",
+    rates: "Highest of the cycle.",
+    fed: "Tightening: sell securities in open market operations, raise the fed funds target and discount rate.",
+    sectors: "Cyclicals start to stall; investors rotate toward defensives.", tool: "tight" },
+  contraction: { name: "Contraction", what: "Output shrinks, layoffs rise, spending and profits fall. Two straight quarters of falling real GDP is the textbook recession.",
+    econ: "GDP falling, unemployment rising, inflation cooling.",
+    rates: "Falling as credit demand drops and the Fed eases.",
+    fed: "Easing: buy securities in open market operations, cut the fed funds target and discount rate.",
+    sectors: "Defensives hold up best: consumer staples, utilities, health care.", tool: "easy" },
+  trough: { name: "Trough", what: "The bottom. Activity stops falling; the recovery has not started yet.",
+    econ: "GDP at its low, unemployment at its high, inflation low.",
+    rates: "Lowest of the cycle.",
+    fed: "Easy money stays in place to restart borrowing and spending.",
+    sectors: "Investors start buying cyclicals again ahead of the recovery (stocks are a leading indicator).", tool: "easy" },
+};
+const LAB_IND = {
+  leading: { name: "Leading", sub: "change BEFORE the economy turns",
+    ex: ["Stock prices (S&P 500)", "Building permits", "New orders for durable and consumer goods", "Average weekly hours, manufacturing", "Initial unemployment claims", "Money supply (M2)", "Consumer expectations", "Yield-curve spread"] },
+  coincident: { name: "Coincident", sub: "move WITH the economy",
+    ex: ["Nonfarm payrolls (employment)", "Personal income", "Industrial production", "Manufacturing and trade sales", "GDP"] },
+  lagging: { name: "Lagging", sub: "change AFTER the economy turns",
+    ex: ["Average duration of unemployment", "Prime rate", "Outstanding business loans", "Consumer price index for services", "Labor cost per unit of output", "Consumer credit to income ratio", "Inventories to sales ratio"] },
+};
+
+function labRenderCycle(el) {
+  labCss();
+  const P = "lab-cycle-";
+  let phase = "expansion", ind = "leading";
+  // curve: real GDP over time, one full wave on a rising trend
+  const X0 = 14, X1 = 326, span = 2 * Math.PI + 0.6, th0 = -Math.PI / 2 + 0.5;
+  const yAt = (x) => 92 - 44 * Math.sin(th0 + (x - X0) / (X1 - X0) * span) - (x - X0) * 0.05;
+  const xAt = (th) => X0 + (th - th0) / span * (X1 - X0);
+  const xPeak = xAt(Math.PI / 2), xTrough = xAt(3 * Math.PI / 2);
+  const seg = (a, b) => { let d = ""; for (let x = a; x <= b + 0.01; x += 3) d += (d ? " L" : "M") + x.toFixed(1) + " " + yAt(Math.min(x, b)).toFixed(1); return d; };
+  el.innerHTML = `<div class="lab">
+    ${labIntro("The economy grows in waves around a long-term upward trend. Each phase has its own pattern of jobs, prices, interest rates and Federal Reserve policy. Tap a phase.")}
+    ${labSeg(P + "seg", "Cycle phase", Object.keys(LAB_CYCLE).map((k) => [k, LAB_CYCLE[k].name]), phase, "fill")}
+    <svg class="lab-svg" id="${P}svg" viewBox="0 0 340 170" role="group" aria-label="Business cycle curve"></svg>
+    <div class="lab-detail" id="${P}detail" aria-live="polite"></div>
+    <div class="lab-detail" id="${P}fed"></div>
+    <p class="lab-h">Economic indicators</p>
+    ${labSeg(P + "ind", "Indicator type", Object.keys(LAB_IND).map((k) => [k, LAB_IND[k].name]), ind, "fill")}
+    <div id="${P}indout"></div>
+    ${labTries([
+      "Tap <b>Contraction</b>: the Fed eases by BUYING securities, which adds bank reserves and pushes rates down. Tap <b>Peak</b> to see the opposite.",
+      "Compare the sectors at Peak and Contraction. Utilities, staples and health care are <b>defensive</b>: people buy them in any economy.",
+      "Under Indicators, find where stock prices sit (leading) and where the prime rate sits (lagging). That pairing is a favorite exam question.",
+    ])}
+  </div>`;
+  const q = (s) => el.querySelector("#" + P + s);
+
+  function drawCurve() {
+    const parts = [
+      ["expansion", seg(X0, xPeak - 14)], ["peak", seg(xPeak - 14, xPeak + 14)],
+      ["contraction", seg(xPeak + 14, xTrough - 14)], ["trough", seg(xTrough - 14, xTrough + 14)], ["expansion", seg(xTrough + 14, X1)],
+    ];
+    let g = `<line class="ln" x1="${X0}" y1="${(92 + 0).toFixed(1)}" x2="${X1}" y2="${(92 - (X1 - X0) * 0.05).toFixed(1)}" stroke-width="1.5" stroke-dasharray="5 4"/>` +
+      `<text class="t-mu t-sm" x="${X1}" y="164" text-anchor="end">dashed = long-term trend</text>` +
+      `<text class="t-mu t-sm" x="${X0}" y="164">Time →</text><text class="t-mu t-sm" x="${X0}" y="12">Real GDP</text>`;
+    parts.forEach(([k, d], i) => {
+      const on = k === phase;
+      g += `<path d="${d}" class="${on ? "ln-c" : "ln-mu"}" stroke-width="${on ? 7 : 4}" stroke-linecap="round" fill="none"/>` +
+        `<path d="${d}" class="lab-tap" data-p="${k}" stroke="transparent" stroke-width="26" fill="none" tabindex="0" role="button" aria-label="${LAB_CYCLE[k].name}"/>`;
+    });
+    const lab = (x, y, k, anchor) => `<text class="${k === phase ? "t-c" : "t-mu"} t-sm" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor || "middle"}" style="pointer-events:none">${LAB_CYCLE[k].name}</text>`;
+    g += lab(xPeak, yAt(xPeak) - 12, "peak") + lab(xTrough, yAt(xTrough) + 22, "trough");
+    g += lab(xPeak - 66, yAt(xPeak - 50) + 2, "expansion", "end") + lab((xPeak + xTrough) / 2 + 12, yAt((xPeak + xTrough) / 2), "contraction", "start");
+    q("svg").innerHTML = g;
+  }
+  function update() {
+    labSegSet(q("seg"), phase); drawCurve();
+    const c = LAB_CYCLE[phase];
+    q("detail").innerHTML = `<h4>${c.name}</h4><p>${c.what}</p><dl>
+      <div><dt>Economy</dt><dd>${c.econ}</dd></div>
+      <div><dt>Interest rates</dt><dd>${c.rates}</dd></div>
+      <div><dt>The Fed</dt><dd>${c.fed}</dd></div>
+      <div><dt>Sectors</dt><dd>${c.sectors}</dd></div></dl>`;
+    const hi = (k) => (c.tool === k ? ' style="color: var(--c)"' : "");
+    q("fed").innerHTML = `<h4>Fed toolkit: open market operations</h4><dl>
+      <div><dt${hi("easy")}>Easing (loose money)</dt><dd>The Fed <b>buys</b> Treasuries. Banks get more reserves to lend, the fed funds rate falls, borrowing gets cheaper, and bond prices rise.</dd></div>
+      <div><dt${hi("tight")}>Tightening (tight money)</dt><dd>The Fed <b>sells</b> Treasuries. Reserves drain from banks, rates rise, borrowing slows, and inflation cools.</dd></div>
+      <div><dt>Other tools</dt><dd>Discount rate (what the Fed charges banks), reserve requirements (0% since March 2020) and interest on reserve balances. The FOMC runs open market operations, the tool used most.</dd></div></dl>`;
+    labSegSet(q("ind"), ind);
+    const I = LAB_IND[ind];
+    q("indout").innerHTML = `<p class="lab-note"><b>${I.name}</b> indicators ${I.sub}.</p><ul class="lab-list">${I.ex.map((x) => `<li><span>${x}</span></li>`).join("")}</ul>`;
+  }
+  q("seg").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { phase = b.dataset.v; update(); } });
+  q("ind").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { ind = b.dataset.v; update(); } });
+  q("svg").addEventListener("click", (e) => { const t = e.target.closest("[data-p]"); if (t) { phase = t.dataset.p; update(); } });
+  q("svg").addEventListener("keydown", (e) => {
+    const t = e.target.closest("[data-p]");
+    if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); phase = t.dataset.p; update(); const n = q("svg").querySelector(`[data-p="${phase}"]`); if (n) n.focus(); }
+  });
+  update();
+}
+
+/* ---------- render: Medicare ---------- */
+
+const LAB_MED = {
+  A: { name: "Part A", tag: "Hospital insurance", who: "Federal government (Original Medicare)",
+    covers: "Inpatient hospital stays, skilled nursing facility care after a qualifying 3-day inpatient stay, hospice, and some home health care.",
+    cost: "Premium-free for most people who (or whose spouse) worked 40 quarters (10 years) paying Medicare tax. A deductible applies per benefit period.",
+    tip: "Part A does NOT cover long-term custodial care. That gap is why long-term care insurance exists." },
+  B: { name: "Part B", tag: "Medical insurance", who: "Federal government (Original Medicare)",
+    covers: "Doctor visits, outpatient care, preventive services, lab tests and durable medical equipment.",
+    cost: "Monthly premium: standard $202.90 in 2026 and $209.40 in 2027 (CMS); higher earners pay more (IRMAA). After the yearly deductible you usually pay 20% coinsurance, with no out-of-pocket cap.",
+    tip: "Open-ended 20% coinsurance is the gap Medigap was built to fill." },
+  C: { name: "Part C", tag: "Medicare Advantage", who: "Private insurers approved by Medicare",
+    covers: "Replaces Original Medicare: bundles everything in Parts A and B, usually includes Part D drug coverage, and often adds extras such as dental or vision.",
+    cost: "You still pay the Part B premium, plus any plan premium. Plans use networks and must cap yearly out-of-pocket costs.",
+    tip: "You cannot use a Medigap policy with Medicare Advantage, and it is illegal to sell one to someone you know is enrolled in Part C." },
+  D: { name: "Part D", tag: "Prescription drugs", who: "Private insurers approved by Medicare",
+    covers: "Outpatient prescription drugs. Added to Original Medicare as a stand-alone plan, or built into most Advantage plans.",
+    cost: "Out-of-pocket drug costs are capped at $2,100 for 2026. Enroll when first eligible or face a lifetime late-enrollment penalty.",
+    tip: "Medigap policies sold today do not cover drugs, so Original Medicare users add Part D." },
+  G: { name: "Medigap", tag: "Medicare Supplement", who: "Private insurers, standardized plans (lettered A through N)",
+    covers: "Pays some or all of the gaps Original Medicare leaves: deductibles, coinsurance and copays. Works ONLY alongside Original Medicare (A + B).",
+    cost: "Its own monthly premium. Best time to buy is the 6-month Medigap open enrollment that starts the month you are 65 or older and enrolled in Part B: no medical underwriting then.",
+    tip: "Same letter = same benefits from every insurer; only price and service differ. Not usable with Part C." },
+};
+
+function labRenderMedicare(el) {
+  labCss();
+  const P = "lab-medicare-";
+  let sel = "A";
+  const tile = (k, cls) => `<button type="button" class="lab-tile ${cls || ""}" data-k="${k}" id="${P}t-${k}" aria-pressed="${k === sel}"><b>${LAB_MED[k].name}</b><span>${LAB_MED[k].tag}</span></button>`;
+  el.innerHTML = `<div class="lab">
+    ${labIntro("Medicare is federal health insurance for people 65 and older (and some younger people with disabilities). There are two main paths: <b>Original Medicare</b> from the government, or a private <b>Medicare Advantage</b> plan. Tap any box.")}
+    <div class="lab-med">
+      <div class="lab-path"><b>Path 1: Original Medicare</b>
+        <div class="lab-tiles">${tile("A")}${tile("B")}</div>
+        <div class="lab-or">PLUS, FROM PRIVATE INSURERS</div>
+        <div class="lab-tiles">${tile("D")}${tile("G")}</div>
+      </div>
+      <div class="lab-or">OR</div>
+      <div class="lab-path"><b>Path 2: Medicare Advantage</b>
+        <div class="lab-tiles">${tile("C", "span")}
+          <div class="lab-tile no span" aria-hidden="true"><b>Medigap</b><span>Cannot be paired with Part C</span></div></div>
+      </div>
+    </div>
+    <div class="lab-detail" id="${P}detail" aria-live="polite"></div>
+    ${labTries([
+      "Tap <b>Medigap</b>: it supplements Original Medicare (A + B) only. Tap <b>Part C</b> to see why the two never mix.",
+      "Memory hook: <b>A</b> = hospitAl (Admitted), <b>B</b> = doctors (Bills), <b>C</b> = Choice of a private plan, <b>D</b> = Drugs.",
+      "Compare who provides each part: A and B come from the government; C, D and Medigap come from private insurers.",
+    ])}
+  </div>`;
+  const q = (s) => el.querySelector("#" + P + s);
+  function update() {
+    el.querySelectorAll(".lab-tile[data-k]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === sel)));
+    const m = LAB_MED[sel];
+    q("detail").innerHTML = `<h4>${m.name}: ${m.tag}</h4><dl>
+      <div><dt>Covers</dt><dd>${m.covers}</dd></div>
+      <div><dt>Provided by</dt><dd>${m.who}</dd></div>
+      <div><dt>Cost</dt><dd>${m.cost}</dd></div>
+      <div><dt>Exam tip</dt><dd>${m.tip}</dd></div></dl>`;
+  }
+  el.querySelector(".lab-med").addEventListener("click", (e) => { const b = e.target.closest("button[data-k]"); if (b) { sel = b.dataset.k; update(); } });
+  update();
+}
+
+/* ---------- render: account ownership ---------- */
+
+const LAB_ACC_Q = {
+  start: { q: "Who will own the account?", a: [
+    ["One adult", "Just me", "one"], ["Two or more people", "Spouses, partners, relatives", "married"],
+    ["A child under 18", "A gift to a minor", "R:utma"], ["Assets governed by a trust document", "A trustee manages for beneficiaries", "R:trust"]] },
+  one: { q: "When you die, should it pass straight to someone you name, skipping probate?", a: [
+    ["Yes, name a beneficiary", "", "R:tod"], ["No, let my will or estate handle it", "", "R:indiv"]] },
+  married: { q: "Are the owners married and living in a community property state?", note: "Colorado is NOT a community property state.", a: [
+    ["Yes, a community property state", "AZ, CA, ID, LA, NV, NM, TX, WA, WI", "R:cp"], ["No", "", "surv"]] },
+  surv: { q: "When one owner dies, who should get that owner's share?", a: [
+    ["The surviving owner(s), automatically", "", "R:jtwros"], ["The deceased owner's own estate or heirs", "Shares can also be unequal", "R:tic"]] },
+};
+const LAB_ACC_R = {
+  indiv: { name: "Individual account", own: "One owner makes every decision.",
+    death: "The account is frozen and goes into the owner's estate. It passes through probate under the will (or state law if there is no will).",
+    tip: "Simplest registration; probate is the downside." },
+  tod: { name: "Individual with TOD", own: "One owner keeps full control. The named Transfer on Death beneficiary has no rights while the owner is alive.",
+    death: "Assets pass directly to the named beneficiary, avoiding probate. They are still part of the taxable estate.",
+    tip: "TOD skips probate, not estate tax. The owner can change the beneficiary at any time." },
+  jtwros: { name: "Joint Tenants with Right of Survivorship (JTWROS)", own: "Two or more owners, each with an equal, undivided interest. Any owner can trade; checks go to all named owners.",
+    death: "The deceased owner's share passes automatically to the surviving owner(s), outside of probate. The will does not control it.",
+    tip: "Most common for spouses. Survivorship beats the will." },
+  tic: { name: "Tenants in Common (TIC)", own: "Two or more owners; each owns a stated percentage, which can be unequal.",
+    death: "The deceased owner's share goes to their own estate (and their heirs), not to the other owners. The account continues for the survivors' shares.",
+    tip: "TIC = no survivorship. Think business partners or unequal investors." },
+  cp: { name: "Community property", own: "Married couples in community property states. Property acquired during the marriage is owned 50/50.",
+    death: "The surviving spouse keeps their own half. The deceased spouse's half passes by will or estate, though some states allow a survivorship version.",
+    tip: "Nine states, not Colorado: AZ, CA, ID, LA, NV, NM, TX, WA, WI (Alaska allows it by agreement)." },
+  utma: { name: "UTMA / UGMA custodial account", own: "One custodian manages for one minor, using the minor's Social Security number. The gift is irrevocable and the assets belong to the child.",
+    death: "If the minor dies, assets go to the minor's estate. If the custodian dies, a successor custodian is appointed. At the age of majority set by state law (21 under Colorado's UTMA) the child takes control.",
+    tip: "One custodian, one minor. No margin and no short sales. UTMA allows more kinds of property than the older UGMA." },
+  trust: { name: "Trust account", own: "The trustee manages the assets under the written trust agreement for the beneficiaries. The firm keeps a copy of the trust document showing who has authority.",
+    death: "A living trust continues or distributes under the trust document when the grantor dies, generally avoiding probate.",
+    tip: "The trust document, not the account form, decides who controls and who inherits." },
+};
+
+function labRenderAccounts(el) {
+  labCss();
+  const P = "lab-accounts-";
+  let node = "start", trail = [];
+  el.innerHTML = `<div class="lab">
+    ${labIntro("How an account is registered decides who can trade it and, more importantly, what happens when an owner dies. Answer a few questions to find the right registration.")}
+    <div class="lab-crumbs" id="${P}crumbs"></div>
+    <div id="${P}step" aria-live="polite"></div>
+    <details><summary>Compare all registrations</summary>
+      <table><thead><tr><th>Registration</th><th>At death</th></tr></thead><tbody>
+      ${Object.values(LAB_ACC_R).map((r) => `<tr><td><b>${r.name}</b></td><td>${r.death.split(". ")[0]}.</td></tr>`).join("")}
+      </tbody></table></details>
+    ${labTries([
+      "Pick two owners, not community property, then compare the two answers: <b>JTWROS</b> passes to the survivor, <b>TIC</b> passes to the deceased owner's estate.",
+      "Choose one adult, then add a beneficiary: <b>TOD</b> avoids probate but not estate taxes.",
+      "Choose a child under 18: one custodian, one minor, irrevocable gift, minor's Social Security number.",
+    ])}
+  </div>`;
+  const q = (s) => el.querySelector("#" + P + s);
+  function update() {
+    q("crumbs").innerHTML = trail.map((t) => `<span>${esc(t)}</span>`).join("");
+    if (node.startsWith("R:")) {
+      const r = LAB_ACC_R[node.slice(2)];
+      q("step").innerHTML = `<div class="lab-res"><h4>${r.name}</h4><p><b>Ownership.</b> ${r.own}</p>
+        <p class="death"><b>When an owner dies:</b> ${r.death}</p><p class="small">Exam tip: ${r.tip}</p>
+        <div class="lab-btns"><button type="button" class="btn ghost" id="${P}back">Back</button><button type="button" class="btn" id="${P}restart">Start over</button></div></div>`;
+    } else {
+      const n = LAB_ACC_Q[node];
+      q("step").innerHTML = `<p class="lab-q">${n.q}</p>${n.note ? `<p class="small">${n.note}</p>` : ""}<div class="lab-ans">` +
+        n.a.map(([t, s, to], i) => `<button type="button" data-to="${to}" data-t="${esc(t)}">${t}${s ? `<small>${s}</small>` : ""}</button>`).join("") + `</div>` +
+        (trail.length ? `<div class="lab-btns"><button type="button" class="btn ghost" id="${P}back">Back</button></div>` : "");
+    }
+  }
+  const hist = [];
+  q("step").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.id === P + "restart") { node = "start"; trail = []; hist.length = 0; }
+    else if (b.id === P + "back") { const h = hist.pop(); if (h) { node = h; trail.pop(); } }
+    else if (b.dataset.to) { hist.push(node); trail.push(b.dataset.t); node = b.dataset.to; }
+    update();
+    const f = q("step").querySelector("button"); if (f && e.detail === 0) f.focus();
+  });
+  update();
+}
+
+/* ---------- registry ---------- */
+
+const LAB = [
+  { id: "options", title: "Options payoff lab", courses: ["sie", "s7"], blurb: "Drag strikes and premiums to see profit, loss and breakeven for nine strategies.", render: labRenderOptions },
+  { id: "margin", title: "Margin account", courses: ["s7"], blurb: "Watch equity, SMA, restricted status and margin calls as the market moves.", render: labRenderMargin },
+  { id: "bond", title: "Bond seesaw", courses: ["sie", "s7", "s66"], blurb: "Rates up, prices down: see premium, discount and the yield order.", render: labRenderBond },
+  { id: "orders", title: "Order types", courses: ["sie", "s7"], blurb: "Place limits and stops on a price line and simulate which ones fill.", render: labRenderOrders },
+  { id: "cycle", title: "Business cycle and the Fed", courses: ["sie", "s7", "s66"], blurb: "Tap a phase to see rates, Fed policy, sectors and indicators.", render: labRenderCycle },
+  { id: "medicare", title: "Medicare map", courses: ["lh"], blurb: "Parts A, B, C, D and Medigap: who covers what and what never mixes.", render: labRenderMedicare },
+  { id: "accounts", title: "Account ownership chooser", courses: ["sie", "s7", "s66"], blurb: "Answer a few questions to find the right registration and what happens at death.", render: labRenderAccounts },
+];
+
+if (typeof module === "object" && module.exports) module.exports = {
+  LAB, LAB_OPT, LAB_ORD,
+  labOptionsPayoff, labOptionsStats, labMarginState, labShortMarginState, labBondPrice, labBondStats, labOrderCheck, labSimOrders,
+  optionsPayoff: labOptionsPayoff, optionsStats: labOptionsStats, marginState: labMarginState, shortMarginState: labShortMarginState,
+  bondPrice: labBondPrice, bondStats: labBondStats, orderCheck: labOrderCheck, simOrders: labSimOrders,
+};
+
+
 rollDay();
 
 // Sync progress to the signed-in viewer's private store when available.
@@ -502,8 +2583,8 @@ function topbar() {
   return `<header class="topbar"><div class="col">
     <button class="chip coursechip" id="coursechip" aria-expanded="${pickerOpen}"><span class="dot"></span>${esc(c.name)}<span class="dim" aria-hidden="true">▾</span></button>
     <div class="stats">
-      <button class="chip c-flame" data-go="profile" title="Day streak">${ico("flame")}<span>${S.streak.n}</span></button>
-      <button class="chip c-gold" data-go="profile" title="Total XP">${ico("bolt")}<span>${S.xp}</span></button>
+      <button class="chip c-flame" data-go="quests" title="Day streak">${ico("flame")}<span>${S.streak.n}</span></button>
+      <button class="chip c-gold" data-go="quests" title="Total XP">${ico("bolt")}<span>${S.xp}</span></button>
       <button class="chip c-heart" data-go="practice" title="Hearts">${ico("heart")}<span>${S.settings.hearts ? S.hearts.n : "∞"}</span></button>
     </div></div>
     ${pickerOpen ? `<div class="picker"><div class="col">${C.courses.map((x) => `<button class="pick" data-course="${x.id}" data-pick="${x.id}" aria-current="${x.id === S.course}"><b>${esc(x.name)}</b><small>${esc(x.long)}</small><div class="bar"><i style="width:${Math.round(courseProgress(x) * 100)}%"></i></div></button>`).join("")}</div></div>` : ""}
@@ -511,13 +2592,14 @@ function topbar() {
 }
 function nav() {
   const b = (id, icon, label) => `<button data-go="${id}" aria-current="${tab === id ? "page" : "false"}">${ico(icon)}<span>${label}</span></button>`;
-  return `<nav class="nav"><div class="brand"><svg viewBox="0 0 120 110" aria-hidden="true"><use href="#bull"/></svg>bullpen</div>${b("learn", "home", "Learn")}${b("practice", "dumbbell", "Practice")}${b("road", "map", "Roadmap")}${b("profile", "user", "Profile")}</nav>`;
+  return `<nav class="nav"><div class="brand"><svg viewBox="0 0 120 110" aria-hidden="true"><use href="#bull"/></svg>bullpen</div>${b("learn", "home", "Learn")}${b("practice", "dumbbell", "Practice")}${b("lab", "flask", "Lab")}${b("quests", "trophy", "Quests")}${b("plan", "map", "Plan")}</nav>`;
 }
 function render() {
   rollDay();
   app.dataset.course = S.course;
-  const body = tab === "learn" ? learnView() : tab === "practice" ? practiceView() : tab === "road" ? roadView() : profileView();
+  const body = tab === "learn" ? learnView() : tab === "practice" ? practiceView() : tab === "lab" ? labView() : tab === "quests" ? questsView() : planView();
   app.innerHTML = topbar() + `<main class="main"><div class="col">${body}</div></main>` + nav();
+  setTimeout(gameCelebrate, 300);
 }
 
 function learnView() {
@@ -531,6 +2613,8 @@ function learnView() {
     <h1>${esc(c.long)}</h1><p>${esc(c.exam.note)}</p></div></div>
     <dl class="facts"><div><dt>Lessons done</dt><dd class="mono">${pct}%</dd></div><div><dt>Readiness</dt><dd class="mono">${readiness(c).score}%</dd></div><div><dt>Pass mark</dt><dd>${esc(c.exam.pass)}</dd></div><div><dt>Exam time</dt><dd>${esc(c.exam.time)}</dd></div></dl>
     <div class="goal"><span class="c-gold">${ico("bolt")}</span><div class="bar gold"><i style="width:${goalP}%"></i></div><span class="mono small"><b style="color:var(--ink)">${S.day.xp}</b>/${S.goal} XP today</span></div></div>`;
+  { const L = levelOf(S.xp); html += `<button class="lvlstrip" data-go="quests"><span class="lvlnum">${L.n}</span><span style="min-width:0;flex:1;text-align:left"><b>${esc(L.title)}</b><span class="bar gold"><i style="width:${Math.round(((S.xp - L.from) / (L.to - L.from)) * 100)}%"></i></span></span><span class="small">${(S.g?.quests?.d === today() ? S.g.quests.done.length : 0)}/3 quests</span></button>`; }
+  html += todayCard();
   const due = dueIds(c).length;
   if (due) html += `<div class="card duecard"><div class="row"><div style="min-width:0"><h3>${due} card${due === 1 ? "" : "s"} due for review</h3><p class="small">Spaced review brings back what you're about to forget. A few minutes now saves hours later.</p></div><button class="btn" data-practice="due">Review now</button></div></div>`;
   c.units.forEach((u, ui) => {
@@ -563,6 +2647,7 @@ function practiceView() {
   return `<div class="section"><h2>Practice · ${esc(c.name)}</h2>
   <div class="card">${readyBlock(c)}
     <div class="row"><p class="small" style="flex:1 1 200px">Weakest right now: <b>${weak.secs.map((s) => esc(s.name)).join("</b> and <b>") || "nothing yet"}</b>.</p><button class="btn" data-practice="weak" ${weak.qs.length ? "" : "disabled"}>Train weak spots</button></div></div>
+  ${gymCard(c)}
   <div class="card"><div class="row"><div style="min-width:0"><h3>Spaced review</h3><p class="small">${due ? `${due} card${due === 1 ? "" : "s"} due today. Each right answer pushes a card further out: 1, 3, 7, 14, then 30 days.` : "Nothing due. Cards come back on a schedule as you learn them."}</p></div>
     <button class="btn" data-practice="due" ${due ? "" : "disabled"}>Review</button></div></div>
   <div class="card"><div class="row"><div style="min-width:0"><h3>Fix your mistakes</h3><p class="small">${mine.length ? `${mine.length} question${mine.length === 1 ? "" : "s"} you missed are waiting. Get them right to clear them.` : "No missed questions in this course."}</p></div>
@@ -636,23 +2721,17 @@ function practiceTestsCard(c) {
     <ul class="links">${list.map(([t, d, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a><br><span class="small">${esc(d)}</span></li>`).join("")}</ul></div>`;
 }
 
-function profileView() {
-  const lessons = Object.keys(S.done).length;
-  const tried = Object.values(S.seen).reduce((a, s) => a + s.c + s.w, 0), right = Object.values(S.seen).reduce((a, s) => a + s.c, 0);
+function settingsView() {
   const goals = [10, 20, 30, 50];
-  return `<div class="section"><h2>Profile</h2>
-  <div class="grid2">
-    <div class="stat c-flame">${ico("flame")}<div><b>${S.streak.n}</b><span>Day streak</span></div></div>
-    <div class="stat c-gold">${ico("bolt")}<div><b>${S.xp}</b><span>Total XP</span></div></div>
-    <div class="stat" style="color:var(--c)">${ico("star")}<div><b>${lessons}</b><span>Lessons done</span></div></div>
-    <div class="stat" style="color:var(--good)">${ico("target")}<div><b>${tried ? Math.round((right / tried) * 100) + "%" : "–"}</b><span>Accuracy</span></div></div>
-  </div>
+  return `<div class="section"><h2>Settings</h2>
   <div class="card"><h3>Daily goal</h3><p class="small">How much XP you want to earn each day. A lesson is about 10–15 XP.</p>
     <div class="goalpick">${goals.map((g) => `<button data-goal="${g}" aria-pressed="${S.goal === g}">${g} XP · ${g === 10 ? "Casual" : g === 20 ? "Regular" : g === 30 ? "Serious" : "Intense"}</button>`).join("")}</div></div>
   <div class="card"><h3>Settings</h3>
     <label class="toggle" for="set-hearts"><span>Hearts<br><span class="small">Lose one per mistake. Five per day, refilled by review.</span></span><input type="checkbox" id="set-hearts" ${S.settings.hearts ? "checked" : ""}></label>
     <label class="toggle" for="set-sound"><span>Sound effects</span><input type="checkbox" id="set-sound" ${S.settings.sound ? "checked" : ""}></label>
     <label class="toggle" for="set-unlock"><span>Unlock every lesson<br><span class="small">Jump around instead of going in order.</span></span><input type="checkbox" id="set-unlock" ${S.settings.unlockAll ? "checked" : ""}></label>
+    <label class="toggle" for="set-rate"><span>Listening speed<br><span class="small">How fast lessons are read aloud.</span></span>
+      <select id="set-rate">${[[0.85, "Slower"], [1, "Normal"], [1.15, "Faster"], [1.3, "Fast"]].map(([v, l]) => `<option value="${v}" ${Number(S.settings.rate || 1) === v ? "selected" : ""}>${l}</option>`).join("")}</select></label>
   </div>
   <div class="card"><h3>Back up your progress</h3><p class="small">Progress lives on this device. Copy a backup code before switching phones or clearing your browser, then paste it on the new device.</p>
     <div class="row" style="justify-content:flex-start"><button class="btn ghost" id="backup">Copy backup code</button></div>
@@ -663,14 +2742,55 @@ function profileView() {
   </div>`;
 }
 
+/* ---------- math gym ---------- */
+function gymCard(c) {
+  const gens = drillsFor(c.id);
+  if (!gens.length) return "";
+  const topics = [...new Set(gens.map((g) => g.topic))];
+  return `<div class="card gym"><div class="row"><div style="min-width:0"><h3>Math gym</h3><p class="small">Endless fresh calculation problems with the steps worked out. Every set is new, so you learn the method, not the answer.</p></div><button class="btn" data-gym="">10 mixed drills</button></div>
+    <div class="goalpick">${topics.map((t) => `<button data-gym="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>`;
+}
+function startGym(topic) {
+  const gens = drillsFor(course().id).filter((g) => !topic || g.topic === topic);
+  const qs = Array.from({ length: 10 }, (_, i) => makeDrill(gens[(Math.floor(Math.random() * gens.length) + i) % gens.length]));
+  startSession({ mode: "drill", title: topic ? "Math gym: " + topic : "Math gym", qs });
+}
+
+/* ---------- lab ---------- */
+function labView() {
+  const c = course(), g = gameState();
+  const mine = LAB.filter((l) => l.courses.includes(c.id)), other = LAB.filter((l) => !l.courses.includes(c.id));
+  const card = (l) => `<button class="labcard" data-lab="${l.id}"><span class="labicon">${ico(g.labs[l.id] ? "check" : "flask")}</span><span style="min-width:0;text-align:left;display:grid;gap:2px"><b>${esc(l.title)}</b><span class="small">${esc(l.blurb)}</span></span></button>`;
+  return `<div class="section"><h2>Lab</h2><p class="small">Interactive diagrams for the topics that are easier to see than to read. Drag the sliders and watch what changes.</p>
+    ${mine.length ? `<div class="labgrid">${mine.map(card).join("")}</div>` : `<p class="small">No diagrams for ${esc(c.name)} yet.</p>`}
+    ${other.length ? `<h3 style="margin-top:8px">From other courses</h3><div class="labgrid">${other.map(card).join("")}</div>` : ""}</div>`;
+}
+function openLab(id) {
+  const l = LAB.find((x) => x.id === id); if (!l) return;
+  const el = document.createElement("div");
+  el.className = "sheet labsheet"; el.dataset.course = S.course;
+  el.innerHTML = `<div class="panel" role="dialog" aria-label="${esc(l.title)}"><div class="row"><div style="min-width:0"><div class="kicker">${ico("flask")}Lab</div><h2 style="font-size:24px">${esc(l.title)}</h2></div><button class="xbtn" data-close aria-label="Close">${ico("x")}</button></div><div class="labbody"></div></div>`;
+  document.body.appendChild(el);
+  let cleanup = null;
+  try { cleanup = l.render($(".labbody", el)); } catch (e) { $(".labbody", el).innerHTML = `<p class="small">This diagram couldn't load.</p>`; }
+  el._cleanup = () => { try { typeof cleanup === "function" && cleanup(); } catch (e) {} };
+  el.addEventListener("click", (e) => { if (e.target === el || e.target.closest("[data-close]")) { el._cleanup(); el.remove(); render(); } });
+  const g = gameState(); if (!g.labs[id]) { g.labs[id] = today(); } gameCount("labs"); gameCheck(); save();
+  $("[data-close]", el).focus();
+  setTimeout(gameCelebrate, 400);
+}
+
 /* ---------- notes sheet ---------- */
 function openNotes(ui) {
   const c = course(), u = c.units[ui];
   const el = document.createElement("div");
   el.className = "sheet"; el.dataset.course = c.id;
   el.innerHTML = `<div class="panel" role="dialog" aria-label="Unit notes"><div class="row"><div><div class="kicker">${esc(c.name)} · Unit ${ui + 1}</div><h2 style="font-size:26px">${esc(u.t)}</h2></div><button class="xbtn" data-close aria-label="Close">${ico("x")}</button></div>
+    ${canListen() ? `<div><button class="listenbtn" id="listen-unit" data-label="Listen to this unit" aria-pressed="false">${ico("speaker")}<span>Listen to this unit</span></button></div>` : ""}
     ${u.lessons.map((l) => l.teach.map((t) => `<div class="teach"><h2 style="font-size:19px">${esc(t.h)}</h2>${md(t.b)}</div>`).join("")).join("")}</div>`;
-  el.addEventListener("click", (e) => { if (e.target === el || e.target.closest("[data-close]")) el.remove(); });
+  el.addEventListener("click", (e) => { if (e.target === el || e.target.closest("[data-close]")) { listenStop(); el.remove(); } });
+  const lb = $("#listen-unit", el);
+  if (lb) lb.onclick = () => listenToggle(lb, u.lessons.flatMap((l) => l.teach.flatMap((t) => [t.h + ".", t.b])), true);
   document.body.appendChild(el);
   $("[data-close]", el).focus();
 }
@@ -697,7 +2817,7 @@ function startSession(opts) {
 }
 const fmtTime = (ms) => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 
-function closeSession(sess) { clearInterval(sess.tick); sess.el.remove(); lessonOpen = false; document.onkeydown = null; render(); }
+function closeSession(sess) { listenStop(); clearInterval(sess.tick); sess.el.remove(); lessonOpen = false; document.onkeydown = null; render(); }
 
 function header(sess) {
   const pct = Math.min(100, Math.round(((sess.mode === "exam" ? sess.answered : sess.correctOnce || 0) / sess.total) * 100));
@@ -712,16 +2832,17 @@ function showItem(sess) {
   if (it.teach) {
     el.innerHTML = header(sess) + `<div class="body"><div class="col"><div class="kicker">${ico("bulb")}New concept</div><div class="teach"><h2>${esc(it.teach.h)}</h2>${md(it.teach.b)}</div>
       <div class="dots">${Array.from({ length: it.n }, (_, i) => `<i class="${i === it.i ? "on" : ""}"></i>`).join("")}</div></div></div>
-      <div class="foot"><div class="col"><span class="small">Read it, then try the questions.</span><button class="btn" data-next>Continue</button></div></div>`;
+      <div class="foot"><div class="col">${canListen() ? `<button class="listenbtn" id="listen-card" aria-pressed="false">${ico("speaker")}<span>Listen</span></button>` : `<span class="small">Read it, then try the questions.</span>`}<button class="btn" data-next>Continue</button></div></div>`;
     bindCommon(sess);
+    const lc = $("#listen-card", el); if (lc) lc.onclick = () => listenToggle(lc, [it.teach.h + ".", it.teach.b], false);
     $("[data-next]", el).focus();
-    document.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); sess.pos++; showItem(sess); } };
-    $("[data-next]", el).onclick = () => { sess.pos++; showItem(sess); };
+    document.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); listenStop(); sess.pos++; showItem(sess); } };
+    $("[data-next]", el).onclick = () => { listenStop(); sess.pos++; showItem(sess); };
     return;
   }
   const q = it.q;
   let answer = null; // user's pick
-  const kickerTxt = it.retry ? "Previous mistake" : q.k === "tf" ? "True or false" : q.k === "fill" ? "Fill in the blank" : q.k === "match" ? "Match the pairs" : "Choose the answer";
+  const kickerTxt = q.drill ? "Math gym" : it.retry ? "Previous mistake" : q.k === "tf" ? "True or false" : q.k === "fill" ? "Fill in the blank" : q.k === "match" ? "Match the pairs" : "Choose the answer";
   let inner = "";
   let opts = null;
   if (q.k === "mc") {
@@ -802,6 +2923,7 @@ function showItem(sess) {
 }
 
 function record(q, ok) {
+  if (q.drill) { if (ok) gameCount("drills"); return; }
   const s = S.seen[q.id] || (S.seen[q.id] = { c: 0, w: 0 });
   s.h = (hist(s) + (ok ? "1" : "0")).slice(-5);
   if (ok) { s.c++; if (S.mistakes[q.id]) { delete S.mistakes[q.id]; } }
@@ -813,25 +2935,34 @@ function record(q, ok) {
 function feedback(sess, it, ok, extra) {
   const q = it.q;
   const firstTry = !it.retry;
+  const wasMistake = !!S.mistakes[q.id];
   record(q, ok);
-  if (ok) { if (firstTry) sess.correct++; sess.correctOnce = (sess.correctOnce || 0) + 1; beep("good"); }
-  else {
+  let comboNote = "";
+  if (ok) {
+    if (firstTry) sess.correct++; sess.correctOnce = (sess.correctOnce || 0) + 1; beep("good");
+    sess.combo = (sess.combo || 0) + 1; gameMax("combo", sess.combo); gameCount("right");
+    if (sess.title === "Spaced review") gameCount("reviews");
+    if (wasMistake) gameCount("fixes");
+    if (sess.combo >= 3) comboNote = `<span class="combo">${ico("flame")}${sess.combo} in a row${sess.combo % 5 === 0 ? " · +3 XP" : ""}</span>`;
+    if (sess.combo % 5 === 0) addXP(3);
+  } else {
+    sess.combo = 0;
     beep("bad");
     sess.wrongIds.add(q.id);
-    if (S.settings.hearts && sess.mode !== "review") S.hearts.n = Math.max(0, S.hearts.n - 1);
+    if (S.settings.hearts && sess.mode !== "review" && sess.mode !== "drill") S.hearts.n = Math.max(0, S.hearts.n - 1);
     // re-queue at the end, Duolingo style
-    sess.items.push({ q, retry: true });
+    if (sess.mode !== "drill") sess.items.push({ q, retry: true });
   }
   save();
   const foot = $("#foot", sess.el);
   const praise = ["Nice!", "Correct!", "Great job!", "You got it!", "Exactly!"];
   foot.className = "foot " + (ok ? "good" : "bad");
-  foot.innerHTML = `<div class="col"><div class="feedback" role="status"><h3>${ico(ok ? "check" : "x")}${ok ? praise[Math.floor(Math.random() * praise.length)] : "Not quite"}</h3>
+  foot.innerHTML = `<div class="col"><div class="feedback" role="status"><h3>${ico(ok ? "check" : "x")}${ok ? praise[Math.floor(Math.random() * praise.length)] : "Not quite"}</h3>${comboNote}
     ${extra ? `<p>${extra}</p>` : ""}${q.x ? `<p>${esc(q.x)}</p>` : ""}</div><button class="btn" data-cont>Continue</button></div>`;
-  const bar = $(".head .bar > i", sess.el); if (bar) bar.style.width = Math.min(100, Math.round(((sess.correctOnce || 0) / sess.total) * 100)) + "%";
+  const bar = $(".head .bar > i", sess.el); if (bar) bar.style.width = Math.min(100, Math.round(((sess.mode === "drill" ? sess.pos + 1 : sess.correctOnce || 0) / sess.total) * 100)) + "%";
   const hc = $(".head .c-heart span", sess.el); if (hc) hc.textContent = S.hearts.n;
   const go = () => {
-    if (S.settings.hearts && S.hearts.n <= 0 && sess.mode !== "review") return outOfHearts(sess);
+    if (S.settings.hearts && S.hearts.n <= 0 && sess.mode !== "review" && sess.mode !== "drill") return outOfHearts(sess);
     sess.pos++; showItem(sess);
   };
   $("[data-cont]", sess.el).onclick = go;
@@ -841,7 +2972,7 @@ function feedback(sess, it, ok, extra) {
 
 function outOfHearts(sess) {
   sess.el.innerHTML = `<div class="body"><div class="col done"><svg class="mascot" viewBox="0 0 120 110" aria-hidden="true"><use href="#bull"/></svg><h1 style="color:var(--heart)">Out of hearts</h1>
-    <p>Do a quick review to refill them, or switch hearts off in Profile if you'd rather study without limits.</p>
+    <p>Do a quick review to refill them, or switch hearts off in Plan → Settings if you'd rather study without limits.</p>
     <div style="display:grid;gap:12px;width:100%;max-width:340px"><button class="btn" data-refill>Review to refill</button><button class="btn ghost" data-quit>Back to path</button></div></div></div>`;
   bindCommon(sess);
   $("[data-refill]", sess.el).onclick = () => { closeSession(sess); startReview(); };
@@ -864,7 +2995,12 @@ function finish(sess, timeUp) {
     const right = sess.examLog.filter((x) => x.ok).length, pct = Math.round((right / sess.examLog.length) * 100);
     const need = c.exam.passNum || parseInt(c.exam.pass, 10) || 70, pass = pct >= need;
     const prev = S.exams[c.id]; S.exams[c.id] = { best: Math.max(prev?.best || 0, pct), last: pct, n: (prev?.n || 0) + 1 };
-    addXP(right * 2); save();
+    addXP(right * 2);
+    const full = sess.examLog.length >= examSizes(c)[2][1];
+    if (pct >= 80) gameCount("exam80");
+    if (pass) { gameCount("simpass"); if (full) gameState()["full_" + c.id] = 1; }
+    if (full) gameCount("sims");
+    gameCheck(); save();
     if (pass) { beep("win"); confetti(); }
     const missed = sess.examLog.filter((x) => !x.ok);
     el.innerHTML = `<div class="body"><div class="col done"><svg class="mascot" viewBox="0 0 120 110" aria-hidden="true"><use href="#bull"/></svg>
@@ -876,21 +3012,26 @@ function finish(sess, timeUp) {
       ${missed.length ? `<div class="review-list"><h2 style="font-size:20px">Review what you missed</h2>${missed.map((m) => `<div class="card"><b>${esc(m.q.p)}</b><span class="small">Your answer: ${esc(m.pick)}</span><span>Correct: <strong style="color:var(--good)">${esc(m.q.k === "tf" ? (m.q.a ? "True" : "False") : m.q.o[m.q.a])}</strong></span>${m.q.x ? `<span class="small">${esc(m.q.x)}</span>` : ""}</div>`).join("")}</div>` : ""}
       <div style="width:100%;max-width:340px"><button class="btn wide" data-quit>Done</button></div></div></div>`;
     bindCommon(sess);
+    setTimeout(gameCelebrate, 600);
     return;
   }
-  const xp = (sess.mode === "lesson" ? 10 : sess.mode === "review" ? 8 : 6) + (sess.wrongIds.size === 0 ? 5 : 0);
+  const xp = (sess.mode === "lesson" ? 10 : sess.mode === "review" || sess.mode === "drill" ? 8 : 6) + (sess.wrongIds.size === 0 ? 5 : 0);
   const acc = sess.total ? Math.round((sess.correct / sess.total) * 100) : 100;
   addXP(xp);
   if (sess.key) S.done[sess.key] = { best: Math.max(S.done[sess.key]?.best || 0, acc), at: today() };
   if (sess.mode === "review") S.hearts.n = 5;
+  if (sess.mode === "lesson" && !(sess.key || "").endsWith(".review")) { gameCount("lessons"); if (!sess.wrongIds.size) gameCount("perfect"); }
+  if (sess.title === "Weak spots") gameCount("weak");
+  gameCheck();
   save(); beep("win"); confetti();
   const msgs = acc === 100 ? "Perfect lesson! Not one miss." : acc >= 80 ? "Strong work. That's exam-ready territory." : "Done! The ones you missed are saved in Practice.";
   el.innerHTML = `<div class="body"><div class="col done"><svg class="mascot" viewBox="0 0 120 110" aria-hidden="true"><use href="#bull"/></svg>
-    <h1>${sess.key && sess.key.endsWith(".review") ? "Unit review complete!" : sess.mode === "lesson" ? "Lesson complete!" : sess.mode === "review" ? `${esc(sess.title || "Review")} complete!` : "Mistakes practiced!"}</h1><p>${msgs}${sess.mode === "review" ? " Hearts refilled." : ""}</p>
+    <h1>${sess.key && sess.key.endsWith(".review") ? "Unit review complete!" : sess.mode === "lesson" ? "Lesson complete!" : sess.mode === "review" || sess.mode === "drill" ? `${esc(sess.title || "Review")} complete!` : "Mistakes practiced!"}</h1><p>${msgs}${sess.mode === "review" ? " Hearts refilled." : ""}</p>
     <div class="tiles"><div class="tile" style="--t:var(--gold)"><span>XP earned</span><b>+${xp}</b></div><div class="tile" style="--t:var(--good)"><span>Accuracy</span><b>${acc}%</b></div><div class="tile" style="--t:var(--c)"><span>Time</span><b>${fmtTime(secs * 1000)}</b></div></div>
     <p class="small">Today: <b class="mono">${S.day.xp}/${S.goal} XP</b> · Streak <b class="mono">${S.streak.n}</b> day${S.streak.n === 1 ? "" : "s"}</p>
     <div style="width:100%;max-width:340px"><button class="btn wide" data-quit>Continue</button></div></div></div>`;
   bindCommon(sess);
+  setTimeout(gameCelebrate, 600);
   $("[data-quit]", el).focus();
   document.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); closeSession(sess); } };
 }
@@ -923,6 +3064,10 @@ app.addEventListener("click", (e) => {
   if (t.dataset.go) { tab = t.dataset.go; pickerOpen = false; window.scrollTo(0, 0); return render(); }
   if (t.dataset.switch) { S.course = t.dataset.switch; tab = "learn"; save(); window.scrollTo(0, 0); return render(); }
   if (t.dataset.notes !== undefined) return openNotes(+t.dataset.notes);
+  if (t.dataset.gym !== undefined) return startGym(t.dataset.gym);
+  if (t.dataset.lab) return openLab(t.dataset.lab);
+  if (t.id === "plan10") return planFill();
+  if (t.id === "planclear") { planState().dates = {}; save(); return render(); }
   if (t.dataset.exam) return startExam(t.dataset.exam, +t.dataset.n || 25);
   if (t.dataset.goal) { S.goal = +t.dataset.goal; save(); return render(); }
   if (t.dataset.practice === "review") return startReview();
@@ -963,11 +3108,14 @@ app.addEventListener("change", (e) => {
   if (id === "set-hearts") S.settings.hearts = e.target.checked;
   if (id === "set-sound") S.settings.sound = e.target.checked;
   if (id === "set-unlock") S.settings.unlockAll = e.target.checked;
+  if (id === "set-rate") S.settings.rate = Number(e.target.value) || 1;
+  if (e.target.dataset.plandate) { const v = e.target.value; if (v) planState().dates[e.target.dataset.plandate] = v; else delete planState().dates[e.target.dataset.plandate]; gameCheck(); }
   save(); render();
 });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") { const s = $(".sheet"); if (s) s.remove(); } });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { const s = $(".sheet"); if (s) { listenStop(); if (s._cleanup) s._cleanup(); s.remove(); } } });
 
-fetch("content.json").then((r) => r.json()).then((data) => { C = data; indexContent(); render(); })
+[["css-game", GAME_CSS], ["css-plan", PLAN_CSS], ["css-listen", LISTEN_CSS]].forEach(([i, c]) => injectCss(i, c));
+fetch("content.json").then((r) => r.json()).then((data) => { C = data; indexContent(); gameState(); gameCheck(); render(); })
   .catch(() => { app.innerHTML = `<div class="loading">Couldn't load the lessons. Reload the page to try again.</div>`; });
 })();
 </script>

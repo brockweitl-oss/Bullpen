@@ -141,7 +141,7 @@ function gameCelebrate() {
   const el = document.createElement("div");
   el.className = "unlock"; el.setAttribute("role", "status");
   const icon = u.kind === "level" ? "bolt" : u.kind === "quest" ? "star" : u.icon || "star";
-  el.innerHTML = `<div class="unlock-medal ${u.kind}">${ico(icon)}</div><div style="min-width:0"><div class="unlock-k">${u.kind === "badge" ? "Achievement unlocked" : u.kind === "level" ? "Level up" : "Challenge"}</div><b>${esc(u.name)}</b><div class="small">${esc(u.d)}</div></div>`;
+  el.innerHTML = `<div class="unlock-medal k-${u.kind}">${ico(icon)}</div><div style="min-width:0"><div class="unlock-k">${u.kind === "badge" ? "Achievement unlocked" : u.kind === "level" ? "Level up" : "Challenge"}</div><b>${esc(u.name)}</b><div class="small">${esc(u.d)}</div></div>`;
   document.body.appendChild(el);
   if (u.kind !== "quest") { beep("win"); confetti(); } else beep("good");
   const close = () => { el.classList.add("out"); setTimeout(() => { el.remove(); gameCelebrate(); }, 250); };
@@ -188,7 +188,7 @@ const GAME_CSS = `
 .unlock b { font-family: var(--display); font-size: 18px; display: block; }
 .unlock-k { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
 .unlock-medal { flex: none; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--surface); }
-.unlock-medal.quest { background: var(--c); }
+.unlock-medal.k-quest { background: var(--c); }
 .unlock-medal svg { width: 28px; height: 28px; }
 @keyframes drop { from { opacity: 0; transform: translate(-50%, -16px); } }
 .levelcard .lvl { flex: none; width: 62px; height: 62px; border-radius: 18px; background: var(--gold); color: var(--surface); display: grid; place-items: center; font: 800 30px var(--display); box-shadow: 0 4px 0 var(--line); }

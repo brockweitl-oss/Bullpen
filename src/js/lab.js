@@ -5,7 +5,7 @@
 const LAB_CSS = `
 .lab { display: grid; gap: 14px; min-width: 0; }
 .lab-what { background: var(--sunk); border-radius: 12px; padding: 10px 12px; font-size: 14px; }
-.lab-what b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.lab-what > b { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .lab-what p { margin: 2px 0 0; }
 .lab-try { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 14px; }
 .lab-try li { padding: 8px 10px 8px 34px; position: relative; border: 2px dashed var(--line); border-radius: 12px; }
@@ -69,7 +69,7 @@ const LAB_CSS = `
 .lab-zones { position: relative; height: 22px; border-radius: 8px; overflow: hidden; display: flex; border: 2px solid var(--line); }
 .lab-zones > i { display: block; height: 100%; transition: width .35s ease; }
 .lab-zones .z-call { background: var(--bad-bg); }
-.lab-zones .z-rest { background: var(--sunk); }
+.lab-zones .z-rest { background: var(--gold); opacity: .45; }
 .lab-zones .z-ok { background: var(--good-bg); }
 .lab-zones .dot { position: absolute; top: 1px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--c); border: 3px solid var(--surface); transition: left .35s ease; }
 .lab-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; color: var(--muted); font-weight: 700; }
@@ -85,7 +85,8 @@ const LAB_CSS = `
 .lab-warn { border: 2px solid var(--bad); background: var(--bad-bg); color: var(--ink); border-radius: 12px; padding: 8px 10px; font-size: 14px; }
 .lab-okmsg { border: 2px solid var(--good); background: var(--good-bg); color: var(--ink); border-radius: 12px; padding: 8px 10px; font-size: 14px; }
 .lab-btns { display: flex; flex-wrap: wrap; gap: 10px; }
-.lab-btns .btn { flex: 1 1 140px; padding: 11px 12px; }
+.lab-btns .btn { flex: 1 1 120px; padding: 11px 12px; }
+.lab-btns .btn:first-child { flex-grow: 2; }
 .lab-place { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .lab-place button { min-height: 44px; border: 2px solid var(--line); border-bottom-width: 4px; border-radius: 12px; background: var(--surface); color: var(--ink); font-weight: 700; font-size: 14px; cursor: pointer; }
 .lab-place button.b { border-left: 6px solid var(--good); }
@@ -356,7 +357,7 @@ function labRenderOptions(el) {
     ${labSeg(P + "strat", "Strategy", Object.keys(LAB_OPT).map((k) => [k, LAB_OPT[k].name]), strat)}
     <p class="lab-note" id="${P}outlook"></p>
     <div class="lab-sls" id="${P}sls"></div>
-    <svg class="lab-svg" id="${P}chart" viewBox="0 0 340 236" role="img" aria-label="Profit and loss chart at expiration"></svg>
+    <svg class="lab-svg" id="${P}chart" viewBox="0 0 340 256" role="img" aria-label="Profit and loss chart at expiration"></svg>
     ${labSlider(P + "mark", "Stock price at expiration", 0, 100, 0.5, mark)}
     <div id="${P}out"></div>
     ${labTries([
@@ -394,7 +395,7 @@ function labRenderOptions(el) {
     const st = labOptionsStats(strat, params);
     const legs = labOptLegs(strat, params);
     // chart geometry
-    const W = 340, L = 46, R = 10, T = 14, B = 40, H = 236;
+    const W = 340, L = 46, R = 10, T = 34, B = 40, H = 256;
     const xs = [0, 100, ...legs.filter((l) => l.t !== "s").map((l) => l.K)].sort((a, b) => a - b);
     const vs = xs.map((x) => labOptionsPayoff(strat, params, x));
     let ymin = Math.min(0, ...vs), ymax = Math.max(0, ...vs);
@@ -416,7 +417,7 @@ function labRenderOptions(el) {
         `<text class="t-mu t-sm" x="${L - 5}" y="${(y + 4).toFixed(1)}" text-anchor="end">${v === 0 ? "$0" : labShort(v)}</text>`;
     }
     for (let x = 0; x <= 100; x += 20) {
-      g += `<text class="t-mu t-sm" x="${sx(x).toFixed(1)}" y="${H - B + 15}" text-anchor="middle">$${x}</text>`;
+      g += `<text class="t-mu t-sm" x="${sx(x).toFixed(1)}" y="${H - B + 15}" text-anchor="${x === 100 ? "end" : x === 0 ? "start" : "middle"}">$${x}</text>`;
     }
     g += `<text class="t-mu t-sm" x="${(L + W - R) / 2}" y="${H - 6}" text-anchor="middle">Stock price at expiration</text>`;
     // strikes
@@ -434,18 +435,18 @@ function labRenderOptions(el) {
     // breakevens
     st.breakevens.forEach((b, i) => {
       if (b < 0 || b > 100) return;
-      const x = sx(b), above = i % 2 === 0;
+      const x = sx(b), above = i % 2 === 1;
       const anchor = x < L + 30 ? "start" : x > W - R - 30 ? "end" : "middle";
       g += `<circle class="f-ink" cx="${x.toFixed(1)}" cy="${y0.toFixed(1)}" r="5"/>` +
         `<circle class="f-surf" cx="${x.toFixed(1)}" cy="${y0.toFixed(1)}" r="2.2"/>` +
-        `<text class="t-b t-sm" x="${x.toFixed(1)}" y="${(above ? y0 - 9 : y0 + 17).toFixed(1)}" text-anchor="${anchor}">BE $${b.toFixed(2)}</text>`;
+        `<text class="t-b t-sm" x="${x.toFixed(1)}" y="${(above ? y0 - 9 : y0 + 17).toFixed(1)}" text-anchor="${anchor}" paint-order="stroke" style="stroke: var(--surface); stroke-width: 4px">BE $${b.toFixed(2)}</text>`;
     });
     // marker
     const mv = labOptionsPayoff(strat, params, mark), mx = sx(mark), my = sy(mv);
     g += `<line class="ln-c" x1="${mx.toFixed(1)}" x2="${mx.toFixed(1)}" y1="${T}" y2="${H - B}" stroke-width="2" stroke-dasharray="5 3"/>` +
       `<circle class="f-c" cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="6"/>`;
-    const lx = Math.min(Math.max(mx, L + 40), W - R - 40);
-    const ly = my < T + 30 ? my + 22 : my - 12;
+    const lx = Math.min(Math.max(mx, L + 30), W - R - 30);
+    const ly = T - 18;
     g += `<text class="${mv >= 0 ? "t-good" : "t-bad"}" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" paint-order="stroke" style="stroke: var(--surface); stroke-width: 4px">${labSigned(mv)}</text>`;
     q("chart").innerHTML = g;
 
@@ -492,6 +493,7 @@ function labRenderMargin(el) {
       <p class="lab-h" id="${P}zt"></p>
       <div class="lab-zones" id="${P}zones" aria-hidden="true"><i class="z-call"></i><i class="z-rest"></i><i class="z-ok"></i><span class="dot"></span></div>
       <div class="lab-scale" id="${P}zscale"></div>
+      <div class="lab-legend"><span><i style="background:var(--bad-bg);border:1px solid var(--bad)"></i>Call</span><span><i style="background:var(--gold);opacity:.6"></i>Restricted</span><span><i style="background:var(--good-bg);border:1px solid var(--good)"></i>Excess equity</span><span>Dot = now</span></div>
     </div>
     <div id="${P}out"></div>
     <p class="small" id="${P}foot"></p>
@@ -723,22 +725,24 @@ function labRenderOrders(el) {
     ])}
   </div>`;
   const q = (s) => el.querySelector("#" + P + s);
-  const sy = (p) => 12 + (HI - p) / (HI - LO) * (220 - 12 - 28);
+  let lo = 35, hi = 65; // visible price window, recomputed from market, orders and path
+  const sy = (p) => 26 + (hi - p) / (hi - lo) * (220 - 26 - 28);
   const sx = (t) => 40 + t / STEPS * (340 - 40 - 52);
 
   function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
   function draw(shown) {
     const W = 340;
+    const m0 = path ? path[0] : market;
+    const vals = [m0, ...orders.map((o) => o.price), ...(path || [])];
+    lo = Math.floor((Math.min(...vals) - 3) / 5) * 5; hi = Math.ceil((Math.max(...vals) + 3) / 5) * 5;
+    if (hi - lo < 20) { const mid = (hi + lo) / 2; lo = Math.floor((mid - 10) / 5) * 5; hi = lo + 20; }
     let g = "";
-    for (let p = LO; p <= HI; p += 10) {
+    const gs = hi - lo > 30 ? 10 : 5;
+    for (let p = Math.ceil(lo / gs) * gs; p <= hi; p += gs) {
       g += `<line class="ln" x1="40" x2="${W - 52}" y1="${sy(p).toFixed(1)}" y2="${sy(p).toFixed(1)}" stroke-width="1"/>` +
         `<text class="t-mu t-sm" x="35" y="${(sy(p) + 4).toFixed(1)}" text-anchor="end">$${p}</text>`;
     }
     g += `<text class="t-mu t-sm" x="${(40 + W - 52) / 2}" y="214" text-anchor="middle">Time →</text>`;
-    // above / below shading relative to the start price
-    const m0 = path ? path[0] : market;
-    g += `<text class="t-mu t-sm" x="44" y="${(sy(m0) - 8).toFixed(1)}">above: SL, BS</text>` +
-      `<text class="t-mu t-sm" x="44" y="${(sy(m0) + 16).toFixed(1)}">below: BL, SS</text>`;
     const res = path ? labSimOrders(orders, path.slice(0, shown)) : null;
     const labelYs = [];
     orders.forEach((o, i) => {
@@ -760,7 +764,7 @@ function labRenderOrders(el) {
       g += `<line class="ln-ink" x1="40" x2="${W - 52}" y1="${sy(market).toFixed(1)}" y2="${sy(market).toFixed(1)}" stroke-width="1.5" stroke-dasharray="1 3"/>` +
         `<circle class="f-ink" cx="40" cy="${sy(market).toFixed(1)}" r="5"/>`;
     }
-    g += `<text class="t-b t-sm" x="40" y="${(sy(m0) - 22 < 10 ? sy(m0) + 30 : sy(m0) - 22).toFixed(1)}">Market $${m0.toFixed(2)}</text>`;
+    g += `<text class="t-b t-sm" x="40" y="12">Start $${m0.toFixed(2)}${path ? " · now $" + path[shown - 1].toFixed(2) : ""}</text>`;
     q("chart").innerHTML = g;
     // list
     q("list").innerHTML = orders.length ? orders.map((o, i) => {
@@ -888,7 +892,7 @@ function labRenderCycle(el) {
       ["contraction", seg(xPeak + 14, xTrough - 14)], ["trough", seg(xTrough - 14, xTrough + 14)], ["expansion", seg(xTrough + 14, X1)],
     ];
     let g = `<line class="ln" x1="${X0}" y1="${(92 + 0).toFixed(1)}" x2="${X1}" y2="${(92 - (X1 - X0) * 0.05).toFixed(1)}" stroke-width="1.5" stroke-dasharray="5 4"/>` +
-      `<text class="t-mu t-sm" x="${X1}" y="${(92 - (X1 - X0) * 0.05 + 14).toFixed(1)}" text-anchor="end">long-term trend</text>` +
+      `<text class="t-mu t-sm" x="${X1}" y="164" text-anchor="end">dashed = long-term trend</text>` +
       `<text class="t-mu t-sm" x="${X0}" y="164">Time →</text><text class="t-mu t-sm" x="${X0}" y="12">Real GDP</text>`;
     parts.forEach(([k, d], i) => {
       const on = k === phase;
@@ -974,7 +978,7 @@ function labRenderMedicare(el) {
     <div class="lab-detail" id="${P}detail" aria-live="polite"></div>
     ${labTries([
       "Tap <b>Medigap</b>: it supplements Original Medicare (A + B) only. Tap <b>Part C</b> to see why the two never mix.",
-      "Memory hook: <b>A</b> = hospitAl, <b>B</b> = doctors (Bills), <b>C</b> = Choice of a private plan, <b>D</b> = Drugs.",
+      "Memory hook: <b>A</b> = hospitAl (Admitted), <b>B</b> = doctors (Bills), <b>C</b> = Choice of a private plan, <b>D</b> = Drugs.",
       "Compare who provides each part: A and B come from the government; C, D and Medigap come from private insurers.",
     ])}
   </div>`;
